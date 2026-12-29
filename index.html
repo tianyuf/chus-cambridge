@@ -94,6 +94,21 @@
     letter-spacing: .005em;
     color: var(--md-on-surface);
   }
+  .app-bar-link {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 18px;
+    color: var(--md-primary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background .15s;
+  }
+  .app-bar-link:hover { background: rgba(57, 86, 110, .08); }
+  .app-bar-link:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
 
   .app-body { flex: 1 1 auto; min-height: 0; display: flex; }
 
@@ -488,6 +503,7 @@
 <body>
 <header class="top-app-bar">
   <h1 class="app-title">Coching Chu’s Cambridge</h1>
+  <a class="app-bar-link" href="about.html">About</a>
 </header>
 
 <div class="app-body">
@@ -510,6 +526,7 @@
     <div class="side-footer">
       <a href="data/addresses.csv">Dataset CSV</a>
       <a href="data/addresses.geojson">GeoJSON</a>
+      <a href="about.html">About</a>
     </div>
   </aside>
 

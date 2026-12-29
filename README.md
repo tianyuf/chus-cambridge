@@ -24,6 +24,7 @@ Published at **https://tianyuf.github.io/chus-cambridge/** via GitHub Pages.
 | File | Purpose |
 |---|---|
 | `index.html` | Built single-page app (this is what GitHub Pages serves) |
+| `about.html` | About page with attribution and GitHub repository link |
 | `map_template.html` | Material 3 app template with placeholders for data and entries |
 | `build_dataset.py` | Curated address list + regex matching against `~/code/wenku-web/artifacts/corpus.db`; writes `data/addresses.csv` and `data/entries.json` |
 | `geocode.py` | Cached Nominatim geocoder; fills coordinates and writes `data/addresses.geojson` |

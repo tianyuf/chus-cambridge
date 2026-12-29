@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Coching Chu’s Cambridge</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<style>
+  :root {
+    --md-primary: #39566e;
+    --md-surface: #f8f9fb;
+    --md-on-surface: #191c1e;
+    --md-on-surface-variant: #41474d;
+    --md-surface-container-low: #f2f4f7;
+    --md-surface-container-lowest: #ffffff;
+    --md-outline-variant: #c1c7ce;
+    --md-font: 'Roboto', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--md-surface);
+    color: var(--md-on-surface);
+    font-family: var(--md-font);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .top-app-bar {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    background: var(--md-surface);
+    border-bottom: 1px solid var(--md-outline-variant);
+  }
+  .app-title {
+    color: var(--md-on-surface);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: .005em;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { margin: 0 0 16px; font-size: 28px; line-height: 36px; font-weight: 400; letter-spacing: 0; }
+  .card {
+    background: var(--md-surface-container-lowest);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 16px;
+    padding: 24px 24px 22px;
+  }
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+  .repo-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 500; color: var(--md-on-surface-variant); margin-bottom: 4px; }
+  a { color: var(--md-primary); }
+  .repo-link { font-weight: 500; overflow-wrap: anywhere; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 22px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--md-surface-container-low);
+  }
+  .back-link:hover { background: #e6ecf2; }
+  a:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header class="top-app-bar">
+  <a class="app-title" href="index.html">Coching Chu’s Cambridge</a>
+</header>
+<main>
+  <h1>About</h1>
+  <section class="card">
+    <p>Built by Tianyu Fang with DeepSeek based on <em>Zhu Kezhen quanji</em> 竺可桢全集 [The Complete Works of Coching Chu], ed. Fan Hongye 樊洪业, published by Shanghai Science and Technology Education Press. Some geodata are inferred by AI.</p>
+    <p class="repo-label">GitHub repository</p>
+    <p><a class="repo-link" href="https://github.com/tianyuf/chus-cambridge" target="_blank" rel="noopener noreferrer">github.com/tianyuf/chus-cambridge</a></p>
+  </section>
+  <a class="back-link" href="index.html">← Back to map</a>
+</main>
+</body>
+</html>
