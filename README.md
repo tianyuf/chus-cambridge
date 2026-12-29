@@ -11,10 +11,14 @@ Published at **https://tianyuf.github.io/chus-cambridge/** via GitHub Pages.
 - **MapLibre GL JS** map with:
   - **Positron** (OpenFreeMap, open-source vector tiles) as the default basemap;
   - **USGS Topo** as the optional second basemap.
-- Search, category filter chips, **sort by year** (oldest/newest first, by earliest or last mention), list navigation and marker clustering.
+- Search (normalizes common street abbreviations such as `Street` ↔ `St`), category filter chips, **sort by year** (oldest/newest first, by earliest or last mention), list navigation, marker clustering and an announced result count with an actionable empty state.
+- **Mentions by year**: All years default, year picker with distinct place counts, and a compact clickable timeline synced with the picker. Years come from individual source dates (`YYYY` or `YYYY-MM-DD`); 1947 matches 56 places and 1948 matches 10. The year filter combines with area, category, search and sort.
+- **Shareable links** via URL fragments using stable place IDs (`#place/<id>`) and app-owned source IDs (`#source/src-…` or `#place/<id>/source/src-…`).
+- **Geocoding precision**: street-/area-level geocodes (310 Garfield St, 10 Park Square, 65 Cedar Ave) are marked with a ring on the map and explained in place details; this is separate from historical/editorial location references.
 - **About** page with attribution and GitHub repository link.
-- Clicking a place opens a detail sheet with occupant/context, notes, and a unified **Sources** list.
-- Every source entry can be read in full inside the app (an M3 dialog) — no external Wenku links.
+- Clicking a place opens a detail sheet with occupant/context, notes, and a unified **Sources** list. With a year selected, matching-year sources appear first and all other sources remain below.
+- Every source entry can be read in full inside the app (an M3 dialog, fetched lazily from `data/entries.json`) with keyboard focus trapping, Escape-to-close, focus return, loading state and retry on fetch errors. The list, filters and reader keep working even if the map/WebGL fails to initialize.
+- No external Wenku links and no Wenku permalink IDs in user-facing text or public exports; source IDs are app-owned stable hashes.
 - All citations are **Chicago style**, generated from a hard-coded volume imprint table based on Wenku. Diary-volume citations omit the entry-date suffix. Works entries use hard-coded Chicago citations for the two letters cited.
 - **No Diary / Works distinction in the interface**: all citations refer to 《竺可桢全集》.
 - No “inferred” tags; the sources list combines full-text entries and location reference citations without status labels.
@@ -29,9 +33,9 @@ Published at **https://tianyuf.github.io/chus-cambridge/** via GitHub Pages.
 | `map_template.html` | Material 3 app template with placeholders for data and entries |
 | `build_dataset.py` | Curated address list + regex matching against `~/code/wenku-web/artifacts/corpus.db`; writes `data/addresses.csv` and `data/entries.json` |
 | `geocode.py` | Cached Nominatim geocoder; fills coordinates and writes `data/addresses.geojson` |
-| `build_map.py` | Injects CSV columns and full entry texts into `map_template.html` → `index.html` |
-| `data/addresses.csv` | One row per address: occupant, context, notes, coordinates, all matching source citations, location references |
-| `data/entries.json` | Full text of all 85 unique cited entries, keyed by internal entry ID |
+| `build_map.py` | Injects CSV columns into `map_template.html` → `index.html` (entries are fetched lazily, not embedded) |
+| `data/addresses.csv` | One row per address: occupant, context, notes, coordinates, geocode precision, all matching source citations, location references |
+| `data/entries.json` | Full text of all 85 unique cited entries, keyed by app-owned source ID |
 | `data/addresses.geojson` | GeoJSON version of the dataset |
 | `data/geocode_cache.json` | Cached Nominatim responses |
 | `vendor/maplibre-gl/` | MapLibre GL JS 4.7.1 (BSD-3-Clause) |

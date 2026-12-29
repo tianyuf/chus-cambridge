@@ -238,6 +238,64 @@
     font-weight: 500;
   }
   .sort-select:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+
+  /* Mentions by year */
+  .year-section { padding: 0 16px 10px; }
+  .year-head { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+  .year-timeline {
+    display: flex; align-items: flex-end; gap: 3px;
+    min-height: 58px; padding: 4px 4px 2px;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 10px;
+    background: var(--md-surface-container-lowest);
+    overflow-x: auto;
+  }
+  .year-bar {
+    border: 0; background: transparent; padding: 0 1px;
+    min-width: 24px; flex: 1 0 24px;
+    height: 50px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
+    color: var(--md-on-surface-variant);
+    border-radius: 5px;
+  }
+  .year-bar:hover { background: rgba(57, 86, 110, .08); }
+  .year-bar .year-fill {
+    display: block; width: 100%; max-width: 16px; border-radius: 4px 4px 0 0;
+    background: #9db3c4;
+  }
+  .year-bar .year-label { font-size: 9px; line-height: 11px; letter-spacing: -.01em; }
+  .year-bar .year-all-label { font-size: 10px; line-height: 13px; padding-bottom: 3px; }
+  .year-bar.active { color: var(--md-on-primary-container); background: var(--md-primary-container); }
+  .year-bar.active .year-fill { background: var(--md-primary); }
+  .year-bar.active .year-label { font-weight: 700; }
+  .year-bar:focus-visible, .empty-btn:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+
+  /* Result count + empty state */
+  .results-row {
+    padding: 0 16px 7px;
+    font-size: 11.5px;
+    color: var(--md-on-surface-variant);
+    min-height: 22px;
+  }
+  .empty-state {
+    list-style: none;
+    padding: 22px 16px 20px;
+    text-align: center;
+    color: var(--md-on-surface-variant);
+    font-size: 13px;
+  }
+  .empty-state p { margin: 0 0 12px; }
+  .empty-actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+  .empty-btn {
+    border: 1px solid var(--md-outline);
+    background: var(--md-surface-container-lowest);
+    color: var(--md-primary);
+    border-radius: 18px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .empty-btn:hover { background: var(--md-surface-container); }
   .filter-chip {
     display: inline-flex;
     align-items: center;
@@ -273,8 +331,12 @@
     min-height: 0;
     overflow-y: auto;
     padding: 2px 8px 8px;
+    margin: 0;
+    list-style: none;
     scrollbar-width: thin;
   }
+  .place-row { margin: 0; padding: 0; list-style: none; }
+  .place-row + .place-row { margin-top: 1px; }
   .place-item {
     width: 100%;
     border: 0;
@@ -379,6 +441,18 @@
     border: 1px solid rgba(193, 199, 206, .6);
   }
   .detail-sheet[hidden] { display: none; }
+  .detail-sheet:focus { outline: none; }
+  .precision-note {
+    margin: 0 0 12px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--md-outline-variant);
+    background: var(--md-surface-container);
+    color: var(--md-on-surface-variant);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .precision-note[hidden] { display: none; }
   .detail-header {
     display: flex;
     align-items: flex-start;
@@ -429,6 +503,16 @@
     transition: background .15s, border-color .15s, box-shadow .15s;
   }
   .source-item:hover { background: var(--md-surface-container); border-color: var(--md-outline); }
+  .source-item.in-year { border-color: var(--md-primary); background: #f0f6fb; }
+  .source-date {
+    display: block;
+    font-family: var(--md-font);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--md-on-surface-variant);
+    margin-bottom: 2px;
+    letter-spacing: .01em;
+  }
   .source-citation { flex: 1 1 auto; font-family: 'Roboto', Georgia, 'Times New Roman', serif; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
   .source-icon { font-size: 18px; color: var(--md-on-surface-variant); flex: 0 0 18px; margin-top: 1px; }
   .source-link { cursor: pointer; }
@@ -487,6 +571,41 @@
   }
   .entry-text .fn-title { margin: 16px 0 4px; font-weight: 500; font-size: 12px; color: var(--md-on-surface-variant); text-transform: uppercase; letter-spacing: .07em; }
   .entry-text .fn-list { margin: 0; padding-left: 18px; font-size: 12px; color: var(--md-on-surface-variant); }
+  .reader-status { display: flex; align-items: center; gap: 10px; color: var(--md-on-surface-variant); font-size: 13px; padding: 14px 0; }
+  .reader-status.error { display: block; color: var(--md-on-surface); }
+  .reader-status.error p { margin: 0 0 10px; }
+  .retry-btn {
+    border: 1px solid var(--md-outline);
+    border-radius: 18px;
+    background: var(--md-surface-container-lowest);
+    color: var(--md-primary);
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .retry-btn:hover { background: var(--md-surface-container); }
+  .spinner {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--md-outline-variant);
+    border-top-color: var(--md-primary);
+    animation: spin 0.8s linear infinite;
+    flex: 0 0 18px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .map-fallback {
+    position: absolute; inset: 0; z-index: 800;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: var(--md-surface-container);
+  }
+  .map-fallback[hidden] { display: none; }
+  .map-fallback-card {
+    max-width: 420px; background: var(--md-surface-container-lowest);
+    border: 1px solid var(--md-outline-variant); border-radius: 16px;
+    padding: 20px 22px; box-shadow: var(--md-elevation-1);
+    color: var(--md-on-surface);
+  }
+  .map-fallback-card h2 { margin: 0 0 6px; font-size: 17px; font-weight: 500; }
+  .map-fallback-card p { margin: 0; font-size: 12.5px; color: var(--md-on-surface-variant); }
   .dialog-actions { display: flex; justify-content: flex-end; padding: 8px 20px 18px; }
   .text-btn {
     border: 0;
@@ -544,13 +663,20 @@
         <input id="search" type="search" placeholder="Search addresses and people" aria-label="Search addresses and people" autocomplete="off">
         <button class="icon-btn" id="clear-search" type="button" aria-label="Clear search" hidden><span class="material-symbols-outlined">close</span></button>
       </div>
-      <div class="area-tabs" role="tablist" aria-label="Area">
-        <button class="area-tab active" role="tab" aria-selected="true" data-area="all">All <span class="tab-count" data-count="all">71</span></button>
-        <button class="area-tab" role="tab" aria-selected="false" data-area="Cambridge">Cambridge <span class="tab-count" data-count="Cambridge">38</span></button>
-        <button class="area-tab" role="tab" aria-selected="false" data-area="Boston">Boston <span class="tab-count" data-count="Boston">29</span></button>
-        <button class="area-tab" role="tab" aria-selected="false" data-area="Nearby">Nearby <span class="tab-count" data-count="Nearby">4</span></button>
+      <div class="area-tabs" role="group" aria-label="Area">
+        <button class="area-tab active" type="button" aria-pressed="true" data-area="all">All <span class="tab-count" data-count="all">71</span></button>
+        <button class="area-tab" type="button" aria-pressed="false" data-area="Cambridge">Cambridge <span class="tab-count" data-count="Cambridge">38</span></button>
+        <button class="area-tab" type="button" aria-pressed="false" data-area="Boston">Boston <span class="tab-count" data-count="Boston">29</span></button>
+        <button class="area-tab" type="button" aria-pressed="false" data-area="Nearby">Nearby <span class="tab-count" data-count="Nearby">4</span></button>
       </div>
       <div class="chips" id="filters" role="group" aria-label="Category"></div>
+      <div class="year-section">
+        <div class="year-head">
+          <label class="sort-label" for="year-select">Mentions by year</label>
+          <select class="sort-select" id="year-select" aria-label="Filter by year of mention"></select>
+        </div>
+        <div class="year-timeline" id="year-timeline" role="group" aria-label="Timeline of mentions by year"></div>
+      </div>
       <div class="sort-row">
         <label class="sort-label" for="sort-select">Sort</label>
         <select class="sort-select" id="sort-select" aria-label="Sort places by year">
@@ -561,8 +687,9 @@
           <option value="last-desc">Last mention · newest first</option>
         </select>
       </div>
+      <div class="results-row"><span id="result-count" role="status" aria-live="polite" aria-atomic="true"></span></div>
     </div>
-    <div class="place-list" id="list" role="listbox" aria-label="Places"></div>
+    <ul class="place-list" id="list" aria-label="Places"></ul>
     <div class="side-footer">
       <a href="data/addresses.csv">Dataset CSV</a>
       <a href="data/addresses.geojson">GeoJSON</a>
@@ -572,22 +699,30 @@
 
   <main class="map-pane">
     <div id="map" aria-label="Map of Cambridge and Boston places"></div>
-    <div class="basemap-switch" role="group" aria-label="Basemap">
+    <div class="map-fallback" id="map-fallback" hidden>
+      <div class="map-fallback-card">
+        <h2>Map unavailable</h2>
+        <p>The interactive map could not be loaded. You can still browse the list, filter places and read every source on this page.</p>
+      </div>
+    </div>
+    <div class="basemap-switch" id="basemap-switch" role="group" aria-label="Basemap">
       <button type="button" class="seg-btn active" data-basemap="positron">Positron</button>
       <button type="button" class="seg-btn" data-basemap="usgs">USGS Topo</button>
     </div>
 
-    <aside class="detail-sheet" id="detail" aria-label="Place details" hidden>
+    <aside class="detail-sheet" id="detail" role="region" aria-labelledby="detail-address" tabindex="-1" hidden>
       <div class="detail-header">
         <div>
           <div class="detail-eyebrow" id="detail-eyebrow"></div>
           <h2 id="detail-address"></h2>
         </div>
+        <button class="icon-btn" id="detail-share" type="button" aria-label="Copy link to this place" title="Copy link to this place"><span class="material-symbols-outlined">link</span></button>
         <button class="icon-btn" id="detail-close" type="button" aria-label="Close details"><span class="material-symbols-outlined">close</span></button>
       </div>
       <div class="detail-body">
         <div class="detail-meta"><span class="meta-label">Occupant / context</span><span id="detail-occupant"></span></div>
         <div class="detail-meta"><span class="meta-label">Mentions</span><span id="detail-dates"></span></div>
+        <p class="precision-note" id="detail-precision" hidden></p>
         <p class="detail-context" id="detail-context"></p>
         <p class="detail-notes" id="detail-notes"></p>
         <section class="sources" aria-label="Sources">
@@ -603,6 +738,7 @@
 <div class="md-dialog" id="reader-dialog" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
   <div class="dialog-header">
     <h2 id="reader-title">Source</h2>
+    <button class="icon-btn" id="reader-share" type="button" aria-label="Copy link to this source" title="Copy link to this source"><span class="material-symbols-outlined">link</span></button>
     <button class="icon-btn" id="reader-close" type="button" aria-label="Close source"><span class="material-symbols-outlined">close</span></button>
   </div>
   <div class="dialog-body">
@@ -621,7 +757,6 @@
 <script src="vendor/maplibre-gl/maplibre-gl.js"></script>
 <script>
 const DATA = /*__DATA__*/[];
-const ENTRIES = /*__ENTRIES__*/{};
 
 const TYPE_ORDER = ["own", "residence", "medical", "institution", "business", "restaurant"];
 const TYPE_LABELS = {
@@ -649,6 +784,7 @@ const TYPE_COLORS = {
   restaurant: "#5d4b3c"
 };
 const AREA_LABELS = { Cambridge: "Cambridge", Boston: "Boston", Nearby: "Nearby suburb" };
+const GEO_PRECISION_LABELS = { street: "Street-level location", area: "Area-level location" };
 
 const POSITRON_STYLE = "https://tiles.openfreemap.org/styles/positron";
 const USGS_STYLE = {
@@ -666,7 +802,7 @@ const USGS_STYLE = {
   layers: [{ id: "usgs-topo", type: "raster", source: "usgs" }]
 };
 
-const state = { area: "all", types: new Set(TYPE_ORDER), search: "", sort: "default", selectedId: null, basemap: "positron" };
+const state = { area: "all", types: new Set(TYPE_ORDER), search: "", sort: "default", year: "all", selectedId: null, basemap: "positron" };
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -674,28 +810,75 @@ function esc(s) {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-/* ---------- MapLibre ---------- */
-const map = new maplibregl.Map({
-  container: "map",
-  style: POSITRON_STYLE,
-  center: [-71.102, 42.366],
-  zoom: 12.5,
-  attributionControl: false,
-  antialias: true
-});
-map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
-map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 110 }), "bottom-left");
+/* ---------- Data preparation: years + source index ---------- */
+function sourceYear(source) {
+  const m = /^(\d{4})/.exec(String(source && source.date || ""));
+  return m ? m[1] : "";
+}
+const YEAR_COUNTS = new Map();
+for (const row of DATA) {
+  row._years = new Set();
+  for (const s of row.sources || []) {
+    const y = sourceYear(s);
+    if (y) row._years.add(y);
+  }
+  for (const y of row._years) YEAR_COUNTS.set(y, (YEAR_COUNTS.get(y) || 0) + 1);
+}
+const AVAILABLE_YEARS = Array.from(YEAR_COUNTS.keys()).sort();
 
-function emptyFC() { return { type: "FeatureCollection", features: [] }; }
+const SOURCE_INDEX = new Map();
+for (const row of DATA) {
+  for (const s of row.sources || []) {
+    if (!s.id) continue;
+    if (!SOURCE_INDEX.has(s.id)) SOURCE_INDEX.set(s.id, []);
+    SOURCE_INDEX.get(s.id).push({ source: s, row });
+  }
+}
+function findSourceRecord(sourceId, preferredPlaceId) {
+  const list = SOURCE_INDEX.get(sourceId);
+  if (!list || !list.length) return null;
+  if (preferredPlaceId) {
+    const match = list.find(x => x.row.id === preferredPlaceId);
+    if (match) return match;
+  }
+  return list[0];
+}
+
+/* ---------- Search normalization ---------- */
+const ABBREVIATIONS = {
+  st: "street", str: "street", ave: "avenue", av: "avenue", rd: "road",
+  sq: "square", pl: "place", ln: "lane", dr: "drive", ct: "court",
+  ter: "terrace", terr: "terrace", blvd: "boulevard", hwy: "highway",
+  pkwy: "parkway", mt: "mount", mass: "massachusetts"
+};
+function normalizeText(value) {
+  const tokens = String(value || "")
+    .toLowerCase()
+    .replace(/[.,;:()\[\]{}"'’/\\|_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .filter(Boolean);
+  return tokens.map(t => ABBREVIATIONS[t] || t).join(" ");
+}
+function rowHaystack(row) {
+  return normalizeText([
+    row.address, row.city, row.occupant, row.context, row.notes, row.type,
+    AREA_LABELS[row.area] || "", (row.sources || []).map(s => s.citation || "").join(" ")
+  ].join(" "));
+}
+for (const row of DATA) {
+  row._searchHay = rowHaystack(row);
+  row._approx = !!(row.geocode_precision && row.geocode_precision !== "building");
+}
+
 function matches(row) {
   if (state.area !== "all" && row.area !== state.area) return false;
   if (!state.types.has(row.type)) return false;
-  const q = state.search.trim().toLowerCase();
+  if (state.year !== "all" && !row._years.has(state.year)) return false;
+  const q = normalizeText(state.search);
   if (!q) return true;
-  const hay = [row.address, row.city, row.occupant, row.context, row.notes, row.type, AREA_LABELS[row.area] || ""]
-    .join(" ").toLowerCase();
-  return hay.includes(q);
+  return row._searchHay.includes(q);
 }
 function yearOf(dateStr) {
   const y = parseInt(String(dateStr || "").slice(0, 4), 10);
@@ -715,114 +898,245 @@ function currentRows() {
     return a.address.localeCompare(b.address);
   });
 }
+
+/* ---------- URLs / fragments ---------- */
+function baseUrl() {
+  return location.href.split("#")[0];
+}
+function shareUrl(fragment) {
+  return baseUrl() + (fragment ? "#" + fragment : "");
+}
+function setFragment(fragment) {
+  const next = fragment ? "#" + fragment : (location.pathname + location.search);
+  try {
+    history.replaceState(null, "", next);
+  } catch (err) {
+    try { location.hash = fragment || ""; } catch (e) {}
+  }
+}
+function parseHash() {
+  const raw = location.hash.replace(/^#/, "");
+  if (!raw) return { type: "none" };
+  let parts;
+  try {
+    parts = raw.split("/").filter(Boolean).map(p => decodeURIComponent(p));
+  } catch (err) {
+    return { type: "invalid" };
+  }
+  if (parts[0] === "place" && parts[1] && parts.length === 2) {
+    return { type: "place", placeId: parts[1] };
+  }
+  if (parts[0] === "place" && parts[1] && parts[2] === "source" && parts[3] && parts.length === 4) {
+    return { type: "place-source", placeId: parts[1], sourceId: parts[3] };
+  }
+  if (parts[0] === "source" && parts[1] && parts.length === 2) {
+    return { type: "source", sourceId: parts[1] };
+  }
+  return { type: "invalid" };
+}
+
+/* ---------- MapLibre (optional; list and reader are independent) ---------- */
+let map = null;
+let mapLoaded = false;
+let mapFailed = false;
+let mapInteractionsBound = false;
+
+function showMapFallback() {
+  mapFailed = true;
+  const fb = document.getElementById("map-fallback");
+  if (fb) fb.hidden = false;
+  const basemapSwitch = document.getElementById("basemap-switch");
+  if (basemapSwitch) basemapSwitch.hidden = true;
+  const mapEl = document.getElementById("map");
+  if (mapEl) mapEl.style.display = "none";
+}
 function rowsToFC(rows) {
   return {
     type: "FeatureCollection",
     features: rows.map(r => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: [r.lon, r.lat] },
-      properties: { id: r.id, type: r.type }
+      properties: {
+        id: r.id, type: r.type,
+        approx: r._approx ? 1 : 0,
+        precision: r.geocode_precision || "building"
+      }
     }))
   };
 }
 function refreshPlaces() {
-  const source = map.getSource("places");
-  if (source) source.setData(rowsToFC(currentRows()));
+  if (!map || mapFailed) return;
+  try {
+    const source = map.getSource("places");
+    if (source) source.setData(rowsToFC(currentRows()));
+  } catch (err) {}
 }
-
-function initPlaceLayers() {
-  if (!map.getSource("places")) {
-    map.addSource("places", {
-      type: "geojson",
-      data: rowsToFC(currentRows()),
-      cluster: true,
-      clusterMaxZoom: 13,
-      clusterRadius: 38
-    });
-    map.addLayer({
-      id: "clusters", type: "circle", source: "places",
-      filter: ["has", "point_count"],
-      paint: {
-        "circle-color": "#39566e",
-        "circle-radius": ["step", ["get", "point_count"], 14, 10, 18, 30, 24],
-        "circle-stroke-color": "#ffffff",
-        "circle-stroke-width": 2,
-        "circle-opacity": 0.9
-      }
-    });
-    map.addLayer({
-      id: "cluster-count", type: "symbol", source: "places",
-      filter: ["has", "point_count"],
-      layout: {
-        "text-field": ["get", "point_count_abbreviated"],
-        "text-font": ["Noto Sans Regular"],
-        "text-size": 12
-      },
-      paint: { "text-color": "#ffffff" }
-    });
-    map.addLayer({
-      id: "points", type: "circle", source: "places",
-      filter: ["!", ["has", "point_count"]],
-      paint: {
-        "circle-color": ["match", ["get", "type"],
-          "own", TYPE_COLORS.own, "residence", TYPE_COLORS.residence,
-          "medical", TYPE_COLORS.medical, "institution", TYPE_COLORS.institution,
-          "business", TYPE_COLORS.business, "restaurant", TYPE_COLORS.restaurant,
-          "#39566e"],
-        "circle-radius": ["match", ["get", "type"], "own", 7, 5.5],
-        "circle-stroke-color": "#ffffff",
-        "circle-stroke-width": 1.6,
-        "circle-opacity": 0.96
-      }
-    });
-    map.on("click", "clusters", (e) => {
+function bindMapInteractionsOnce() {
+  if (!map || mapInteractionsBound) return;
+  mapInteractionsBound = true;
+  map.on("click", "clusters", (e) => {
+    try {
       const f = map.queryRenderedFeatures(e.point, { layers: ["clusters"] })[0];
       if (!f) return;
       const src = map.getSource("places");
       src.getClusterExpansionZoom(f.properties.cluster_id).then((z) => {
         map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.2, duration: 450 });
       }).catch(() => {});
-    });
-    map.on("click", "points", (e) => {
+    } catch (err) {}
+  });
+  map.on("click", "points", (e) => {
+    try {
       const f = e.features && e.features[0];
       if (f && f.properties && f.properties.id) selectPlace(f.properties.id, false);
-    });
-    for (const layer of ["clusters", "points"]) {
-      map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
-      map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; });
-    }
-  } else {
-    refreshPlaces();
+    } catch (err) {}
+  });
+  for (const layer of ["clusters", "points"]) {
+    map.on("mouseenter", layer, () => { if (map) map.getCanvas().style.cursor = "pointer"; });
+    map.on("mouseleave", layer, () => { if (map) map.getCanvas().style.cursor = ""; });
   }
 }
-map.on("load", () => {
-  initPlaceLayers();
-  fitRows(DATA.filter(r => r.area !== "Nearby"), 13.8);
-});
-
-function fitRows(rows, maxZoom) {
-  if (!rows.length) return;
-  const bounds = new maplibregl.LngLatBounds();
-  for (const r of rows) bounds.extend([r.lon, r.lat]);
-  map.fitBounds(bounds, { padding: { top: 50, bottom: 50, left: 50, right: 50 }, maxZoom: maxZoom || 14, duration: 0 });
+function initPlaceLayers() {
+  if (!map || mapFailed) return;
+  try {
+    if (!map.getSource("places")) {
+      map.addSource("places", {
+        type: "geojson",
+        data: rowsToFC(currentRows()),
+        cluster: true,
+        clusterMaxZoom: 13,
+        clusterRadius: 38
+      });
+      map.addLayer({
+        id: "clusters", type: "circle", source: "places",
+        filter: ["has", "point_count"],
+        paint: {
+          "circle-color": "#39566e",
+          "circle-radius": ["step", ["get", "point_count"], 14, 10, 18, 30, 24],
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 2,
+          "circle-opacity": 0.9
+        }
+      });
+      map.addLayer({
+        id: "cluster-count", type: "symbol", source: "places",
+        filter: ["has", "point_count"],
+        layout: {
+          "text-field": ["get", "point_count_abbreviated"],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": 12
+        },
+        paint: { "text-color": "#ffffff" }
+      });
+      map.addLayer({
+        id: "points", type: "circle", source: "places",
+        filter: ["!", ["has", "point_count"]],
+        paint: {
+          "circle-color": ["match", ["get", "type"],
+            "own", TYPE_COLORS.own, "residence", TYPE_COLORS.residence,
+            "medical", TYPE_COLORS.medical, "institution", TYPE_COLORS.institution,
+            "business", TYPE_COLORS.business, "restaurant", TYPE_COLORS.restaurant,
+            "#39566e"],
+          "circle-radius": ["match", ["get", "type"], "own", 7, 5.5],
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 1.6,
+          "circle-opacity": 0.96
+        }
+      });
+      map.addLayer({
+        id: "approx-rings", type: "circle", source: "places",
+        filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "approx"], 1]],
+        paint: {
+          "circle-color": "rgba(0,0,0,0)",
+          "circle-radius": 10,
+          "circle-stroke-color": "#41474d",
+          "circle-stroke-width": 1.4,
+          "circle-stroke-opacity": 0.95,
+          "circle-opacity": 0
+        }
+      });
+    } else {
+      refreshPlaces();
+    }
+  } catch (err) {
+    console.warn("Map layers unavailable:", err);
+  }
 }
-
+function fitRows(rows, maxZoom) {
+  if (!map || mapFailed || !mapLoaded || !rows.length) return;
+  try {
+    const bounds = new maplibregl.LngLatBounds();
+    for (const r of rows) bounds.extend([r.lon, r.lat]);
+    map.fitBounds(bounds, { padding: { top: 50, bottom: 50, left: 50, right: 50 }, maxZoom: maxZoom || 14, duration: 0 });
+  } catch (err) {}
+}
+function flyToRow(row) {
+  if (!map || mapFailed || !mapLoaded) return;
+  try { map.easeTo({ center: [row.lon, row.lat], zoom: Math.max(map.getZoom(), 15), duration: 450 }); } catch (err) {}
+}
+function initMap() {
+  if (typeof maplibregl === "undefined") {
+    showMapFallback();
+    return;
+  }
+  try {
+    map = new maplibregl.Map({
+      container: "map",
+      style: POSITRON_STYLE,
+      center: [-71.102, 42.366],
+      zoom: 12.5,
+      attributionControl: false,
+      antialias: true
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+    map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 110 }), "bottom-left");
+    bindMapInteractionsOnce();
+    map.on("style.load", () => { initPlaceLayers(); });
+    map.on("load", () => {
+      mapLoaded = true;
+      initPlaceLayers();
+      if (state.selectedId) {
+        const row = DATA.find(r => r.id === state.selectedId);
+        if (row) flyToRow(row);
+      } else {
+        fitRows(DATA.filter(r => r.area !== "Nearby"), 13.8);
+      }
+    });
+  } catch (err) {
+    console.warn("Map unavailable:", err);
+    map = null;
+    showMapFallback();
+  }
+}
 const segButtons = document.querySelectorAll(".seg-btn");
 function setBasemap(name) {
   if (name === state.basemap) return;
   state.basemap = name;
   segButtons.forEach(b => b.classList.toggle("active", b.dataset.basemap === name));
-  map.setStyle(name === "positron" ? POSITRON_STYLE : USGS_STYLE, { diff: false });
-  map.once("style.load", () => { initPlaceLayers(); });
+  if (!map || mapFailed) return;
+  try {
+    map.setStyle(name === "positron" ? POSITRON_STYLE : USGS_STYLE, { diff: false });
+  } catch (err) {
+    console.warn("Basemap switch failed:", err);
+  }
 }
 segButtons.forEach(b => b.addEventListener("click", () => setBasemap(b.dataset.basemap)));
 
-/* ---------- Side panel ---------- */
+/* ---------- Side panel / filters ---------- */
 const listEl = document.getElementById("list");
 const filtersEl = document.getElementById("filters");
 const detailEl = document.getElementById("detail");
 const dialogEl = document.getElementById("reader-dialog");
 const scrimEl = document.getElementById("reader-scrim");
+const searchInput = document.getElementById("search");
+const clearSearch = document.getElementById("clear-search");
+const sortSelect = document.getElementById("sort-select");
+const areaTabs = document.querySelectorAll(".area-tab");
+const yearSelect = document.getElementById("year-select");
+const yearTimeline = document.getElementById("year-timeline");
+const resultCountEl = document.getElementById("result-count");
+
+let detailOpener = null;
 
 function updateTabCounts() {
   const counts = { all: DATA.length, Cambridge: 0, Boston: 0, Nearby: 0 };
@@ -833,30 +1147,65 @@ function updateTabCounts() {
   }
 }
 
-function renderList() {
-  const rows = currentRows();
-  listEl.innerHTML = "";
-  for (const row of rows) {
+function initYearControls() {
+  yearSelect.innerHTML = "";
+  const allOpt = document.createElement("option");
+  allOpt.value = "all";
+  allOpt.textContent = "All years";
+  yearSelect.appendChild(allOpt);
+  for (const y of AVAILABLE_YEARS) {
+    const count = YEAR_COUNTS.get(y) || 0;
+    const opt = document.createElement("option");
+    opt.value = y;
+    opt.textContent = `${y} (${count} ${count === 1 ? "place" : "places"})`;
+    yearSelect.appendChild(opt);
+  }
+  yearSelect.value = state.year;
+
+  yearTimeline.innerHTML = "";
+  const maxCount = Math.max(1, ...AVAILABLE_YEARS.map(y => YEAR_COUNTS.get(y) || 0));
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "year-bar year-all";
+  allBtn.dataset.year = "all";
+  allBtn.innerHTML = `<span class="year-all-label">All</span>`;
+  allBtn.setAttribute("aria-label", `All years: ${DATA.length} places`);
+  allBtn.title = `All years: ${DATA.length} places`;
+  yearTimeline.appendChild(allBtn);
+  for (const y of AVAILABLE_YEARS) {
+    const count = YEAR_COUNTS.get(y) || 0;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "place-item" + (row.id === state.selectedId ? " selected" : "");
-    btn.dataset.id = row.id;
-    btn.setAttribute("role", "option");
-    btn.setAttribute("aria-selected", row.id === state.selectedId ? "true" : "false");
-    const city = row.area === "Nearby" ? ` <span class="place-city">(${esc(row.city)})</span>` : "";
-    const yr = rowYear(row), lastYr = rowLastYear(row);
-    let yearTxt = "";
-    if (yr !== 9999) yearTxt = lastYr !== 9999 && lastYr !== yr ? `${yr}–${lastYr}` : String(yr);
-    btn.innerHTML = `<span class="dot dot-${row.type}"></span>
-      <span class="place-main">
-        <span class="place-address">${esc(row.address)}${city}</span>
-        <span class="place-occupant">${esc(row.occupant)}</span>
-        <span class="place-meta">${yearTxt ? yearTxt + " · " : ""}${esc(TYPE_CHIP_LABELS[row.type] || row.type)}</span>
-      </span>`;
-    btn.addEventListener("click", () => selectPlace(row.id, true));
-    listEl.appendChild(btn);
+    btn.className = "year-bar";
+    btn.dataset.year = y;
+    const height = Math.max(5, Math.round(24 * count / maxCount));
+    btn.innerHTML = `<span class="year-fill" style="height:${height}px"></span><span class="year-label">${y}</span>`;
+    btn.setAttribute("aria-label", `${y}: ${count} ${count === 1 ? "place" : "places"}`);
+    btn.title = `${y}: ${count} ${count === 1 ? "place" : "places"}`;
+    yearTimeline.appendChild(btn);
   }
-  refreshPlaces();
+  yearTimeline.querySelectorAll("button[data-year]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const y = btn.dataset.year;
+      if (y === "all") setYear("all");
+      else setYear(state.year === y ? "all" : y);
+    });
+  });
+  yearSelect.addEventListener("change", () => setYear(yearSelect.value));
+  syncYearControls();
+}
+function syncYearControls() {
+  yearSelect.value = state.year;
+  yearTimeline.querySelectorAll("button[data-year]").forEach(btn => {
+    const on = btn.dataset.year === state.year;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function setYear(year) {
+  state.year = year;
+  syncYearControls();
+  applyFilters({ fitMap: true, maxZoom: 14 });
 }
 
 function renderChips() {
@@ -873,40 +1222,153 @@ function renderChips() {
       const on = state.types.has(type);
       btn.classList.toggle("selected", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
-      renderList();
+      applyFilters();
     });
     filtersEl.appendChild(btn);
   }
 }
 
-const areaTabs = document.querySelectorAll(".area-tab");
+function updateResultCount(count) {
+  const text = count === DATA.length
+    ? `Showing all ${DATA.length} places`
+    : `Showing ${count} of ${DATA.length} places`;
+  if (resultCountEl.textContent !== text) resultCountEl.textContent = text;
+}
+
+function resetFilters() {
+  state.area = "all";
+  state.types = new Set(TYPE_ORDER);
+  state.search = "";
+  state.year = "all";
+  searchInput.value = "";
+  clearSearch.hidden = true;
+  areaTabs.forEach(t => {
+    const on = t.dataset.area === "all";
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  renderChips();
+  syncYearControls();
+  applyFilters({ fitMap: true, maxZoom: 13.8 });
+}
+
+function makeEmptyState() {
+  const li = document.createElement("li");
+  li.className = "empty-state";
+  const p = document.createElement("p");
+  p.textContent = "No places match these filters.";
+  li.appendChild(p);
+  const actions = document.createElement("div");
+  actions.className = "empty-actions";
+  function addAction(label, handler) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "empty-btn";
+    b.textContent = label;
+    b.addEventListener("click", handler);
+    actions.appendChild(b);
+  }
+  if (state.search.trim()) {
+    addAction("Clear search", () => {
+      state.search = ""; searchInput.value = ""; clearSearch.hidden = true; applyFilters();
+    });
+  }
+  if (state.area !== "all") {
+    addAction("All areas", () => {
+      state.area = "all";
+      areaTabs.forEach(t => {
+        const on = t.dataset.area === "all";
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      applyFilters({ fitMap: true, maxZoom: 13.8 });
+    });
+  }
+  if (state.types.size !== TYPE_ORDER.length) {
+    addAction("All categories", () => {
+      state.types = new Set(TYPE_ORDER);
+      renderChips();
+      applyFilters();
+    });
+  }
+  if (state.year !== "all") {
+    addAction("All years", () => setYear("all"));
+  }
+  addAction("Reset all filters", resetFilters);
+  li.appendChild(actions);
+  return li;
+}
+
+function renderList() {
+  const rows = currentRows();
+  updateResultCount(rows.length);
+  listEl.innerHTML = "";
+  if (!rows.length) {
+    listEl.appendChild(makeEmptyState());
+  } else {
+    for (const row of rows) {
+      const li = document.createElement("li");
+      li.className = "place-row";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "place-item" + (row.id === state.selectedId ? " selected" : "");
+      btn.dataset.id = row.id;
+      if (row.id === state.selectedId) btn.setAttribute("aria-current", "true");
+      const city = row.area === "Nearby" ? ` <span class="place-city">(${esc(row.city)})</span>` : "";
+      const yr = rowYear(row), lastYr = rowLastYear(row);
+      let yearTxt = "";
+      if (yr !== 9999) yearTxt = lastYr !== 9999 && lastYr !== yr ? `${yr}–${lastYr}` : String(yr);
+      const approxTxt = row._approx ? ` · ${row.geocode_precision === "area" ? "area-level" : "street-level"}` : "";
+      btn.innerHTML = `<span class="dot dot-${row.type}"></span>
+        <span class="place-main">
+          <span class="place-address">${esc(row.address)}${city}</span>
+          <span class="place-occupant">${esc(row.occupant)}</span>
+          <span class="place-meta">${yearTxt ? yearTxt + " · " : ""}${esc(TYPE_CHIP_LABELS[row.type] || row.type)}${approxTxt}</span>
+        </span>`;
+      btn.addEventListener("click", () => selectPlace(row.id, true, { opener: btn }));
+      li.appendChild(btn);
+      listEl.appendChild(li);
+    }
+  }
+  refreshPlaces();
+  syncSelection(rows);
+}
+function syncSelection(rows) {
+  if (!state.selectedId) return;
+  const row = rows.find(r => r.id === state.selectedId);
+  if (!row) {
+    closeDetail({ restoreFocus: false, updateUrl: true });
+  } else if (!detailEl.hidden) {
+    renderDetail(row);
+  }
+}
+function applyFilters(opts = {}) {
+  renderList();
+  if (opts.fitMap) fitRows(currentRows(), opts.maxZoom || 14);
+}
+
 function setArea(area) {
   state.area = area;
   areaTabs.forEach(t => {
     const on = t.dataset.area === area;
     t.classList.toggle("active", on);
-    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.setAttribute("aria-pressed", on ? "true" : "false");
   });
-  renderList();
-  fitRows(currentRows(), area === "all" ? 13.8 : 14);
+  applyFilters({ fitMap: true, maxZoom: area === "all" ? 13.8 : 14 });
 }
 areaTabs.forEach(t => t.addEventListener("click", () => setArea(t.dataset.area)));
 
-const searchInput = document.getElementById("search");
-const clearSearch = document.getElementById("clear-search");
 searchInput.addEventListener("input", () => {
   state.search = searchInput.value;
   clearSearch.hidden = !state.search;
-  renderList();
+  applyFilters();
 });
 clearSearch.addEventListener("click", () => {
-  searchInput.value = ""; state.search = ""; clearSearch.hidden = true; renderList(); searchInput.focus();
+  searchInput.value = ""; state.search = ""; clearSearch.hidden = true; applyFilters(); searchInput.focus();
 });
-
-const sortSelect = document.getElementById("sort-select");
 sortSelect.addEventListener("change", () => {
   state.sort = sortSelect.value;
-  renderList();
+  applyFilters();
 });
 
 /* ---------- Detail sheet ---------- */
@@ -922,16 +1384,26 @@ function referenceCitation(r) {
   if (r.url) parts.push(r.url + ".");
   return parts.join(" ");
 }
-
+function orderSourcesForYear(row) {
+  const list = row.sources || [];
+  if (state.year === "all") return list.map(s => ({ source: s, inYear: false }));
+  const selected = [], other = [];
+  for (const s of list) {
+    if (sourceYear(s) === state.year) selected.push({ source: s, inYear: true });
+    else other.push({ source: s, inYear: false });
+  }
+  return selected.concat(other);
+}
 function renderSources(row) {
   const wrap = document.getElementById("sources-list");
   wrap.innerHTML = "";
-  for (const s of row.sources || []) {
+  for (const { source, inYear } of orderSourcesForYear(row)) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "source-item";
-    btn.innerHTML = `<span class="source-citation">${esc(s.citation || "")}</span><span class="material-symbols-outlined source-icon" aria-hidden="true">menu_book</span>`;
-    btn.addEventListener("click", () => openReader(s.permalink));
+    btn.className = "source-item" + (inYear ? " in-year" : "");
+    btn.dataset.sourceId = source.id || "";
+    btn.innerHTML = `<span class="source-citation"><span class="source-date">${esc(source.date || "")}</span>${esc(source.citation || "")}</span><span class="material-symbols-outlined source-icon" aria-hidden="true">menu_book</span>`;
+    btn.addEventListener("click", () => openReader(source.id, btn));
     wrap.appendChild(btn);
   }
   for (const r of row.location_sources || []) {
@@ -943,18 +1415,15 @@ function renderSources(row) {
     a.innerHTML = `<span class="source-citation">${esc(referenceCitation(r))}</span><span class="material-symbols-outlined source-icon" aria-hidden="true">open_in_new</span>`;
     wrap.appendChild(a);
   }
-  if (!wrap.children.length) wrap.innerHTML = `<p class="empty-sources">No sources listed.</p>`;
+  if (!wrap.children.length) {
+    const p = document.createElement("p");
+    p.className = "empty-sources";
+    p.textContent = "No sources listed.";
+    wrap.appendChild(p);
+  }
 }
 
-function selectPlace(id, fly) {
-  const row = DATA.find(r => r.id === id);
-  if (!row) return;
-  state.selectedId = id;
-  for (const el of listEl.querySelectorAll(".place-item")) {
-    const on = el.dataset.id === id;
-    el.classList.toggle("selected", on);
-    el.setAttribute("aria-selected", on ? "true" : "false");
-  }
+function renderDetail(row) {
   const typeLabel = TYPE_LABELS[row.type] || row.type;
   document.getElementById("detail-eyebrow").textContent = `${AREA_LABELS[row.area] || row.area} · ${typeLabel}`;
   document.getElementById("detail-address").textContent = row.address + (row.area === "Nearby" ? ` (${row.city})` : "");
@@ -963,34 +1432,116 @@ function selectPlace(id, fly) {
     ? (row.last_date && row.last_date !== row.first_date ? `${row.first_date} – ${row.last_date}` : row.first_date)
     : "—";
   document.getElementById("detail-dates").textContent = `${dates} (${row.n_entries} ${row.n_entries === 1 ? "entry" : "entries"})`;
+  const precisionEl = document.getElementById("detail-precision");
+  const precision = row.geocode_precision || "building";
+  if (precision !== "building") {
+    const label = GEO_PRECISION_LABELS[precision] || "Approximate location";
+    const where = row.geocode_label ? ` (${row.geocode_label})` : "";
+    precisionEl.textContent = `Geocoding precision: ${label}${where}. The marker is approximate${precision === "area" ? " to the area" : " to the street"} and does not identify an exact building.`;
+    precisionEl.hidden = false;
+  } else {
+    precisionEl.textContent = "";
+    precisionEl.hidden = true;
+  }
   document.getElementById("detail-context").textContent = row.context || "";
   const notesEl = document.getElementById("detail-notes");
   notesEl.textContent = row.notes || "";
   notesEl.hidden = !row.notes;
   renderSources(row);
-  detailEl.hidden = false;
-  if (fly) map.easeTo({ center: [row.lon, row.lat], zoom: Math.max(map.getZoom(), 15), duration: 450 });
 }
 
-document.getElementById("detail-close").addEventListener("click", () => {
+function selectPlace(id, fly, opts = {}) {
+  const row = DATA.find(r => r.id === id);
+  if (!row) {
+    showSnackbar("Place link not found.");
+    return false;
+  }
+  state.selectedId = id;
+  if (opts.opener) detailOpener = opts.opener;
+  else if (!opts.keepOpener) detailOpener = null;
+  for (const el of listEl.querySelectorAll(".place-item")) {
+    const on = el.dataset.id === id;
+    el.classList.toggle("selected", on);
+    if (on) el.setAttribute("aria-current", "true");
+    else el.removeAttribute("aria-current");
+  }
+  renderDetail(row);
+  detailEl.hidden = false;
+  if (opts.updateUrl !== false) setFragment(`place/${encodeURIComponent(id)}`);
+  if (fly) flyToRow(row);
+  if (!opts.skipFocus) {
+    try { detailEl.focus({ preventScroll: true }); } catch (err) {}
+  }
+  return true;
+}
+function closeDetail(opts = {}) {
+  const prevId = state.selectedId;
   detailEl.hidden = true;
   state.selectedId = null;
   for (const el of listEl.querySelectorAll(".place-item")) {
     el.classList.remove("selected");
-    el.setAttribute("aria-selected", "false");
+    el.removeAttribute("aria-current");
   }
-});
+  if (opts.updateUrl !== false) setFragment("");
+  if (opts.restoreFocus !== false) {
+    let target = detailOpener && document.contains(detailOpener) && !detailOpener.hidden ? detailOpener : null;
+    if (!target && prevId) target = listEl.querySelector(`.place-item[data-id="${prevId}"]`);
+    if (!target) target = listEl.querySelector(".place-item");
+    if (target) { try { target.focus(); } catch (err) {} }
+  }
+  detailOpener = null;
+}
+document.getElementById("detail-close").addEventListener("click", () => closeDetail({ restoreFocus: true, updateUrl: true }));
 
-/* ---------- Reader dialog ---------- */
-let lastFocus = null;
-function openReader(permalink) {
-  const entry = ENTRIES[permalink];
-  if (!entry) return;
-  lastFocus = document.activeElement;
+/* ---------- Source reader (lazy loaded, decoupled from map) ---------- */
+let entriesCache = null;
+let entriesPromise = null;
+let readerOpener = null;
+let readerSourceId = null;
+let readerToken = 0;
+
+function loadEntries() {
+  if (entriesCache) return Promise.resolve(entriesCache);
+  if (!entriesPromise) {
+    entriesPromise = fetch("data/entries.json")
+      .then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(data => {
+        entriesCache = data;
+        return data;
+      })
+      .catch(err => {
+        entriesPromise = null;
+        throw err;
+      });
+  }
+  return entriesPromise;
+}
+
+function setReaderLoading() {
+  const textEl = document.getElementById("reader-text");
+  textEl.innerHTML = "";
+  const div = document.createElement("div");
+  div.className = "reader-status";
+  div.setAttribute("role", "status");
+  const spinner = document.createElement("span");
+  spinner.className = "spinner";
+  spinner.setAttribute("aria-hidden", "true");
+  const span = document.createElement("span");
+  span.textContent = "Loading source…";
+  div.appendChild(spinner);
+  div.appendChild(span);
+  textEl.appendChild(div);
+}
+function renderReaderEntry(entry, sourceId) {
   document.getElementById("reader-citation").textContent = entry.citation || "";
   const textEl = document.getElementById("reader-text");
-  const cleaned = (entry.content || "").replace(/\[\[pg:\d+\]\]/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-  textEl.textContent = cleaned;
+  textEl.innerHTML = "";
+  const main = document.createElement("div");
+  main.textContent = (entry.content || "").replace(/\[\[pg:\d+\]\]/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  textEl.appendChild(main);
   if (Array.isArray(entry.footnotes) && entry.footnotes.length) {
     const fnTitle = document.createElement("div");
     fnTitle.className = "fn-title";
@@ -1005,49 +1556,215 @@ function openReader(permalink) {
     textEl.appendChild(fnTitle);
     textEl.appendChild(ol);
   }
+}
+function renderReaderError(err, sourceId) {
+  const textEl = document.getElementById("reader-text");
+  textEl.innerHTML = "";
+  const div = document.createElement("div");
+  div.className = "reader-status error";
+  div.setAttribute("role", "alert");
+  const p = document.createElement("p");
+  p.textContent = "Could not load source text" + (err && err.message ? ` (${err.message})` : "") + ".";
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "retry-btn";
+  retry.textContent = "Retry";
+  retry.addEventListener("click", () => { showReaderEntry(sourceId); });
+  div.appendChild(p);
+  div.appendChild(retry);
+  textEl.appendChild(div);
+}
+async function showReaderEntry(sourceId) {
+  const token = ++readerToken;
+  setReaderLoading();
+  try {
+    const entries = await loadEntries();
+    if (token !== readerToken) return;
+    const entry = entries[sourceId];
+    if (!entry) throw new Error("Source text not found");
+    renderReaderEntry(entry, sourceId);
+  } catch (err) {
+    if (token !== readerToken) return;
+    renderReaderError(err, sourceId);
+  }
+}
+function openReader(sourceId, opener, opts = {}) {
+  const rec = findSourceRecord(sourceId, state.selectedId);
+  if (!rec) {
+    showSnackbar("Source link not found.");
+    return false;
+  }
+  readerSourceId = sourceId;
+  readerOpener = opener && document.contains(opener) ? opener : null;
+  document.getElementById("reader-citation").textContent = rec.source.citation || "";
   scrimEl.hidden = false;
   dialogEl.hidden = false;
+  if (opts.updateUrl !== false) {
+    setFragment(sourceShareFragment(sourceId));
+  }
   document.getElementById("reader-close").focus();
+  showReaderEntry(sourceId);
+  return true;
 }
-function closeReader() {
+function sourceShareFragment(sourceId) {
+  return state.selectedId
+    ? `place/${encodeURIComponent(state.selectedId)}/source/${encodeURIComponent(sourceId)}`
+    : `source/${encodeURIComponent(sourceId)}`;
+}
+function closeReader(opts = {}) {
+  readerToken++;
   scrimEl.hidden = true;
   dialogEl.hidden = true;
-  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  readerSourceId = null;
+  if (opts.updateUrl !== false) {
+    setFragment(state.selectedId ? `place/${encodeURIComponent(state.selectedId)}` : "");
+  }
+  const fallback = state.selectedId ? listEl.querySelector(".place-item.selected") : null;
+  const target = readerOpener && document.contains(readerOpener) && !readerOpener.hidden ? readerOpener : (fallback || listEl.querySelector(".place-item"));
+  if (target) { try { target.focus(); } catch (err) {} }
+  readerOpener = null;
 }
-document.getElementById("reader-close").addEventListener("click", closeReader);
-document.getElementById("reader-done").addEventListener("click", closeReader);
-scrimEl.addEventListener("click", closeReader);
+document.getElementById("reader-close").addEventListener("click", () => closeReader());
+document.getElementById("reader-done").addEventListener("click", () => closeReader());
+scrimEl.addEventListener("click", () => closeReader());
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    if (!dialogEl.hidden) closeReader();
-    else if (!detailEl.hidden) document.getElementById("detail-close").click();
+  if (!dialogEl.hidden) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeReader();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = Array.from(dialogEl.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+        .filter(el => !el.disabled && el.offsetParent !== null);
+      if (!focusables.length) { e.preventDefault(); return; }
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || !dialogEl.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (active === last || !dialogEl.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  } else if (e.key === "Escape" && !detailEl.hidden) {
+    e.preventDefault();
+    document.getElementById("detail-close").click();
   }
 });
+
+/* ---------- Copy helpers ---------- */
+function copyText(text, okMessage) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showSnackbar(okMessage)).catch(() => fallbackCopy(text, okMessage));
+  } else {
+    fallbackCopy(text, okMessage);
+  }
+}
+function fallbackCopy(text, okMessage) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); showSnackbar(okMessage); } catch (err) { showSnackbar("Copy failed"); }
+  ta.remove();
+}
+document.getElementById("copy-citation").addEventListener("click", () => {
+  copyText(document.getElementById("reader-citation").textContent, "Citation copied");
+});
+document.getElementById("detail-share").addEventListener("click", () => {
+  if (!state.selectedId) return;
+  copyText(shareUrl(`place/${encodeURIComponent(state.selectedId)}`), "Place link copied");
+});
+document.getElementById("reader-share").addEventListener("click", () => {
+  if (!readerSourceId) return;
+  copyText(shareUrl(sourceShareFragment(readerSourceId)), "Source link copied");
+});
+
+/* ---------- Hash deep links ---------- */
+let hashInitialized = false;
+function dismissOpenViewsForInvalidLink() {
+  if (!dialogEl.hidden) closeReader({ updateUrl: false });
+  if (!detailEl.hidden) closeDetail({ restoreFocus: false, updateUrl: false });
+}
+function handleHashChange() {
+  const parsed = parseHash();
+  if (parsed.type === "invalid") {
+    dismissOpenViewsForInvalidLink();
+    showSnackbar("Link not found.");
+    setFragment("");
+    return;
+  }
+  if (parsed.type === "none") {
+    if (!dialogEl.hidden) closeReader({ updateUrl: false });
+    if (!detailEl.hidden) closeDetail({ restoreFocus: false, updateUrl: false });
+    return;
+  }
+  if (parsed.type === "place") {
+    const row = DATA.find(r => r.id === parsed.placeId);
+    if (!row) {
+      dismissOpenViewsForInvalidLink();
+      showSnackbar("Place link not found.");
+      setFragment("");
+      return;
+    }
+    if (!dialogEl.hidden) closeReader({ updateUrl: false });
+    selectPlace(parsed.placeId, true, { skipFocus: true, updateUrl: false, keepOpener: true });
+    return;
+  }
+  if (parsed.type === "source") {
+    const rec = findSourceRecord(parsed.sourceId);
+    if (!rec) {
+      dismissOpenViewsForInvalidLink();
+      showSnackbar("Source link not found.");
+      setFragment("");
+      return;
+    }
+    if (!detailEl.hidden) closeDetail({ restoreFocus: false, updateUrl: false });
+    openReader(parsed.sourceId, null, { updateUrl: false });
+    return;
+  }
+  if (parsed.type === "place-source") {
+    const row = DATA.find(r => r.id === parsed.placeId);
+    if (!row) {
+      dismissOpenViewsForInvalidLink();
+      showSnackbar("Place link not found.");
+      setFragment("");
+      return;
+    }
+    const rec = findSourceRecord(parsed.sourceId, parsed.placeId);
+    if (!rec) {
+      showSnackbar("Source link not found.");
+      selectPlace(parsed.placeId, true, { skipFocus: true, updateUrl: false, keepOpener: true });
+      setFragment(`place/${encodeURIComponent(parsed.placeId)}`);
+      return;
+    }
+    selectPlace(parsed.placeId, true, { skipFocus: true, updateUrl: false, keepOpener: true });
+    openReader(parsed.sourceId, null, { updateUrl: false });
+  }
+}
+window.addEventListener("hashchange", () => { if (hashInitialized) handleHashChange(); });
 
 function showSnackbar(msg) {
   const el = document.getElementById("snackbar");
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(showSnackbar._t);
-  showSnackbar._t = setTimeout(() => el.classList.remove("show"), 1800);
+  showSnackbar._t = setTimeout(() => el.classList.remove("show"), 2200);
 }
-document.getElementById("copy-citation").addEventListener("click", async () => {
-  const text = document.getElementById("reader-citation").textContent;
-  try {
-    await navigator.clipboard.writeText(text);
-    showSnackbar("Citation copied");
-  } catch (err) {
-    const ta = document.createElement("textarea");
-    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); showSnackbar("Citation copied"); } catch (e) { showSnackbar("Copy failed"); }
-    ta.remove();
-  }
-});
 
+/* ---------- Initialize ---------- */
 updateTabCounts();
+initYearControls();
 renderChips();
 renderList();
+handleHashChange();
+hashInitialized = true;
+initMap();
 </script>
 </body>
 </html>

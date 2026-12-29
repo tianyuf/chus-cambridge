@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Inject data/addresses.csv + data/entries.json into map_template.html -> index.html / map.html."""
+"""Inject data/addresses.csv into map_template.html -> index.html.
+
+data/entries.json is intentionally NOT embedded: the source reader fetches it
+lazily so initial HTML stays small and the list/reader work independently of
+the map.
+"""
 from __future__ import annotations
 
 import csv
@@ -8,7 +13,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CSV_PATH = ROOT / "data" / "addresses.csv"
-ENTRIES_PATH = ROOT / "data" / "entries.json"
 TEMPLATE = ROOT / "map_template.html"
 OUTS = [ROOT / "index.html"]
 
@@ -16,7 +20,6 @@ OUTS = [ROOT / "index.html"]
 def main() -> None:
     with CSV_PATH.open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
-    entries = json.loads(ENTRIES_PATH.read_text(encoding="utf-8"))
 
     data = []
     for r in rows:
@@ -34,6 +37,8 @@ def main() -> None:
             "occupant": r.get("occupant", ""), "context": r.get("context", ""),
             "notes": r.get("notes", ""),
             "lat": float(r["latitude"]), "lon": float(r["longitude"]),
+            "geocode_precision": r.get("geocode_precision") or "building",
+            "geocode_label": r.get("geocode_label") or "",
             "first_date": r.get("first_date", ""), "last_date": r.get("last_date", ""),
             "n_entries": int(r.get("n_entries") or len(sources)),
             "sources": sources,
@@ -45,10 +50,9 @@ def main() -> None:
 
     html = TEMPLATE.read_text(encoding="utf-8")
     html = html.replace("/*__DATA__*/[]", js(data))
-    html = html.replace("/*__ENTRIES__*/{}", js(entries))
     for out in OUTS:
         out.write_text(html, encoding="utf-8")
-    print(f"wrote {', '.join(p.name for p in OUTS)} ({len(data)} addresses, {len(entries)} entries, {len(html):,} bytes)")
+    print(f"wrote {', '.join(p.name for p in OUTS)} ({len(data)} addresses, {len(html):,} bytes)")
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@
     "type": "own",
     "occupant": "竺可桢",
     "context": "Zhu's student lodging (c. 1916–17), landlord unnamed; revisited in 1947, already demolished by 1933; recalled in 1967",
-    "notes": "Text also writes 牛津街64号. Site now Harvard's McKay engineering area; Zhu notes the old house was already gone by 1933 (1947-02-23, permalink e928e291b1; see also 1947-03-15, 9557c7ce76). Marker is the current 64 Oxford St address point/parcel, approximate for the historic lodging.",
+    "notes": "Text also writes 牛津街64号. Site now Harvard's McKay engineering area; Zhu notes the old house was already gone by 1933 (1947-02-23; see also 1947-03-15). Marker is the current 64 Oxford St address point/parcel, approximate for the historic lodging.",
     "location_basis": "inferred",
     "geocode_query": "64 Oxford St, Cambridge, MA, USA",
     "geocode_label": "64, Oxford Street, Baldwin, Cambridge, Middlesex County, Massachusetts, 02318, United States",
@@ -29,30 +29,30 @@
     "n_entries": "4",
     "sources": [
      {
+      "id": "src-5eef544705",
       "date": "1938-07-08",
       "title": "1938年7月8日",
-      "permalink": "d267f141a9",
       "printed": "545–46",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2005), 6:545–46."
      },
      {
+      "id": "src-6c94f233c0",
       "date": "1947-02-23",
       "title": "1947年2月23日",
-      "permalink": "e928e291b1",
       "printed": "381–82",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:381–82."
      },
      {
+      "id": "src-6ad39a304f",
       "date": "1947-03-15",
       "title": "1947年3月15日",
-      "permalink": "9557c7ce76",
       "printed": "396–97",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:396–97."
      },
      {
+      "id": "src-77d0bd9680",
       "date": "1967-06-03",
       "title": "1967年6月3日",
-      "permalink": "8d821bc035",
       "printed": "500",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2010), 18:500."
      }
@@ -63,7 +63,7 @@
       "publisher": "City of Cambridge GIS Department",
       "url": "https://data.cambridgema.gov/General-Government/Master-Addresses-List/vup6-kpwv",
       "accessed": "2026-12-29",
-      "supports": "Official address points list the modern '64 Oxford St' parcel used for the marker; it is not the demolished 1910s lodging (see diary 1947-02-23, permalink e928e291b1)."
+      "supports": "Official address points list the modern '64 Oxford St' parcel used for the marker; it is not the demolished 1910s lodging (see diary 1947-02-23)."
      }
     ]
    }
@@ -96,30 +96,30 @@
     "n_entries": "4",
     "sources": [
      {
+      "id": "src-6c94f233c0",
       "date": "1947-02-23",
       "title": "1947年2月23日",
-      "permalink": "e928e291b1",
       "printed": "381–82",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:381–82."
      },
      {
+      "id": "src-aa1e192fe2",
       "date": "1947-03-07",
       "title": "1947年3月7日",
-      "permalink": "294a9bfd08",
       "printed": "390–91",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:390–91."
      },
      {
+      "id": "src-6ad39a304f",
       "date": "1947-03-15",
       "title": "1947年3月15日",
-      "permalink": "9557c7ce76",
       "printed": "396–97",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:396–97."
      },
      {
+      "id": "src-912f8c06c1",
       "date": "1947-03-22",
       "title": "1947年3月22日",
-      "permalink": "7938a8f59f",
       "printed": "402–3",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:402–3."
      }
@@ -177,100 +177,100 @@
     "n_entries": "14",
     "sources": [
      {
+      "id": "src-7f1357f6a3",
       "date": "1947-02-13",
       "title": "1947年2月13日",
-      "permalink": "def5f26b87",
       "printed": "373",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:373."
      },
      {
+      "id": "src-d11ea5dc8f",
       "date": "1947-02-14",
       "title": "1947年2月14日",
-      "permalink": "ee41987978",
       "printed": "373–74",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:373–74."
      },
      {
+      "id": "src-4239b0cb41",
       "date": "1947-02-16",
       "title": "1947年2月16日",
-      "permalink": "da63771447",
       "printed": "375",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:375."
      },
      {
+      "id": "src-fcb4981720",
       "date": "1947-03-06",
       "title": "1947年3月6日",
-      "permalink": "ca964c8408",
       "printed": "389–90",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:389–90."
      },
      {
+      "id": "src-6ad39a304f",
       "date": "1947-03-15",
       "title": "1947年3月15日",
-      "permalink": "9557c7ce76",
       "printed": "396–97",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:396–97."
      },
      {
+      "id": "src-c28c63be81",
       "date": "1947-03-23",
       "title": "1947年3月23日",
-      "permalink": "2c6bc7b252",
       "printed": "403",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:403."
      },
      {
+      "id": "src-5e1e9baee2",
       "date": "1947-03-26",
       "title": "1947年3月26日",
-      "permalink": "b1572297e6",
       "printed": "405",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:405."
      },
      {
+      "id": "src-0c15738576",
       "date": "1947-03-28",
       "title": "1947年3月28日",
-      "permalink": "25f51cda70",
       "printed": "406–7",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:406–7."
      },
      {
+      "id": "src-05612f36fe",
       "date": "1947-03-29",
       "title": "1947年3月29日",
-      "permalink": "942e3e025b",
       "printed": "407–8",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:407–8."
      },
      {
+      "id": "src-b3191efe79",
       "date": "1947-04-14",
       "title": "1947年4月14日",
-      "permalink": "f0d7293f9d",
       "printed": "418–19",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:418–19."
      },
      {
+      "id": "src-929b54348b",
       "date": "1947-04-19",
       "title": "1947年4月19日",
-      "permalink": "ada37efb23",
       "printed": "422–23",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:422–23."
      },
      {
+      "id": "src-fc0898eee4",
       "date": "1947-04-28",
       "title": "1947年4月28日",
-      "permalink": "66675b95aa",
       "printed": "430–31",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:430–31."
      },
      {
+      "id": "src-f1f725e894",
       "date": "1947-04-29",
       "title": "1947年4月29日",
-      "permalink": "4f3335fd5b",
       "printed": "431",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:431."
      },
      {
+      "id": "src-fcd2cb0f6a",
       "date": "1947-05-05",
       "title": "1947年5月5日",
-      "permalink": "6726140832",
       "printed": "435",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:435."
      }
@@ -306,184 +306,184 @@
     "n_entries": "26",
     "sources": [
      {
+      "id": "src-bfb6a49622",
       "date": "1941",
       "title": "1941年 通讯录",
-      "permalink": "d455120ab2",
       "printed": "250–59",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 8:250–59."
      },
      {
+      "id": "src-28024c9ddf",
       "date": "1946",
       "title": "1946年 通讯录",
-      "permalink": "72eac46ac4",
       "printed": "292–99",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:292–99."
      },
      {
+      "id": "src-a4445fc47f",
       "date": "1947",
       "title": "1947年 在欧美接洽的教授",
-      "permalink": "6237d7bcca",
       "printed": "637",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:637."
      },
      {
+      "id": "src-d11ea5dc8f",
       "date": "1947-02-14",
       "title": "1947年2月14日",
-      "permalink": "ee41987978",
       "printed": "373–74",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:373–74."
      },
      {
+      "id": "src-4239b0cb41",
       "date": "1947-02-16",
       "title": "1947年2月16日",
-      "permalink": "da63771447",
       "printed": "375",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:375."
      },
      {
+      "id": "src-3d4e9f77b8",
       "date": "1947-02-17",
       "title": "1947年2月17日",
-      "permalink": "7eed27008e",
       "printed": "375–76",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:375–76."
      },
      {
+      "id": "src-d93e2f7151",
       "date": "1947-02-21",
       "title": "1947年2月21日",
-      "permalink": "575c073d6f",
       "printed": "379–80",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:379–80."
      },
      {
+      "id": "src-2f330953fa",
       "date": "1947-02-27",
       "title": "1947年2月27日",
-      "permalink": "98a38aa1e7",
       "printed": "384–85",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:384–85."
      },
      {
+      "id": "src-1916039eb8",
       "date": "1947-03-02",
       "title": "1947年3月2日",
-      "permalink": "24a5cb9958",
       "printed": "386–87",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:386–87."
      },
      {
+      "id": "src-1fa8124f2d",
       "date": "1947-03-05",
       "title": "1947年3月5日",
-      "permalink": "15049da23b",
       "printed": "389",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:389."
      },
      {
+      "id": "src-aa1e192fe2",
       "date": "1947-03-07",
       "title": "1947年3月7日",
-      "permalink": "294a9bfd08",
       "printed": "390–91",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:390–91."
      },
      {
+      "id": "src-9b8e49f104",
       "date": "1947-03-11",
       "title": "1947年3月11日",
-      "permalink": "707a3e61f8",
       "printed": "393–94",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:393–94."
      },
      {
+      "id": "src-520a106435",
       "date": "1947-03-14",
       "title": "1947年3月14日",
-      "permalink": "4e0bf0c97a",
       "printed": "395–96",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:395–96."
      },
      {
+      "id": "src-6ad39a304f",
       "date": "1947-03-15",
       "title": "1947年3月15日",
-      "permalink": "9557c7ce76",
       "printed": "396–97",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:396–97."
      },
      {
+      "id": "src-fb89d7e7ed",
       "date": "1947-03-16",
       "title": "1947年3月16日",
-      "permalink": "382dbf3d6f",
       "printed": "397–98",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:397–98."
      },
      {
+      "id": "src-3194a61f9b",
       "date": "1947-03-17",
       "title": "1947年3月17日",
-      "permalink": "5f4f90629b",
       "printed": "398",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:398."
      },
      {
+      "id": "src-20c9f9d0fe",
       "date": "1947-03-21",
       "title": "1947年3月21日",
-      "permalink": "45df1073ec",
       "printed": "401–2",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:401–2."
      },
      {
+      "id": "src-c28c63be81",
       "date": "1947-03-23",
       "title": "1947年3月23日",
-      "permalink": "2c6bc7b252",
       "printed": "403",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:403."
      },
      {
+      "id": "src-72e9dd5300",
       "date": "1947-03-25",
       "title": "1947年3月25日",
-      "permalink": "bb0f38d2dd",
       "printed": "404–5",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:404–5."
      },
      {
+      "id": "src-5e1e9baee2",
       "date": "1947-03-26",
       "title": "1947年3月26日",
-      "permalink": "b1572297e6",
       "printed": "405",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:405."
      },
      {
+      "id": "src-05612f36fe",
       "date": "1947-03-29",
       "title": "1947年3月29日",
-      "permalink": "942e3e025b",
       "printed": "407–8",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:407–8."
      },
      {
+      "id": "src-c74cb56e75",
       "date": "1947-03-31",
       "title": "1947年3月31日",
-      "permalink": "20503e94ee",
       "printed": "409",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:409."
      },
      {
+      "id": "src-f1f725e894",
       "date": "1947-04-29",
       "title": "1947年4月29日",
-      "permalink": "4f3335fd5b",
       "printed": "431",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:431."
      },
      {
+      "id": "src-cdd74c758d",
       "date": "1947-05-01",
       "title": "1947年5月1日",
-      "permalink": "387b8eb325",
       "printed": "432–33",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:432–33."
      },
      {
+      "id": "src-428175e4ab",
       "date": "1948",
       "title": "1948年 通讯录",
-      "permalink": "57881aad4d",
       "printed": "330–38",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 11:330–38."
      },
      {
+      "id": "src-487ff44b6c",
       "date": "1970-09-25",
       "title": "1970年9月25日",
-      "permalink": "7f7e692820",
       "printed": "206",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2011), 20:206."
      }
@@ -519,9 +519,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-a2a0338c14",
       "date": "1945",
       "title": "1945年 通讯录",
-      "permalink": "99cfac6040",
       "printed": "607–13",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 9:607–13."
      }
@@ -572,16 +572,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-6c94f233c0",
       "date": "1947-02-23",
       "title": "1947年2月23日",
-      "permalink": "e928e291b1",
       "printed": "381–82",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:381–82."
      },
      {
+      "id": "src-6ad39a304f",
       "date": "1947-03-15",
       "title": "1947年3月15日",
-      "permalink": "9557c7ce76",
       "printed": "396–97",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:396–97."
      }
@@ -632,16 +632,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-2427569904",
       "date": "1937",
       "title": "1937年 通讯录",
-      "permalink": "91f2d01212",
       "printed": "437–41",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2005), 6:437–41."
      },
      {
+      "id": "src-3adf692d38",
       "date": "1938",
       "title": "1938年 亲友通讯处",
-      "permalink": "295d58c181",
       "printed": "640–46",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2005), 6:640–46."
      }
@@ -699,9 +699,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-06bce9cf68",
       "date": "1947-02-28",
       "title": "1947年2月28日",
-      "permalink": "0e3ff91913",
       "printed": "385–86",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:385–86."
      }
@@ -752,58 +752,58 @@
     "n_entries": "8",
     "sources": [
      {
+      "id": "src-aa1e192fe2",
       "date": "1947-03-07",
       "title": "1947年3月7日",
-      "permalink": "294a9bfd08",
       "printed": "390–91",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:390–91."
      },
      {
+      "id": "src-20c9f9d0fe",
       "date": "1947-03-21",
       "title": "1947年3月21日",
-      "permalink": "45df1073ec",
       "printed": "401–2",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:401–2."
      },
      {
+      "id": "src-d857ce0b6d",
       "date": "1947-03-24",
       "title": "1947年3月24日",
-      "permalink": "d538c5a62e",
       "printed": "403–4",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:403–4."
      },
      {
+      "id": "src-f1097a7214",
       "date": "1947-03-27",
       "title": "1947年3月27日",
-      "permalink": "8ba6b30efa",
       "printed": "405–6",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:405–6."
      },
      {
+      "id": "src-9a15b4df71",
       "date": "1947-04-08",
       "title": "1947年4月8日",
-      "permalink": "006e6f6c8a",
       "printed": "414–15",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:414–15."
      },
      {
+      "id": "src-c2abcbbb82",
       "date": "1947-04-18",
       "title": "1947年4月18日",
-      "permalink": "59399e4a31",
       "printed": "422",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:422."
      },
      {
+      "id": "src-6f25235a8d",
       "date": "1947-04-30",
       "title": "1947年4月30日",
-      "permalink": "989d8666c0",
       "printed": "431–32",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:431–32."
      },
      {
+      "id": "src-163739ca54",
       "date": "1947-05-02",
       "title": "1947年5月2日",
-      "permalink": "7c6afed97e",
       "printed": "433",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:433."
      }
@@ -868,16 +868,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-d4cbf89c47",
       "date": "1936",
       "title": "1936年 通讯录",
-      "permalink": "b1d7bbd726",
       "printed": "211–17",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2005), 6:211–17."
      },
      {
+      "id": "src-2427569904",
       "date": "1937",
       "title": "1937年 通讯录",
-      "permalink": "91f2d01212",
       "printed": "437–41",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2005), 6:437–41."
      }
@@ -942,9 +942,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-a4445fc47f",
       "date": "1947",
       "title": "1947年 在欧美接洽的教授",
-      "permalink": "6237d7bcca",
       "printed": "637",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:637."
      }
@@ -980,16 +980,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-d11ea5dc8f",
       "date": "1947-02-14",
       "title": "1947年2月14日",
-      "permalink": "ee41987978",
       "printed": "373–74",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:373–74."
      },
      {
+      "id": "src-fb89d7e7ed",
       "date": "1947-03-16",
       "title": "1947年3月16日",
-      "permalink": "382dbf3d6f",
       "printed": "397–98",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:397–98."
      }
@@ -1025,9 +1025,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-428175e4ab",
       "date": "1948",
       "title": "1948年 通讯录",
-      "permalink": "57881aad4d",
       "printed": "330–38",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 11:330–38."
      }
@@ -1063,9 +1063,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-a5f1fb87ce",
       "date": "1939",
       "title": "1939年 通讯录",
-      "permalink": "3e369e4e23",
       "printed": "238–47",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2005), 7:238–47."
      }
@@ -1101,37 +1101,37 @@
     "n_entries": "5",
     "sources": [
      {
+      "id": "src-bf9ad75337",
       "date": "1947",
       "title": "1947年 通讯录",
-      "permalink": "3301f2e812",
       "printed": "639",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:639."
      },
      {
+      "id": "src-388ba5e9d5",
       "date": "1947-02-22",
       "title": "1947年2月22日",
-      "permalink": "8ceab292e4",
       "printed": "380–81",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:380–81."
      },
      {
+      "id": "src-6c94f233c0",
       "date": "1947-02-23",
       "title": "1947年2月23日",
-      "permalink": "e928e291b1",
       "printed": "381–82",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:381–82."
      },
      {
+      "id": "src-3194a61f9b",
       "date": "1947-03-17",
       "title": "1947年3月17日",
-      "permalink": "5f4f90629b",
       "printed": "398",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:398."
      },
      {
+      "id": "src-428175e4ab",
       "date": "1948",
       "title": "1948年 通讯录",
-      "permalink": "57881aad4d",
       "printed": "330–38",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 11:330–38."
      }
@@ -1167,16 +1167,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-f9b1df3101",
       "date": "1947-02-24",
       "title": "1947年2月24日",
-      "permalink": "172f0bb83b",
       "printed": "382–83",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:382–83."
      },
      {
+      "id": "src-749f10f634",
       "date": "1969-09-24",
       "title": "1969年9月24日",
-      "permalink": "ffdcfb9798",
       "printed": "508",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2010), 19:508."
      }
@@ -1202,7 +1202,7 @@
     "type": "residence",
     "occupant": "叶楷",
     "context": "Address in 1948 通讯录",
-    "notes": "Printed '310 Garfield St.' in the 1948 通讯录 (confirmed in scan; permalink 57881aad4d, pp. 330–338). No 310 Garfield St in the current City of Cambridge Master Addresses List; geocoders return only the Garfield Street centroid, so the marker is street-level and the exact house is unverified.",
+    "notes": "Printed '310 Garfield St.' in the 1948 通讯录 (confirmed in scan; pp. 330–338). No 310 Garfield St in the current City of Cambridge Master Addresses List; geocoders return only the Garfield Street centroid, so the marker is street-level and the exact house is unverified.",
     "location_basis": "inferred",
     "geocode_query": "Garfield Street, Cambridge, MA 02140, USA",
     "geocode_label": "Garfield Street, Baldwin, Cambridge, Middlesex County, Massachusetts, 02140, United States",
@@ -1212,9 +1212,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-428175e4ab",
       "date": "1948",
       "title": "1948年 通讯录",
-      "permalink": "57881aad4d",
       "printed": "330–38",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 11:330–38."
      }
@@ -1258,9 +1258,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-aa1e192fe2",
       "date": "1947-03-07",
       "title": "1947年3月7日",
-      "permalink": "294a9bfd08",
       "printed": "390–91",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:390–91."
      }
@@ -1304,23 +1304,23 @@
     "n_entries": "3",
     "sources": [
      {
+      "id": "src-d11ea5dc8f",
       "date": "1947-02-14",
       "title": "1947年2月14日",
-      "permalink": "ee41987978",
       "printed": "373–74",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:373–74."
      },
      {
+      "id": "src-facacfb778",
       "date": "1947-04-07",
       "title": "1947年4月7日",
-      "permalink": "5680e41f25",
       "printed": "414",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:414."
      },
      {
+      "id": "src-428175e4ab",
       "date": "1948",
       "title": "1948年 通讯录",
-      "permalink": "57881aad4d",
       "printed": "330–38",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 11:330–38."
      }
@@ -1371,16 +1371,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-9b8e49f104",
       "date": "1947-03-11",
       "title": "1947年3月11日",
-      "permalink": "707a3e61f8",
       "printed": "393–94",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:393–94."
      },
      {
+      "id": "src-05612f36fe",
       "date": "1947-03-29",
       "title": "1947年3月29日",
-      "permalink": "942e3e025b",
       "printed": "407–8",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:407–8."
      }
@@ -1416,9 +1416,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-a4445fc47f",
       "date": "1947",
       "title": "1947年 在欧美接洽的教授",
-      "permalink": "6237d7bcca",
       "printed": "637",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:637."
      }
@@ -1454,9 +1454,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-6539a17bc2",
       "date": "1947-03-30",
       "title": "1947年3月30日",
-      "permalink": "3c261417ba",
       "printed": "408–9",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:408–9."
      }
@@ -1492,16 +1492,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-d39ee38604",
       "date": "1947-04-17",
       "title": "1947年4月17日",
-      "permalink": "9c0b741770",
       "printed": "421",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:421."
      },
      {
+      "id": "src-f221bfe13d",
       "date": "1947-05-04",
       "title": "1947年5月4日",
-      "permalink": "58cfb9640e",
       "printed": "434–35",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:434–35."
      }
@@ -1542,7 +1542,7 @@
     "type": "residence",
     "occupant": "郑子政; 钮因美; 赵忠尧; 钟士模; 叶允竞",
     "context": "Apartment building near Central Square used by several Chinese scholars (1939–1947)",
-    "notes": "1938 list prints '90 Mass. Ave.' for 郑子政's Suite 8 (permalink 295d58c181); 1939 gives 290 and 1946 gives 290 for 钮因美 (Room 7); 1947 diary entries also use 290 (e.g., 1947-03-03, 1947-03-18). 90 is most likely a typo: City Master Addresses List has 290 Massachusetts Ave and no 90 Massachusetts Ave. Treated as one place.",
+    "notes": "1938 list prints '90 Mass. Ave.' for 郑子政's Suite 8 ; 1939 gives 290 and 1946 gives 290 for 钮因美 (Room 7); 1947 diary entries also use 290 (e.g., 1947-03-03, 1947-03-18). 90 is most likely a typo: City Master Addresses List has 290 Massachusetts Ave and no 90 Massachusetts Ave. Treated as one place.",
     "location_basis": "inferred",
     "geocode_query": "290 Massachusetts Ave, Cambridge, MA, USA",
     "geocode_label": "290, Massachusetts Avenue, Central Square, Cambridgeport, Cambridge, Middlesex County, Massachusetts, 02139, United States",
@@ -1552,44 +1552,44 @@
     "n_entries": "6",
     "sources": [
      {
+      "id": "src-3adf692d38",
       "date": "1938",
       "title": "1938年 亲友通讯处",
-      "permalink": "295d58c181",
       "printed": "640–46",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2005), 6:640–46."
      },
      {
+      "id": "src-a5f1fb87ce",
       "date": "1939",
       "title": "1939年 通讯录",
-      "permalink": "3e369e4e23",
       "printed": "238–47",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2005), 7:238–47."
      },
      {
+      "id": "src-811e7e0861",
       "date": "1947-03-03",
       "title": "1947年3月3日",
-      "permalink": "d067335333",
       "printed": "387–88",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:387–88."
      },
      {
+      "id": "src-fb89d7e7ed",
       "date": "1947-03-16",
       "title": "1947年3月16日",
-      "permalink": "382dbf3d6f",
       "printed": "397–98",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:397–98."
      },
      {
+      "id": "src-37005a4444",
       "date": "1947-03-18",
       "title": "1947年3月18日",
-      "permalink": "804cf0164d",
       "printed": "398–99",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:398–99."
      },
      {
+      "id": "src-487ff44b6c",
       "date": "1970-09-25",
       "title": "1970年9月25日",
-      "permalink": "7f7e692820",
       "printed": "206",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2011), 20:206."
      }
@@ -1633,9 +1633,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-d4cbf89c47",
       "date": "1936",
       "title": "1936年 通讯录",
-      "permalink": "b1d7bbd726",
       "printed": "211–17",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2005), 6:211–17."
      }
@@ -1671,9 +1671,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-2e69263c59",
       "date": "1942-04-25",
       "title": "1942年4月25日",
-      "permalink": "6b25895167",
       "printed": "329–30",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 8:329–30."
      }
@@ -1709,23 +1709,23 @@
     "n_entries": "3",
     "sources": [
      {
+      "id": "src-46e9135944",
       "date": "1947-02-19",
       "title": "1947年2月19日",
-      "permalink": "913f0366f9",
       "printed": "377–78",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:377–78."
      },
      {
+      "id": "src-5f2ae57d81",
       "date": "1947-02-25",
       "title": "1947年2月25日",
-      "permalink": "258f82c45e",
       "printed": "383",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:383."
      },
      {
+      "id": "src-73a66c6a11",
       "date": "1947-02-26",
       "title": "1947年2月26日",
-      "permalink": "2d7c3b442a",
       "printed": "383–84",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:383–84."
      }
@@ -1769,16 +1769,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-20c9f9d0fe",
       "date": "1947-03-21",
       "title": "1947年3月21日",
-      "permalink": "45df1073ec",
       "printed": "401–2",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:401–2."
      },
      {
+      "id": "src-8264da18e0",
       "date": "1947-04-25",
       "title": "1947年4月25日",
-      "permalink": "94db85c5e1",
       "printed": "427–28",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:427–28."
      }
@@ -1814,16 +1814,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-46e9135944",
       "date": "1947-02-19",
       "title": "1947年2月19日",
-      "permalink": "913f0366f9",
       "printed": "377–78",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:377–78."
      },
      {
+      "id": "src-878db9fbfd",
       "date": "1948-02-13",
       "title": "1948年2月13日",
-      "permalink": "61054e5229",
       "printed": "38",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 11:38."
      }
@@ -1864,7 +1864,7 @@
     "type": "residence",
     "occupant": "张宝堃 (Pao-Kun Chang)",
     "context": "Address in 1948 通讯录",
-    "notes": "Printed '12 Summer Road' in the 1948 通讯录 (permalink 57881aad4d, pp. 330–338, confirmed in scan); no Summer Road in Cambridge. Mapped to 12 Sumner Road: City Master Addresses List has 12 Sumner Rd and no Summer Road; 1908 Harvard Crimson directory lists a freshman at 12 Sumner Road; Harvard's Cambridge Buildings street history records Sumner Street renamed Sumner Road in 1906. Diary 1947-03-30 (permalink 3c261417ba) separately recalls Chinese students living on Sumner Road in 1916.",
+    "notes": "Printed '12 Summer Road' in the 1948 通讯录 (pp. 330–338, confirmed in scan); no Summer Road in Cambridge. Mapped to 12 Sumner Road: City Master Addresses List has 12 Sumner Rd and no Summer Road; 1908 Harvard Crimson directory lists a freshman at 12 Sumner Road; Harvard's Cambridge Buildings street history records Sumner Street renamed Sumner Road in 1906. Diary 1947-03-30 separately recalls Chinese students living on Sumner Road in 1916.",
     "location_basis": "inferred",
     "geocode_query": "12 Sumner Rd, Cambridge, MA 02138, USA",
     "geocode_label": "12, Sumner Road, Mid-Cambridge, Cambridge, Middlesex County, Massachusetts, 02138, United States",
@@ -1874,9 +1874,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-428175e4ab",
       "date": "1948",
       "title": "1948年 通讯录",
-      "permalink": "57881aad4d",
       "printed": "330–38",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 11:330–38."
      }
@@ -1934,9 +1934,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-d4cbf89c47",
       "date": "1936",
       "title": "1936年 通讯录",
-      "permalink": "b1d7bbd726",
       "printed": "211–17",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2005), 6:211–17."
      }
@@ -1972,9 +1972,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-923104ceec",
       "date": "1947-04-02",
       "title": "1947年4月2日",
-      "permalink": "95d79f8c12",
       "printed": "410–11",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:410–11."
      }
@@ -2010,16 +2010,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-bf9ad75337",
       "date": "1947",
       "title": "1947年 通讯录",
-      "permalink": "3301f2e812",
       "printed": "639",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:639."
      },
      {
+      "id": "src-428175e4ab",
       "date": "1948",
       "title": "1948年 通讯录",
-      "permalink": "57881aad4d",
       "printed": "330–38",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 11:330–38."
      }
@@ -2045,7 +2045,7 @@
     "type": "residence",
     "occupant": "John K. Fairbank, Wilma Fairbank",
     "context": "Zhu visited the Fairbanks here in 1947; recalled in 1972",
-    "notes": "1972 entry prints '211 Winthrop St.' (permalink ac7d08e8bc); original volume (vol. 21 p. 129) confirms 211 in print, but the Fairbank house was 41 Winthrop St (1947-03-20, permalink 2d7319a1d8, prints 41). The China Quarterly obituary places the Fairbanks at 41 Winthrop Street; City Master Addresses List has 41 Winthrop St and no 211 Winthrop St. Treated as one place.",
+    "notes": "1972 entry prints '211 Winthrop St.' ; original volume (vol. 21 p. 129) confirms 211 in print, but the Fairbank house was 41 Winthrop St (1947-03-20, prints 41). The China Quarterly obituary places the Fairbanks at 41 Winthrop Street; City Master Addresses List has 41 Winthrop St and no 211 Winthrop St. Treated as one place.",
     "location_basis": "inferred",
     "geocode_query": "41 Winthrop St, Cambridge, MA, USA",
     "geocode_label": "41, Winthrop Street, Riverside, Cambridge, Middlesex County, Massachusetts, 02318, United States",
@@ -2055,16 +2055,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-0aaefee109",
       "date": "1947-03-20",
       "title": "1947年3月20日",
-      "permalink": "2d7319a1d8",
       "printed": "400–401",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:400–401."
      },
      {
+      "id": "src-91d0840ff4",
       "date": "1972-06-20",
       "title": "1972年6月20日",
-      "permalink": "ac7d08e8bc",
       "printed": "129–30",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2011), 21:129–30."
      }
@@ -2115,9 +2115,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-f72458ba7c",
       "date": "1947-04-26",
       "title": "1947年4月26日",
-      "permalink": "813ad94879",
       "printed": "428–29",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:428–29."
      }
@@ -2143,7 +2143,7 @@
     "type": "institution",
     "occupant": "Harvard Alumni Bulletin",
     "context": "Subscription address given in 1948 杂记: 'Harvard Alum. Bull. ... (54 Duister St., Cambridge)'",
-    "notes": "Printed '54 Duister St.' (permalink b8e586cad2, pp. 312–319); likely Dunster St. Occupant verified: the Harvard Crimson (27 Feb 1947) reported the Alumni Bulletin occupied part of the first floor at 54 Dunster Street, and a later Crimson history notes the Bulletin's staffs were housed there until 1954. City Master Addresses List has 54 Dunster St and no Duister Street.",
+    "notes": "Printed '54 Duister St.' (pp. 312–319); likely Dunster St. Occupant verified: the Harvard Crimson (27 Feb 1947) reported the Alumni Bulletin occupied part of the first floor at 54 Dunster Street, and a later Crimson history notes the Bulletin's staffs were housed there until 1954. City Master Addresses List has 54 Dunster St and no Duister Street.",
     "location_basis": "inferred",
     "geocode_query": "54 Dunster St, Cambridge, MA, USA",
     "geocode_label": "52;54, Dunster Street, Riverside, Cambridge, Middlesex County, Massachusetts, 02318, United States",
@@ -2153,9 +2153,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-9b30efbac1",
       "date": "1948",
       "title": "1948年 杂记",
-      "permalink": "b8e586cad2",
       "printed": "312–19",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 11:312–19."
      }
@@ -2213,9 +2213,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-34e02dbe37",
       "date": "1941-02-04",
       "title": "致 Feiber 设备公司函稿〔请把设备发往香港〕",
-      "permalink": "dd1d6f04a6",
       "printed": "117",
       "citation": "Zhu Kezhen 竺可桢, “Zhi Feiber shebei gongsi hangao [qing ba shebei fa wang Xianggang] 致 Feiber 设备公司函稿〔请把设备发往香港〕,” 1941年2月4日, in Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2013), 24:117."
      }
@@ -2251,9 +2251,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-fe8f19cf2a",
       "date": "1949-02-10",
       "title": "致赵元任函〔结算账目〕",
-      "permalink": "2509c7ae88",
       "printed": "487",
       "citation": "Zhu Kezhen 竺可桢, “Zhi Zhao Yuanren han [jiesuan zhangmu] 致赵元任函〔结算账目〕,” 1949年2月10日, in Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2013), 24:487."
      }
@@ -2289,9 +2289,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-46e9135944",
       "date": "1947-02-19",
       "title": "1947年2月19日",
-      "permalink": "913f0366f9",
       "printed": "377–78",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:377–78."
      }
@@ -2327,9 +2327,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-46e9135944",
       "date": "1947-02-19",
       "title": "1947年2月19日",
-      "permalink": "913f0366f9",
       "printed": "377–78",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:377–78."
      }
@@ -2365,9 +2365,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-46e9135944",
       "date": "1947-02-19",
       "title": "1947年2月19日",
-      "permalink": "913f0366f9",
       "printed": "377–78",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:377–78."
      }
@@ -2403,9 +2403,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-a08724300c",
       "date": "1947-04-22",
       "title": "1947年4月22日",
-      "permalink": "6ad941a0e8",
       "printed": "425–26",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:425–26."
      }
@@ -2441,9 +2441,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-a08724300c",
       "date": "1947-04-22",
       "title": "1947年4月22日",
-      "permalink": "6ad941a0e8",
       "printed": "425–26",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:425–26."
      }
@@ -2479,9 +2479,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-32e511549e",
       "date": "1947-04-23",
       "title": "1947年4月23日",
-      "permalink": "75a14359ef",
       "printed": "426",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:426."
      }
@@ -2517,16 +2517,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-f72458ba7c",
       "date": "1947-04-26",
       "title": "1947年4月26日",
-      "permalink": "813ad94879",
       "printed": "428–29",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:428–29."
      },
      {
+      "id": "src-fcd2cb0f6a",
       "date": "1947-05-05",
       "title": "1947年5月5日",
-      "permalink": "6726140832",
       "printed": "435",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:435."
      }
@@ -2562,9 +2562,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-59d6e5b721",
       "date": "1947-04-03",
       "title": "1947年4月3日",
-      "permalink": "a6e78e3c4a",
       "printed": "411",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:411."
      }
@@ -2600,9 +2600,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-929b54348b",
       "date": "1947-04-19",
       "title": "1947年4月19日",
-      "permalink": "ada37efb23",
       "printed": "422–23",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:422–23."
      }
@@ -2638,9 +2638,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-46e9135944",
       "date": "1947-02-19",
       "title": "1947年2月19日",
-      "permalink": "913f0366f9",
       "printed": "377–78",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:377–78."
      }
@@ -2676,9 +2676,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-42a1065d19",
       "date": "1947-03-19",
       "title": "1947年3月19日",
-      "permalink": "c99c6ba0d5",
       "printed": "399–400",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:399–400."
      }
@@ -2714,9 +2714,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-46e9135944",
       "date": "1947-02-19",
       "title": "1947年2月19日",
-      "permalink": "913f0366f9",
       "printed": "377–78",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:377–78."
      }
@@ -2752,9 +2752,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-fc0898eee4",
       "date": "1947-04-28",
       "title": "1947年4月28日",
-      "permalink": "66675b95aa",
       "printed": "430–31",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:430–31."
      }
@@ -2790,16 +2790,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-64a386f3a3",
       "date": "1947-02-15",
       "title": "1947年2月15日",
-      "permalink": "1e5597da37",
       "printed": "374–75",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:374–75."
      },
      {
+      "id": "src-d1a99cefff",
       "date": "1947-03-01",
       "title": "1947年3月1日",
-      "permalink": "8a6d343c95",
       "printed": "386",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:386."
      }
@@ -2835,9 +2835,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-2aa08f959c",
       "date": "1947-04-13",
       "title": "1947年4月13日",
-      "permalink": "ec1b7db91c",
       "printed": "418",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:418."
      }
@@ -2873,9 +2873,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-d39ee38604",
       "date": "1947-04-17",
       "title": "1947年4月17日",
-      "permalink": "9c0b741770",
       "printed": "421",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:421."
      }
@@ -2911,9 +2911,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-3194a61f9b",
       "date": "1947-03-17",
       "title": "1947年3月17日",
-      "permalink": "5f4f90629b",
       "printed": "398",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:398."
      }
@@ -2949,16 +2949,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-3194a61f9b",
       "date": "1947-03-17",
       "title": "1947年3月17日",
-      "permalink": "5f4f90629b",
       "printed": "398",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:398."
      },
      {
+      "id": "src-89d44a1e9b",
       "date": "1947-05-03",
       "title": "1947年5月3日",
-      "permalink": "392f0c3c6a",
       "printed": "433–34",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:433–34."
      }
@@ -3002,9 +3002,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-8264da18e0",
       "date": "1947-04-25",
       "title": "1947年4月25日",
-      "permalink": "94db85c5e1",
       "printed": "427–28",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:427–28."
      }
@@ -3040,9 +3040,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-32e511549e",
       "date": "1947-04-23",
       "title": "1947年4月23日",
-      "permalink": "75a14359ef",
       "printed": "426",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:426."
      }
@@ -3078,9 +3078,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-2f330953fa",
       "date": "1947-02-27",
       "title": "1947年2月27日",
-      "permalink": "98a38aa1e7",
       "printed": "384–85",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:384–85."
      }
@@ -3106,7 +3106,7 @@
     "type": "business",
     "occupant": "Rail ticket office",
     "context": "Zhu bought a ticket to Worcester here in 1947",
-    "notes": "Diary 1947-03-13 (permalink 4b6d1118ed, p. 395) says 'Park Square 十号' with no business or building name. Mapped to the Park Square area only (area-level precision), not to a specific building.",
+    "notes": "Diary 1947-03-13 (p. 395) says 'Park Square 十号' with no business or building name. Mapped to the Park Square area only (area-level precision), not to a specific building.",
     "location_basis": "inferred",
     "geocode_query": "10 Park Square, Boston, MA, USA",
     "geocode_label": "Park Square, Downtown, Boston, Suffolk County, Massachusetts, 02108, United States",
@@ -3116,9 +3116,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-f54038b286",
       "date": "1947-03-13",
       "title": "1947年3月13日",
-      "permalink": "4b6d1118ed",
       "printed": "395",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:395."
      }
@@ -3162,9 +3162,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-428175e4ab",
       "date": "1948",
       "title": "1948年 通讯录",
-      "permalink": "57881aad4d",
       "printed": "330–38",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 11:330–38."
      }
@@ -3200,9 +3200,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-59d6e5b721",
       "date": "1947-04-03",
       "title": "1947年4月3日",
-      "permalink": "a6e78e3c4a",
       "printed": "411",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:411."
      }
@@ -3238,23 +3238,23 @@
     "n_entries": "3",
     "sources": [
      {
+      "id": "src-6a9c19b330",
       "date": "1947-04-04",
       "title": "1947年4月4日",
-      "permalink": "89297c7fe2",
       "printed": "412",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:412."
      },
      {
+      "id": "src-77d8a180cd",
       "date": "1947-04-05",
       "title": "1947年4月5日",
-      "permalink": "0763b05e87",
       "printed": "412–13",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:412–13."
      },
      {
+      "id": "src-a08724300c",
       "date": "1947-04-22",
       "title": "1947年4月22日",
-      "permalink": "6ad941a0e8",
       "printed": "425–26",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:425–26."
      }
@@ -3290,9 +3290,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-59d6e5b721",
       "date": "1947-04-03",
       "title": "1947年4月3日",
-      "permalink": "a6e78e3c4a",
       "printed": "411",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:411."
      }
@@ -3328,9 +3328,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-2f330953fa",
       "date": "1947-02-27",
       "title": "1947年2月27日",
-      "permalink": "98a38aa1e7",
       "printed": "384–85",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:384–85."
      }
@@ -3366,16 +3366,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-fc0898eee4",
       "date": "1947-04-28",
       "title": "1947年4月28日",
-      "permalink": "66675b95aa",
       "printed": "430–31",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:430–31."
      },
      {
+      "id": "src-f1f725e894",
       "date": "1947-04-29",
       "title": "1947年4月29日",
-      "permalink": "4f3335fd5b",
       "printed": "431",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:431."
      }
@@ -3411,9 +3411,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-912f8c06c1",
       "date": "1947-03-22",
       "title": "1947年3月22日",
-      "permalink": "7938a8f59f",
       "printed": "402–3",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:402–3."
      }
@@ -3449,16 +3449,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-1916039eb8",
       "date": "1947-03-02",
       "title": "1947年3月2日",
-      "permalink": "24a5cb9958",
       "printed": "386–87",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:386–87."
      },
      {
+      "id": "src-33a28668fb",
       "date": "1947-03-08",
       "title": "1947年3月8日",
-      "permalink": "ab90d006e3",
       "printed": "391–92",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:391–92."
      }
@@ -3502,9 +3502,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-6f25235a8d",
       "date": "1947-04-30",
       "title": "1947年4月30日",
-      "permalink": "989d8666c0",
       "printed": "431–32",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:431–32."
      }
@@ -3530,7 +3530,7 @@
     "type": "residence",
     "occupant": "Mr. and Mrs. Cowles",
     "context": "Zhu had tea with the Cowleses in 1947",
-    "notes": "Diary 1947-04-13 (permalink ec1b7db91c, p. 418) records tea at Mr. & Mrs. Cowles, '65 Cedar Ave.', Melrose. House number not found: current City of Melrose assessor data returns Cedar North Park, Cedar South Park and Cedarwood Lane for 'Cedar' but no Cedar Avenue; the digitized 1940 Melrose directory likewise shows Cedar Park / South Cedar Park, no Cedar Avenue entries. Mapped at street level to the OSM 'Cedar Avenue' service road centroid; the exact historic location is unverified.",
+    "notes": "Diary 1947-04-13 (p. 418) records tea at Mr. & Mrs. Cowles, '65 Cedar Ave.', Melrose. House number not found: current City of Melrose assessor data returns Cedar North Park, Cedar South Park and Cedarwood Lane for 'Cedar' but no Cedar Avenue; the digitized 1940 Melrose directory likewise shows Cedar Park / South Cedar Park, no Cedar Avenue entries. Mapped at street level to the OSM 'Cedar Avenue' service road centroid; the exact historic location is unverified.",
     "location_basis": "inferred",
     "geocode_query": "65 Cedar Ave, Melrose, MA, USA",
     "geocode_label": "Cedar Avenue, Windsor at Oak Grove, Melrose, Middlesex County, Massachusetts, 02176, United States",
@@ -3540,9 +3540,9 @@
     "n_entries": "1",
     "sources": [
      {
+      "id": "src-2aa08f959c",
       "date": "1947-04-13",
       "title": "1947年4月13日",
-      "permalink": "ec1b7db91c",
       "printed": "418",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:418."
      }
@@ -3593,16 +3593,16 @@
     "n_entries": "2",
     "sources": [
      {
+      "id": "src-a2a0338c14",
       "date": "1945",
       "title": "1945年 通讯录",
-      "permalink": "99cfac6040",
       "printed": "607–13",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 9:607–13."
      },
      {
+      "id": "src-2abc7b3c78",
       "date": "1958-05-31",
       "title": "1958年5月31日",
-      "permalink": "316eb1d5e8",
       "printed": "105–6",
       "citation": "Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, n.d.), 15:105–6."
      }

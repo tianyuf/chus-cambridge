@@ -7,6 +7,7 @@ each curated address against the diary text, and writes data/addresses.csv.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import os
 import re
@@ -149,10 +150,10 @@ ROWS = [
     dict(id="cam-64-oxford", address="64 Oxford St", city="Cambridge", area="Cambridge", type="own",
          occupant="竺可桢",
          context="Zhu's student lodging (c. 1916–17), landlord unnamed; revisited in 1947, already demolished by 1933; recalled in 1967",
-         notes="Text also writes 牛津街64号. Site now Harvard's McKay engineering area; Zhu notes the old house was already gone by 1933 (1947-02-23, permalink e928e291b1; see also 1947-03-15, 9557c7ce76). Marker is the current 64 Oxford St address point/parcel, approximate for the historic lodging.",
+         notes="Text also writes 牛津街64号. Site now Harvard's McKay engineering area; Zhu notes the old house was already gone by 1933 (1947-02-23; see also 1947-03-15). Marker is the current 64 Oxford St address point/parcel, approximate for the historic lodging.",
          location_basis="inferred",
          location_sources=[
-             src("cam_master", "Official address points list the modern '64 Oxford St' parcel used for the marker; it is not the demolished 1910s lodging (see diary 1947-02-23, permalink e928e291b1)."),
+             src("cam_master", "Official address points list the modern '64 Oxford St' parcel used for the marker; it is not the demolished 1910s lodging (see diary 1947-02-23)."),
          ],
          patterns=[r"64\s+Oxford", r"牛津街\s*64"]),
     dict(id="cam-28-mellen", address="28 Mellen St", city="Cambridge", area="Cambridge", type="own",
@@ -263,7 +264,7 @@ ROWS = [
          notes="", patterns=[r"60\s+Garden", r"Garden\s+St\.?\s*(?:No\.\s*)?60"]),
     dict(id="cam-310-garfield", address="310 Garfield St", city="Cambridge", area="Cambridge", type="residence",
          occupant="叶楷", context="Address in 1948 通讯录",
-         notes="Printed '310 Garfield St.' in the 1948 通讯录 (confirmed in scan; permalink 57881aad4d, pp. 330–338). No 310 Garfield St in the current City of Cambridge Master Addresses List; geocoders return only the Garfield Street centroid, so the marker is street-level and the exact house is unverified.",
+         notes="Printed '310 Garfield St.' in the 1948 通讯录 (confirmed in scan; pp. 330–338). No 310 Garfield St in the current City of Cambridge Master Addresses List; geocoders return only the Garfield Street centroid, so the marker is street-level and the exact house is unverified.",
          location_basis="inferred",
          location_sources=[
              src("cam_master", "Official address points list Garfield Street addresses (e.g., 16–81 Garfield St) but no 310 Garfield St, so the house number cannot be located in current city data; mapped to the street centroid only."),
@@ -310,7 +311,7 @@ ROWS = [
     dict(id="cam-290-mass", address="290 Massachusetts Ave", city="Cambridge", area="Cambridge", type="residence",
          occupant="郑子政; 钮因美; 赵忠尧; 钟士模; 叶允竞",
          context="Apartment building near Central Square used by several Chinese scholars (1939–1947)",
-         notes="1938 list prints '90 Mass. Ave.' for 郑子政's Suite 8 (permalink 295d58c181); 1939 gives 290 and 1946 gives 290 for 钮因美 (Room 7); 1947 diary entries also use 290 (e.g., 1947-03-03, 1947-03-18). 90 is most likely a typo: City Master Addresses List has 290 Massachusetts Ave and no 90 Massachusetts Ave. Treated as one place.",
+         notes="1938 list prints '90 Mass. Ave.' for 郑子政's Suite 8 ; 1939 gives 290 and 1946 gives 290 for 钮因美 (Room 7); 1947 diary entries also use 290 (e.g., 1947-03-03, 1947-03-18). 90 is most likely a typo: City Master Addresses List has 290 Massachusetts Ave and no 90 Massachusetts Ave. Treated as one place.",
          location_basis="inferred",
          location_sources=[
              src("cam_master", "Official address points list '290 Massachusetts Ave' and no 90 Massachusetts Ave, corroborating 290 as the real address and 90 as a likely typo."),
@@ -344,7 +345,7 @@ ROWS = [
          patterns=[r"81\s+Spark", r"Spark[s]?\s+St\.?\s*81"]),
     dict(id="cam-12-summer", address="12 Sumner Road", city="Cambridge", area="Cambridge", type="residence",
          occupant="张宝堃 (Pao-Kun Chang)", context="Address in 1948 通讯录",
-         notes="Printed '12 Summer Road' in the 1948 通讯录 (permalink 57881aad4d, pp. 330–338, confirmed in scan); no Summer Road in Cambridge. Mapped to 12 Sumner Road: City Master Addresses List has 12 Sumner Rd and no Summer Road; 1908 Harvard Crimson directory lists a freshman at 12 Sumner Road; Harvard's Cambridge Buildings street history records Sumner Street renamed Sumner Road in 1906. Diary 1947-03-30 (permalink 3c261417ba) separately recalls Chinese students living on Sumner Road in 1916.",
+         notes="Printed '12 Summer Road' in the 1948 通讯录 (pp. 330–338, confirmed in scan); no Summer Road in Cambridge. Mapped to 12 Sumner Road: City Master Addresses List has 12 Sumner Rd and no Summer Road; 1908 Harvard Crimson directory lists a freshman at 12 Sumner Road; Harvard's Cambridge Buildings street history records Sumner Street renamed Sumner Road in 1906. Diary 1947-03-30 separately recalls Chinese students living on Sumner Road in 1916.",
          location_basis="inferred",
          location_sources=[
              src("cam_master", "Official address points list '12 Sumner Rd' and no Summer Road."),
@@ -365,7 +366,7 @@ ROWS = [
          patterns=[r"66\s+Wendell"]),
     dict(id="cam-41-winthrop", address="41 Winthrop St", city="Cambridge", area="Cambridge", type="residence",
          occupant="John K. Fairbank, Wilma Fairbank", context="Zhu visited the Fairbanks here in 1947; recalled in 1972",
-         notes="1972 entry prints '211 Winthrop St.' (permalink ac7d08e8bc); original volume (vol. 21 p. 129) confirms 211 in print, but the Fairbank house was 41 Winthrop St (1947-03-20, permalink 2d7319a1d8, prints 41). The China Quarterly obituary places the Fairbanks at 41 Winthrop Street; City Master Addresses List has 41 Winthrop St and no 211 Winthrop St. Treated as one place.",
+         notes="1972 entry prints '211 Winthrop St.' ; original volume (vol. 21 p. 129) confirms 211 in print, but the Fairbank house was 41 Winthrop St (1947-03-20, prints 41). The China Quarterly obituary places the Fairbanks at 41 Winthrop Street; City Master Addresses List has 41 Winthrop St and no 211 Winthrop St. Treated as one place.",
          location_basis="inferred",
          location_sources=[
              src("fairbank_obit", "Obituary of John King Fairbank: on his return to Harvard in 1936, 'Soon he and Wilma were ensconced in their house at 41 Winthrop Street'."),
@@ -378,7 +379,7 @@ ROWS = [
     dict(id="cam-54-dunster", address="54 Dunster St", city="Cambridge", area="Cambridge", type="institution",
          occupant="Harvard Alumni Bulletin",
          context="Subscription address given in 1948 杂记: 'Harvard Alum. Bull. ... (54 Duister St., Cambridge)'",
-         notes="Printed '54 Duister St.' (permalink b8e586cad2, pp. 312–319); likely Dunster St. Occupant verified: the Harvard Crimson (27 Feb 1947) reported the Alumni Bulletin occupied part of the first floor at 54 Dunster Street, and a later Crimson history notes the Bulletin's staffs were housed there until 1954. City Master Addresses List has 54 Dunster St and no Duister Street.",
+         notes="Printed '54 Duister St.' (pp. 312–319); likely Dunster St. Occupant verified: the Harvard Crimson (27 Feb 1947) reported the Alumni Bulletin occupied part of the first floor at 54 Dunster Street, and a later Crimson history notes the Bulletin's staffs were housed there until 1954. City Master Addresses List has 54 Dunster St and no Duister Street.",
          location_basis="inferred",
          location_sources=[
              src("crimson_alumni_1947", "Reports that the University's building at 54 Dunster Street housed the Harvard Alumni Bulletin, which would 'continue to occupy part of the first floor of the Dunster Street building'."),
@@ -467,7 +468,7 @@ ROWS = [
          notes="", patterns=[r"Park\s+St\.?\s*二号", r"2\s+Park\s+St"]),
     dict(id="bos-10-park-square", address="10 Park Square", city="Boston", area="Boston", type="business",
          occupant="Rail ticket office", context="Zhu bought a ticket to Worcester here in 1947",
-         notes="Diary 1947-03-13 (permalink 4b6d1118ed, p. 395) says 'Park Square 十号' with no business or building name. Mapped to the Park Square area only (area-level precision), not to a specific building.",
+         notes="Diary 1947-03-13 (p. 395) says 'Park Square 十号' with no business or building name. Mapped to the Park Square area only (area-level precision), not to a specific building.",
          location_basis="inferred",
          location_sources=[
              src("blc_stables", "Boston Landmarks Commission study report describes the 'Park Square–Stuart Street Area' and the surrounding 'area known as Park Square' in downtown Boston; it does not identify any building at 10 Park Square, so the marker is area-level only."),
@@ -510,7 +511,7 @@ ROWS = [
          notes="", patterns=[r"Waltham\s+High\s+St\.?\s*40", r"High\s+St\.?\s*40"]),
     dict(id="sub-65-cedar-melrose", address="65 Cedar Ave", city="Melrose", area="Nearby", type="residence",
          occupant="Mr. and Mrs. Cowles", context="Zhu had tea with the Cowleses in 1947",
-         notes="Diary 1947-04-13 (permalink ec1b7db91c, p. 418) records tea at Mr. & Mrs. Cowles, '65 Cedar Ave.', Melrose. House number not found: current City of Melrose assessor data returns Cedar North Park, Cedar South Park and Cedarwood Lane for 'Cedar' but no Cedar Avenue; the digitized 1940 Melrose directory likewise shows Cedar Park / South Cedar Park, no Cedar Avenue entries. Mapped at street level to the OSM 'Cedar Avenue' service road centroid; the exact historic location is unverified.",
+         notes="Diary 1947-04-13 (p. 418) records tea at Mr. & Mrs. Cowles, '65 Cedar Ave.', Melrose. House number not found: current City of Melrose assessor data returns Cedar North Park, Cedar South Park and Cedarwood Lane for 'Cedar' but no Cedar Avenue; the digitized 1940 Melrose directory likewise shows Cedar Park / South Cedar Park, no Cedar Avenue entries. Mapped at street level to the OSM 'Cedar Avenue' service road centroid; the exact historic location is unverified.",
          location_basis="inferred",
          location_sources=[
              src("melrose_assessor", "Current City of Melrose assessor property search for 'Cedar' returns Cedar North Park, Cedar South Park and Cedarwood Lane, but no Cedar Avenue and no 65 Cedar Ave; the exact house cannot be located."),
@@ -606,6 +607,12 @@ def citation_for(series: str, volume: int, ps, pe, permalink: str) -> str:
     return diary_citation(volume, ps, pe)
 
 
+def make_source_id(volume, printed, date, title, content) -> str:
+    """Stable app-owned source ID (never exposes the internal corpus permalink)."""
+    key = "\x1f".join([str(volume), str(printed), str(date), str(title), (content or "")[:300]])
+    return "src-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:10]
+
+
 def main() -> None:
     conn = sqlite3.connect(CORPUS)
     entries_by_series = {}
@@ -623,6 +630,7 @@ def main() -> None:
     out_rows = []
     missing = []
     entries_bundle = {}
+    source_ids = {}
     for spec in ROWS:
         pats = [re.compile(p) for p in spec["patterns"]]
         series = spec.get("series", "diary")
@@ -632,19 +640,23 @@ def main() -> None:
             if any(p.search(content) for p in pats):
                 citation = citation_for(series, volume, ps, pe, permalink)
                 printed = page_range(ps, pe)
+                sid = make_source_id(volume, printed, date_iso or title, title, content)
+                if sid in source_ids and source_ids[sid] != permalink:
+                    raise SystemExit(f"Source ID collision for {sid}")
+                source_ids[sid] = permalink
                 matches.append({
+                    "id": sid,
                     "date": date_iso or title,
                     "title": title,
-                    "permalink": permalink,
                     "printed": printed,
                     "citation": citation,
                 })
-                if permalink not in entries_bundle:
+                if sid not in entries_bundle:
                     try:
                         fns = json.loads(footnotes) if footnotes else []
                     except Exception:
                         fns = []
-                    entries_bundle[permalink] = {
+                    entries_bundle[sid] = {
                         "title": title,
                         "date": date_original or date_iso or title,
                         "printed": printed,
@@ -684,6 +696,10 @@ def main() -> None:
 
     if missing:
         raise SystemExit(f"No corpus matches for: {missing}")
+
+    public_blob = json.dumps(out_rows, ensure_ascii=False) + json.dumps(entries_bundle, ensure_ascii=False)
+    if re.search(r"permalink", public_blob, re.I):
+        raise SystemExit("Internal Wenku permalink leaked into public dataset output")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", newline="", encoding="utf-8") as fh:
