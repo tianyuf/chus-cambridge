@@ -23,6 +23,8 @@ Published at **https://tianyuf.github.io/chus-cambridge/** via GitHub Pages.
 - **No Diary / Works distinction in the interface**: all citations refer to 《竺可桢全集》.
 - No “inferred” tags; the sources list combines full-text entries and location reference citations without status labels.
 - **Normalized names**: Chinese individuals use `中文姓名 (Romanized name)`; Western names omit titles and role labels; organizations omit role/branch words. Corrected canonical forms include 卞学鐄 (Theodore Pian), 吴文泷, 张宝堃 (Pao-Kun Chang), and 郝守谦 (S. C. Ho).
+- **Curated people index (`data/people.json`)**: 12 recurring people with stable IDs, verified Chinese forms, pinyin, historical romanizations and aliases. Search aliases include punctuation/spacing variants and work alongside area/category/year filters (e.g. 张宝堃 / Zhang Baokun / Pao-Kun Chang → 8 Irving Terrace, 12 Sumner Road, 2 Divinity Ave; 竺可桢 / 竺可楨 / Zhu Kezhen / Coching Chu → the same four places; 秦元勋 → 10 Mellen St and Apley Court). Indexed names in place details are clickable and open a person view listing associated places, relationships (resident, temporary resident, contact address, correspondence address, etc.) and reusing place details/reader navigation. Unindexed occupant labels remain plain text.
+- **Open in Google Maps**: place details with valid coordinates include an ordinary external link to `https://www.google.com/maps/search/?api=1&query=LAT%2CLON` (approximate wording for street-/area-level points, no embedded API, state preserved in a new tab); unresolved records without coordinates hide the link.
 
 ## Files
 
@@ -36,6 +38,7 @@ Published at **https://tianyuf.github.io/chus-cambridge/** via GitHub Pages.
 | `build_map.py` | Injects CSV columns into `map_template.html` → `index.html` (entries are fetched lazily, not embedded) |
 | `data/addresses.csv` | One row per address: occupant, context, notes, coordinates, geocode precision, all matching source citations, location references |
 | `data/entries.json` | Full text of all 85 unique cited entries, keyed by app-owned source ID |
+| `data/people.json` | Curated people index: stable IDs, Chinese forms, pinyin, romanizations/aliases, curated place associations and relationships |
 | `data/addresses.geojson` | GeoJSON version of the dataset |
 | `data/geocode_cache.json` | Cached Nominatim responses |
 | `vendor/maplibre-gl/` | MapLibre GL JS 4.7.1 (BSD-3-Clause) |

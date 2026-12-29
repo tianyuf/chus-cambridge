@@ -518,6 +518,53 @@
   .source-link { cursor: pointer; }
   .empty-sources { font-size: 12px; color: var(--md-on-surface-variant); margin: 0; }
 
+  .person-link {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: var(--md-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    cursor: pointer;
+  }
+  .person-link:hover { color: #17384f; }
+  .person-link:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; border-radius: 2px; }
+
+  .person-subtitle { margin: 0 0 4px; font-size: 14px; color: var(--md-on-surface-variant); }
+  .person-aliases { margin: 0 0 18px; font-size: 12px; color: var(--md-on-surface-variant); }
+  .person-places { display: flex; flex-direction: column; gap: 8px; }
+  .person-place-item {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 10px;
+    background: var(--md-surface-container-lowest);
+    padding: 10px 10px 10px 12px;
+    color: var(--md-on-surface);
+    transition: background .15s, border-color .15s;
+  }
+  .person-place-item:hover { background: var(--md-surface-container); border-color: var(--md-outline); }
+  .person-place-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .person-place-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .person-place-address { font-size: 13px; font-weight: 500; }
+  .relation-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: var(--md-surface-container-high);
+    color: var(--md-on-surface-variant);
+  }
+  .person-place-note { font-size: 12px; color: var(--md-on-surface-variant); line-height: 1.45; }
+  .person-place-meta { font-size: 11px; color: var(--md-on-surface-variant); opacity: .85; }
+  .detail-google-link { margin: 0 0 14px; }
+
   /* M3 dialog */
   .dialog-scrim {
     position: fixed; inset: 0;
@@ -725,6 +772,10 @@
         <p class="precision-note" id="detail-precision" hidden></p>
         <p class="detail-context" id="detail-context"></p>
         <p class="detail-notes" id="detail-notes"></p>
+        <a class="source-item source-link detail-google-link" id="detail-google" target="_blank" rel="noopener noreferrer" hidden>
+          <span class="source-citation" id="detail-google-label"></span>
+          <span class="material-symbols-outlined source-icon" aria-hidden="true">open_in_new</span>
+        </a>
         <section class="sources" aria-label="Sources">
           <h3 class="sources-heading">Sources</h3>
           <div class="source-list" id="sources-list"></div>
@@ -752,11 +803,28 @@
     <button class="text-btn" id="reader-done" type="button">Close</button>
   </div>
 </div>
+<div class="dialog-scrim" id="person-scrim" hidden></div>
+<div class="md-dialog" id="person-dialog" role="dialog" aria-modal="true" aria-labelledby="person-title" hidden>
+  <div class="dialog-header">
+    <h2 id="person-title"></h2>
+    <button class="icon-btn" id="person-close" type="button" aria-label="Close person"><span class="material-symbols-outlined">close</span></button>
+  </div>
+  <div class="dialog-body">
+    <p class="person-subtitle" id="person-subtitle"></p>
+    <p class="person-aliases" id="person-aliases"></p>
+    <h3 class="sources-heading">Associated places</h3>
+    <div class="person-places" id="person-places"></div>
+  </div>
+  <div class="dialog-actions">
+    <button class="text-btn" id="person-done" type="button">Close</button>
+  </div>
+</div>
 <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 
 <script src="vendor/maplibre-gl/maplibre-gl.js"></script>
 <script>
 const DATA = /*__DATA__*/[];
+const PEOPLE = /*__PEOPLE__*/[];
 
 const TYPE_ORDER = ["own", "residence", "medical", "institution", "business", "restaurant"];
 const TYPE_LABELS = {
@@ -844,6 +912,26 @@ function findSourceRecord(sourceId, preferredPlaceId) {
   return list[0];
 }
 
+/* ---------- Curated people index ---------- */
+const PERSON_BY_ID = new Map();
+const PLACE_PERSON_INDEX = new Map();
+function personSearchTerms(person) {
+  return Array.from(new Set([
+    person.display, person.display_en, person.pinyin,
+    ...(person.chinese_forms || []),
+    ...(person.romanizations || []),
+    ...(person.aliases || [])
+  ].filter(Boolean)));
+}
+for (const person of PEOPLE) {
+  PERSON_BY_ID.set(person.id, person);
+  person._searchTerms = personSearchTerms(person);
+  for (const assoc of person.associations || []) {
+    if (!PLACE_PERSON_INDEX.has(assoc.placeId)) PLACE_PERSON_INDEX.set(assoc.placeId, []);
+    PLACE_PERSON_INDEX.get(assoc.placeId).push({ person, association: assoc });
+  }
+}
+
 /* ---------- Search normalization ---------- */
 const ABBREVIATIONS = {
   st: "street", str: "street", ave: "avenue", av: "avenue", rd: "road",
@@ -864,11 +952,15 @@ function normalizeText(value) {
 function rowHaystack(row) {
   return normalizeText([
     row.address, row.city, row.occupant, row.context, row.notes, row.type,
-    AREA_LABELS[row.area] || "", (row.sources || []).map(s => s.citation || "").join(" ")
+    AREA_LABELS[row.area] || ""
   ].join(" "));
 }
 for (const row of DATA) {
-  row._searchHay = rowHaystack(row);
+  const personTerms = (PLACE_PERSON_INDEX.get(row.id) || []).flatMap(x => x.person._searchTerms);
+  const baseHay = rowHaystack(row);
+  const aliasHay = normalizeText(personTerms.join(" "));
+  row._searchHay = aliasHay ? baseHay + " " + aliasHay : baseHay;
+  row._searchCompact = row._searchHay.replace(/\s+/g, "");
   row._approx = !!(row.geocode_precision && row.geocode_precision !== "building");
 }
 
@@ -878,7 +970,9 @@ function matches(row) {
   if (state.year !== "all" && !row._years.has(state.year)) return false;
   const q = normalizeText(state.search);
   if (!q) return true;
-  return row._searchHay.includes(q);
+  if (row._searchHay.includes(q)) return true;
+  const compact = q.replace(/\s+/g, "");
+  return compact.length >= 4 && row._searchCompact.includes(compact);
 }
 function yearOf(dateStr) {
   const y = parseInt(String(dateStr || "").slice(0, 4), 10);
@@ -950,10 +1044,15 @@ function showMapFallback() {
   const mapEl = document.getElementById("map");
   if (mapEl) mapEl.style.display = "none";
 }
+function hasValidCoords(row) {
+  return typeof row.lat === "number" && typeof row.lon === "number" &&
+    Number.isFinite(row.lat) && Number.isFinite(row.lon) &&
+    Math.abs(row.lat) <= 90 && Math.abs(row.lon) <= 180;
+}
 function rowsToFC(rows) {
   return {
     type: "FeatureCollection",
-    features: rows.map(r => ({
+    features: rows.filter(hasValidCoords).map(r => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: [r.lon, r.lat] },
       properties: {
@@ -1065,12 +1164,12 @@ function fitRows(rows, maxZoom) {
   if (!map || mapFailed || !mapLoaded || !rows.length) return;
   try {
     const bounds = new maplibregl.LngLatBounds();
-    for (const r of rows) bounds.extend([r.lon, r.lat]);
+    for (const r of rows.filter(hasValidCoords)) bounds.extend([r.lon, r.lat]);
     map.fitBounds(bounds, { padding: { top: 50, bottom: 50, left: 50, right: 50 }, maxZoom: maxZoom || 14, duration: 0 });
   } catch (err) {}
 }
 function flyToRow(row) {
-  if (!map || mapFailed || !mapLoaded) return;
+  if (!map || mapFailed || !mapLoaded || !hasValidCoords(row)) return;
   try { map.easeTo({ center: [row.lon, row.lat], zoom: Math.max(map.getZoom(), 15), duration: 450 }); } catch (err) {}
 }
 function initMap() {
@@ -1423,11 +1522,51 @@ function renderSources(row) {
   }
 }
 
+function renderOccupant(row) {
+  const el = document.getElementById("detail-occupant");
+  const text = row.occupant || "";
+  el.textContent = "";
+  const associations = (PLACE_PERSON_INDEX.get(row.id) || []).filter(x =>
+    x.association.linkText && text.includes(x.association.linkText));
+  if (!associations.length) {
+    el.textContent = text;
+    return;
+  }
+  const candidates = [];
+  for (const { person, association } of associations) {
+    let idx = text.indexOf(association.linkText);
+    while (idx !== -1) {
+      candidates.push({ start: idx, end: idx + association.linkText.length, person });
+      idx = text.indexOf(association.linkText, idx + 1);
+    }
+  }
+  candidates.sort((a, b) => (a.start - b.start) || (b.end - a.end));
+  const chosen = [];
+  let cursor = 0;
+  for (const c of candidates) {
+    if (c.start >= cursor) { chosen.push(c); cursor = c.end; }
+  }
+  let pos = 0;
+  for (const c of chosen) {
+    if (c.start > pos) el.appendChild(document.createTextNode(text.slice(pos, c.start)));
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "person-link";
+    btn.dataset.personId = c.person.id;
+    btn.textContent = text.slice(c.start, c.end);
+    btn.title = `View ${c.person.display}`;
+    btn.addEventListener("click", () => openPerson(c.person.id, btn));
+    el.appendChild(btn);
+    pos = c.end;
+  }
+  if (pos < text.length) el.appendChild(document.createTextNode(text.slice(pos)));
+}
+
 function renderDetail(row) {
   const typeLabel = TYPE_LABELS[row.type] || row.type;
   document.getElementById("detail-eyebrow").textContent = `${AREA_LABELS[row.area] || row.area} · ${typeLabel}`;
   document.getElementById("detail-address").textContent = row.address + (row.area === "Nearby" ? ` (${row.city})` : "");
-  document.getElementById("detail-occupant").textContent = row.occupant || "";
+  renderOccupant(row);
   const dates = row.first_date
     ? (row.last_date && row.last_date !== row.first_date ? `${row.first_date} – ${row.last_date}` : row.first_date)
     : "—";
@@ -1447,6 +1586,20 @@ function renderDetail(row) {
   const notesEl = document.getElementById("detail-notes");
   notesEl.textContent = row.notes || "";
   notesEl.hidden = !row.notes;
+  const googleLink = document.getElementById("detail-google");
+  const googleLabel = document.getElementById("detail-google-label");
+  const hasCoords = typeof row.lat === "number" && typeof row.lon === "number" &&
+    Number.isFinite(row.lat) && Number.isFinite(row.lon) &&
+    Math.abs(row.lat) <= 90 && Math.abs(row.lon) <= 180;
+  if (hasCoords) {
+    googleLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(row.lat + "," + row.lon)}`;
+    googleLabel.textContent = precision === "building" ? "Open in Google Maps" : "Open approximate location in Google Maps";
+    googleLink.hidden = false;
+  } else {
+    googleLink.removeAttribute("href");
+    googleLink.hidden = true;
+    googleLabel.textContent = "";
+  }
   renderSources(row);
 }
 
@@ -1492,6 +1645,96 @@ function closeDetail(opts = {}) {
   detailOpener = null;
 }
 document.getElementById("detail-close").addEventListener("click", () => closeDetail({ restoreFocus: true, updateUrl: true }));
+
+/* ---------- Curated person view ---------- */
+const RELATION_LABELS = {
+  resident: "Resident",
+  temporary_resident: "Temporary resident",
+  visitor: "Visitor",
+  contact: "Contact address",
+  correspondence: "Correspondence address"
+};
+const personDialogEl = document.getElementById("person-dialog");
+const personScrimEl = document.getElementById("person-scrim");
+let personOpener = null;
+
+function renderPersonPlaces(person) {
+  const wrap = document.getElementById("person-places");
+  wrap.innerHTML = "";
+  for (const assoc of person.associations || []) {
+    const row = DATA.find(r => r.id === assoc.placeId);
+    if (!row) continue;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "person-place-item";
+    btn.dataset.placeId = row.id;
+    const city = row.area === "Nearby" ? ` (${row.city})` : "";
+    const range = row.first_date
+      ? (row.last_date && row.last_date !== row.first_date ? `${row.first_date} – ${row.last_date}` : row.first_date)
+      : "";
+    const meta = `${row.n_entries} cited ${row.n_entries === 1 ? "entry" : "entries"} for this place${range ? " · " + range : ""}`;
+    btn.innerHTML = `<span class="person-place-main">
+        <span class="person-place-head">
+          <span class="person-place-address">${esc(row.address)}${esc(city)}</span>
+          <span class="relation-label">${esc(RELATION_LABELS[assoc.relation] || assoc.relation)}</span>
+        </span>
+        ${assoc.note ? `<span class="person-place-note">${esc(assoc.note)}</span>` : ""}
+        <span class="person-place-meta">${esc(meta)}</span>
+      </span>
+      <span class="material-symbols-outlined source-icon" aria-hidden="true">chevron_right</span>`;
+    btn.addEventListener("click", () => {
+      closePerson({ restoreFocus: false });
+      selectPlace(row.id, true, { opener: null });
+    });
+    wrap.appendChild(btn);
+  }
+  if (!wrap.children.length) {
+    const p = document.createElement("p");
+    p.className = "empty-sources";
+    p.textContent = "No associated places indexed.";
+    wrap.appendChild(p);
+  }
+}
+
+function openPerson(personId, opener) {
+  const person = PERSON_BY_ID.get(personId);
+  if (!person) {
+    showSnackbar("Person not found.");
+    return false;
+  }
+  personOpener = opener && document.contains(opener) ? opener : null;
+  document.getElementById("person-title").textContent = person.display;
+  const subtitleParts = [];
+  for (const part of [person.display_en, person.pinyin]) {
+    if (part && !subtitleParts.includes(part)) subtitleParts.push(part);
+  }
+  document.getElementById("person-subtitle").textContent = subtitleParts.join(" · ");
+  const aliasParts = [];
+  for (const part of [...(person.chinese_forms || []), ...(person.romanizations || []), ...(person.aliases || [])]) {
+    if (part && part !== person.display && part !== person.display_en && !aliasParts.includes(part)) aliasParts.push(part);
+  }
+  const aliasEl = document.getElementById("person-aliases");
+  aliasEl.textContent = aliasParts.length ? "Also: " + aliasParts.join(" · ") : "";
+  aliasEl.hidden = !aliasParts.length;
+  renderPersonPlaces(person);
+  personScrimEl.hidden = false;
+  personDialogEl.hidden = false;
+  document.getElementById("person-close").focus();
+  return true;
+}
+function closePerson(opts = {}) {
+  personScrimEl.hidden = true;
+  personDialogEl.hidden = true;
+  if (opts.restoreFocus !== false) {
+    let target = personOpener && document.contains(personOpener) && !personOpener.hidden ? personOpener : null;
+    if (!target && !detailEl.hidden) target = detailEl.querySelector(".person-link");
+    if (target) { try { target.focus(); } catch (err) {} }
+  }
+  personOpener = null;
+}
+document.getElementById("person-close").addEventListener("click", () => closePerson());
+document.getElementById("person-done").addEventListener("click", () => closePerson());
+personScrimEl.addEventListener("click", () => closePerson());
 
 /* ---------- Source reader (lazy loaded, decoupled from map) ---------- */
 let entriesCache = null;
@@ -1627,31 +1870,32 @@ function closeReader(opts = {}) {
 document.getElementById("reader-close").addEventListener("click", () => closeReader());
 document.getElementById("reader-done").addEventListener("click", () => closeReader());
 scrimEl.addEventListener("click", () => closeReader());
+function trapDialogFocus(e, dialog) {
+  const focusables = Array.from(dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+    .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!focusables.length) { e.preventDefault(); return; }
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+  if (e.shiftKey) {
+    if (active === first || !dialog.contains(active)) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else if (active === last || !dialog.contains(active)) {
+    e.preventDefault();
+    first.focus();
+  }
+}
 document.addEventListener("keydown", (e) => {
-  if (!dialogEl.hidden) {
+  const activeDialog = !dialogEl.hidden ? dialogEl : (!personDialogEl.hidden ? personDialogEl : null);
+  if (activeDialog) {
     if (e.key === "Escape") {
       e.preventDefault();
-      closeReader();
+      if (activeDialog === dialogEl) closeReader();
+      else closePerson();
       return;
     }
-    if (e.key === "Tab") {
-      const focusables = Array.from(dialogEl.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
-        .filter(el => !el.disabled && el.offsetParent !== null);
-      if (!focusables.length) { e.preventDefault(); return; }
-      const first = focusables[0], last = focusables[focusables.length - 1];
-      const active = document.activeElement;
-      if (e.shiftKey) {
-        if (active === first || !dialogEl.contains(active)) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (active === last || !dialogEl.contains(active)) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    }
+    if (e.key === "Tab") trapDialogFocus(e, activeDialog);
   } else if (e.key === "Escape" && !detailEl.hidden) {
     e.preventDefault();
     document.getElementById("detail-close").click();

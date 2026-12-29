@@ -1,0 +1,155 @@
+[
+  {
+    "id": "person-zhu-kezhen",
+    "display": "竺可桢",
+    "display_en": "Zhu Kezhen",
+    "chinese_forms": ["竺可桢", "竺可楨"],
+    "pinyin": "Zhu Kezhen",
+    "romanizations": ["Chu Coching", "Coching Chu"],
+    "aliases": ["Zhu Kezhen", "Coching Chu", "Chu Coching"],
+    "associations": [
+      {"placeId": "cam-64-oxford", "relation": "resident", "note": "Student lodging (c. 1916–17)", "linkText": "竺可桢"},
+      {"placeId": "cam-28-mellen", "relation": "resident", "note": "Lived here for a year as a student", "linkText": "竺可桢"},
+      {"placeId": "cam-331-harvard", "relation": "temporary_resident", "note": "Stayed with the Pians Feb 13–Mar 29, 1947"},
+      {"placeId": "cam-27-walker", "relation": "temporary_resident", "note": "Stayed at Zhao Yuanren's home Mar 29–May 6, 1947"}
+    ]
+  },
+  {
+    "id": "person-zhang-baokun",
+    "display": "张宝堃",
+    "display_en": "Zhang Baokun",
+    "chinese_forms": ["张宝堃"],
+    "pinyin": "Zhang Baokun",
+    "romanizations": ["Pao-Kun Chang", "P. K. Chang"],
+    "aliases": ["Zhang Baokun", "Zhang Bao-kun", "Pao-Kun Chang", "P. K. Chang", "P.K. Chang"],
+    "associations": [
+      {"placeId": "cam-8-irving", "relation": "resident", "note": "Zhu visited Zhang Baokun here in 1947", "linkText": "张宝堃 (Pao-Kun Chang)"},
+      {"placeId": "cam-12-summer", "relation": "contact", "note": "Address in 1948 通讯录", "linkText": "张宝堃 (Pao-Kun Chang)"},
+      {"placeId": "cam-2-divinity", "relation": "correspondence", "note": "Letter address at the Institute of Geographical Exploration, 1949", "linkText": "张宝堃 (Pao-Kun Chang)"}
+    ]
+  },
+  {
+    "id": "person-qin-yuanxun",
+    "display": "秦元勋",
+    "display_en": "Qin Yuanxun",
+    "chinese_forms": ["秦元勋"],
+    "pinyin": "Qin Yuanxun",
+    "romanizations": [],
+    "aliases": ["Qin Yuanxun"],
+    "associations": [
+      {"placeId": "cam-10-mellen", "relation": "contact", "note": "Address in 1945 通讯录", "linkText": "秦元勋"},
+      {"placeId": "cam-44-holyoke", "relation": "resident", "note": "Harvard dorm (Apley Court), room 44; Zhu called on them in 1947", "linkText": "秦元勋"}
+    ]
+  },
+  {
+    "id": "person-zheng-zizheng",
+    "display": "郑子政",
+    "display_en": "Zheng Zizheng",
+    "chinese_forms": ["郑子政"],
+    "pinyin": "Zheng Zizheng",
+    "romanizations": ["Kwan Yu Cheng", "Kwanyu Cheng"],
+    "aliases": ["Zheng Zizheng", "Kwan Yu Cheng", "Kwanyu Cheng"],
+    "associations": [
+      {"placeId": "cam-149-austin", "relation": "contact", "note": "Address in 1937–38 通讯录", "linkText": "郑子政 (Kwan Yu Cheng)"},
+      {"placeId": "cam-290-mass", "relation": "contact", "note": "Listed at this apartment building in 1939", "linkText": "郑子政"}
+    ]
+  },
+  {
+    "id": "person-luo-zhiru",
+    "display": "罗志儒",
+    "display_en": "Luo Zhiru",
+    "chinese_forms": ["罗志儒"],
+    "pinyin": "Luo Zhiru",
+    "romanizations": ["C. Y. Lo"],
+    "aliases": ["Luo Zhiru", "C. Y. Lo"],
+    "associations": [
+      {"placeId": "cam-56-boylston", "relation": "contact", "note": "Address in 1936–37 通讯录", "linkText": "罗志儒 (C. Y. Lo)"},
+      {"placeId": "cam-21-trowbridge", "relation": "contact", "note": "Address in 1936 通讯录", "linkText": "罗志儒 (C. Y. Lo)"}
+    ]
+  },
+  {
+    "id": "person-emma-ward",
+    "display": "Emma L. Ward",
+    "display_en": "Emma L. Ward",
+    "chinese_forms": [],
+    "pinyin": "",
+    "romanizations": ["Miss Emma L. Ward"],
+    "aliases": ["Emma L. Ward", "Miss Emma L. Ward"],
+    "associations": [
+      {"placeId": "cam-56-concord", "relation": "contact", "note": "Address in 1939 通讯录", "linkText": "Emma L. Ward"},
+      {"placeId": "cam-1374-mass", "relation": "contact", "note": "Address in 1936 通讯录", "linkText": "Emma L. Ward"}
+    ]
+  },
+  {
+    "id": "person-zhao-yuanren",
+    "display": "赵元任",
+    "display_en": "Zhao Yuanren",
+    "chinese_forms": ["赵元任"],
+    "pinyin": "Zhao Yuanren",
+    "romanizations": ["Y. R. Chao"],
+    "aliases": ["Zhao Yuanren", "Y. R. Chao"],
+    "associations": [
+      {"placeId": "cam-27-walker", "relation": "resident", "note": "Zhao Yuanren's home; Zhu stayed here Mar 29–May 6, 1947", "linkText": "赵元任 (Y. R. Chao)"}
+    ]
+  },
+  {
+    "id": "person-yang-buwei",
+    "display": "杨步伟",
+    "display_en": "Yang Buwei",
+    "chinese_forms": ["杨步伟"],
+    "pinyin": "Yang Buwei",
+    "romanizations": [],
+    "aliases": ["Yang Buwei"],
+    "associations": [
+      {"placeId": "cam-27-walker", "relation": "resident", "note": "Home of Zhao Yuanren and Yang Buwei; Zhu stayed here Mar 29–May 6, 1947", "linkText": "杨步伟"}
+    ]
+  },
+  {
+    "id": "person-bian-xuehuang",
+    "display": "卞学鐄",
+    "display_en": "Theodore Pian",
+    "chinese_forms": ["卞学鐄", "卞學鐄"],
+    "pinyin": "Bian Xuehuang",
+    "romanizations": ["Theodore Pian", "Theodore Hsueh-Huang Pian"],
+    "aliases": ["Bian Xuehuang", "Theodore Pian", "Theodore Hsueh-Huang Pian"],
+    "associations": [
+      {"placeId": "cam-331-harvard", "relation": "resident", "note": "Zhu stayed with the Pians Feb 13–Mar 29, 1947", "linkText": "卞学鐄 (Theodore Pian)"}
+    ]
+  },
+  {
+    "id": "person-zhao-rulan",
+    "display": "赵如兰",
+    "display_en": "Rulan Chao",
+    "chinese_forms": ["赵如兰", "趙如蘭"],
+    "pinyin": "Zhao Rulan",
+    "romanizations": ["Rulan Chao"],
+    "aliases": ["Zhao Rulan", "Rulan Chao"],
+    "associations": [
+      {"placeId": "cam-331-harvard", "relation": "resident", "note": "Zhu stayed with the Pians Feb 13–Mar 29, 1947", "linkText": "赵如兰 (Rulan Chao)"}
+    ]
+  },
+  {
+    "id": "person-li-fanggui",
+    "display": "李方桂",
+    "display_en": "Li Fanggui",
+    "chinese_forms": ["李方桂"],
+    "pinyin": "Li Fanggui",
+    "romanizations": ["Li Fang-Kuei"],
+    "aliases": ["Li Fanggui", "Li Fang-Kuei"],
+    "associations": [
+      {"placeId": "cam-331-harvard", "relation": "resident", "note": "Later the Li family lived here", "linkText": "李方桂"}
+    ]
+  },
+  {
+    "id": "person-wu-wenlong",
+    "display": "吴文泷",
+    "display_en": "Wu Wenlong",
+    "chinese_forms": ["吴文泷"],
+    "pinyin": "Wu Wenlong",
+    "romanizations": ["W. S. Wu"],
+    "aliases": ["Wu Wenlong", "W. S. Wu"],
+    "associations": [
+      {"placeId": "cam-44-holyoke", "relation": "resident", "note": "Harvard dorm (Apley Court), room 44; Zhu called on them in 1947", "linkText": "吴文泷"}
+    ]
+  }
+]

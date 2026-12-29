@@ -389,12 +389,12 @@ ROWS = [
          patterns=[r"54\s+Dui?ster"]),
     dict(id="cam-675-concord", address="675 Concord Ave", city="Cambridge", area="Cambridge", type="business",
          occupant="Feiber Instrument Co.", context="Instrument supplier; letter addressed here 4 Feb 1941",
-         notes="In zhu-kezhen works (vol. 24, letter), not in the diary.", series="works",
+         notes="Letter in vol. 24.", series="works",
          patterns=[r"675\s+Concord"]),
     dict(id="cam-2-divinity", address="2 Divinity Ave", city="Cambridge", area="Cambridge", type="institution",
          occupant="张宝堃 (Pao-Kun Chang)",
          context="Address in 10 Feb 1949 letter to 赵元任: send $50 to Zhang Baokun at the Institute of Geographical Exploration",
-         notes="In zhu-kezhen works (vol. 24, letter), not in the diary.", series="works",
+         notes="Letter in vol. 24.", series="works",
          patterns=[r"No\.\s*2\s+Divinity", r"2\s+Divinity"]),
 
     # ---------------- Boston (29) ----------------
