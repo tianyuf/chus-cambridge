@@ -41,6 +41,10 @@ def main() -> None:
             loc_sources = json.loads(r.get("location_sources_json") or "[]")
         except Exception:
             loc_sources = []
+        try:
+            visits = json.loads(r.get("visits_json") or "{}")
+        except Exception:
+            visits = {}
         data.append({
             "id": r["id"], "address": r["address"], "city": r["city"],
             "area": r["area"], "type": r["type"],
@@ -53,6 +57,7 @@ def main() -> None:
             "n_entries": int(r.get("n_entries") or len(sources)),
             "sources": sources,
             "location_sources": loc_sources,
+            "visits": visits,
         })
 
     people = json.loads(PEOPLE_PATH.read_text(encoding="utf-8"))

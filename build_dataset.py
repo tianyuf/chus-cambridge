@@ -169,12 +169,12 @@ ROWS = [
          patterns=[r"28\s+Mell(?:en|on)"]),
     dict(id="cam-331-harvard", address="331 Harvard St", city="Cambridge", area="Cambridge", type="own",
          occupant="卞学鐄 (Theodore Pian), 赵如兰 (Rulan Chao); later 李方桂",
-         context="Zhu stayed with the Pians Feb 13–Mar 29, 1947; later the Li family lived here",
+         context="Zhu stayed with the Pians Feb 14–Mar 29, 1947 (first night, Feb 13, at the Faculty Club); later the Li family lived here",
          notes="", patterns=[r"331\s+Harvard", r"Harvard\s+St\.?\s*(?:三三一|331)"]),
     dict(id="cam-27-walker", address="27 Walker St", city="Cambridge", area="Cambridge", type="own",
          occupant="赵元任 (Y. R. Chao), 杨步伟",
          context="Zhao Yuanren's home; Zhu stayed here Mar 29–May 6, 1947",
-         notes="", patterns=[r"27\s+Walker", r"Walker\s+St\.?\s*(?:廿七|27)"]),
+         notes="", patterns=[r"27\s+Walker", r"Walker\s+St\.?\s*(?:廿七|27)", r"自赵家出发"]),
     dict(id="cam-10-mellen", address="10 Mellen St", city="Cambridge", area="Cambridge", type="residence",
          occupant="秦元勋", context="Address in 1945 通讯录",
          notes="Printed '10 Mellon St.'; City Master Addresses List confirms 10 Mellen St (no Mellon Street).",
@@ -297,7 +297,7 @@ ROWS = [
          notes="Printed '42 Kirkland, Camb.'", patterns=[r"42\s+Kirkland"]),
     dict(id="cam-52-kirkland", address="52 Kirkland St", city="Cambridge", area="Cambridge", type="residence",
          occupant="许心武", context="Zhu visited Xu Xinwu in 1947",
-         notes="", patterns=[r"52\s+Kirkland"]),
+         notes="", patterns=[r"52\s+Kirkland", r"Kirkland\s+St\.?\s*52"]),
     dict(id="cam-27-linnean", address="27 Linnean St", city="Cambridge", area="Cambridge", type="residence",
          occupant="G. N. Steiger and wife", context="Zhu visited in 1947 and 1947-05-04",
          notes="Modern street spelling is Linnaean St; diary writes 'Linnean St.' (1947-04-17) and 'Linneaus St.' (1947-05-04). City Master Addresses List has 27 Linnaean St and no Linnean Street.",
@@ -342,7 +342,7 @@ ROWS = [
              src("cam_master", "Official address points confirm Sparks Street (e.g., 80, 85, 86, 88 Sparks St) but contain no '81 Sparks St' entry; OSM supplies the 81 Sparks St building point."),
              src("cba_s", "Street history: 'SPARKS STREET ... 1851 Camb directory (name) Sparks Street [1]; named for Sparks Jared 1789-1866'."),
          ],
-         patterns=[r"81\s+Spark", r"Spark[s]?\s+St\.?\s*81"]),
+         patterns=[r"81\s+Spark", r"Spark[e]?s?\s+St\.?\s*81"]),
     dict(id="cam-12-summer", address="12 Sumner Road", city="Cambridge", area="Cambridge", type="residence",
          occupant="张宝堃 (Pao-Kun Chang)", context="Address in 1948 通讯录",
          notes="Printed '12 Summer Road' in the 1948 通讯录 (pp. 330–338, confirmed in scan); no Summer Road in Cambridge. Mapped to 12 Sumner Road: City Master Addresses List has 12 Sumner Rd and no Summer Road; 1908 Harvard Crimson directory lists a freshman at 12 Sumner Road; Harvard's Cambridge Buildings street history records Sumner Street renamed Sumner Road in 1906. Diary 1947-03-30 separately recalls Chinese students living on Sumner Road in 1916.",
@@ -418,7 +418,7 @@ ROWS = [
          notes="", query="162 Boylston St, Boston, MA 02116, USA", patterns=[r"162\s+Boylston", r"Boylston\s+St\.?\s*162"]),
     dict(id="bos-40-broad", address="40 Broad St", city="Boston", area="Boston", type="business",
          occupant="W. N. Proctor Co. (Beaudet)", context="Shipping agent moving Zhu's books and equipment to China, 1947",
-         notes="", patterns=[r"40\s+Broad"]),
+         notes="", patterns=[r"40\s+Broad", r"Broad\s+St\.?\s+Proctor"]),
     dict(id="bos-122-canal", address="122 Canal St", city="Boston", area="Boston", type="restaurant",
          occupant="The Original Oyster House", context="One of three Original Oyster House locations named in 1947",
          notes="", patterns=[r"122\s+Canal"]),
@@ -524,13 +524,14 @@ ROWS = [
 ]
 
 ENTRIES_OUT = ROOT / "data" / "entries.json"
+VISITS_PATH = ROOT / "data" / "visits.json"
 
 FIELDNAMES = [
     "id", "address", "city", "state", "area", "type", "occupant", "context", "notes",
     "location_basis", "location_sources_json",
     "geocode_query", "manual_lat", "manual_lon", "manual_label", "manual_precision",
     "latitude", "longitude", "geocode_label", "geocode_precision",
-    "first_date", "last_date", "n_entries", "sources_json",
+    "first_date", "last_date", "n_entries", "sources_json", "visits_json",
 ]
 
 # ---------------------------------------------------------------------------
@@ -627,6 +628,7 @@ def main() -> None:
                order by e.date_iso, e.entry_order""", (slug,)
         ).fetchall()
 
+    visits = json.loads(VISITS_PATH.read_text(encoding="utf-8")) if VISITS_PATH.exists() else {}
     out_rows = []
     missing = []
     entries_bundle = {}
@@ -691,11 +693,16 @@ def main() -> None:
             "last_date": dates[-1] if dates else "",
             "n_entries": len(matches),
             "sources_json": json.dumps(matches, ensure_ascii=False),
+            "visits_json": json.dumps(visits.get(spec["id"], {}), ensure_ascii=False),
         })
         out_rows.append(row)
 
     if missing:
         raise SystemExit(f"No corpus matches for: {missing}")
+
+    missing_visits = [r["id"] for r in out_rows if not r.get("visits_json") or r["visits_json"] == "{}"]
+    if missing_visits:
+        raise SystemExit(f"Missing curated visit data for: {missing_visits}")
 
     public_blob = json.dumps(out_rows, ensure_ascii=False) + json.dumps(entries_bundle, ensure_ascii=False)
     if re.search(r"permalink", public_blob, re.I):

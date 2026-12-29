@@ -239,8 +239,20 @@
   }
   .sort-select:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
 
-  /* Mentions by year */
+  /* Chronology by year */
   .year-section { padding: 0 16px 10px; }
+  .year-mode-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .date-mode-toggle {
+    display: inline-flex; background: var(--md-surface-container-lowest);
+    border: 1px solid var(--md-outline-variant); border-radius: 14px; padding: 2px;
+  }
+  .mode-btn {
+    border: 0; background: transparent; height: 24px; padding: 0 8px;
+    border-radius: 12px; font-size: 10.5px; font-weight: 500;
+    color: var(--md-on-surface-variant); white-space: nowrap;
+  }
+  .mode-btn.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+  .mode-btn:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
   .year-head { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
   .year-timeline {
     display: flex; align-items: flex-end; gap: 3px;
@@ -367,14 +379,24 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
   }
-  .place-meta {
-    margin-top: 2px;
+  .place-visit {
+    display: block;
+    margin-top: 3px;
     font-size: 11.5px;
     line-height: 15px;
+    font-weight: 500;
+    color: var(--md-primary);
+  }
+  .place-meta {
+    display: block;
+    margin-top: 1px;
+    font-size: 11px;
+    line-height: 14px;
     color: var(--md-on-surface-variant);
     opacity: .82;
   }
   .place-item.selected .place-occupant,
+  .place-item.selected .place-visit,
   .place-item.selected .place-meta { color: var(--md-on-secondary-container); opacity: .85; }
 
   .side-footer {
@@ -453,6 +475,24 @@
     line-height: 1.45;
   }
   .precision-note[hidden] { display: none; }
+  .visit-section { margin: 2px 0 14px; }
+  .visit-section .sources-heading { margin-bottom: 6px; }
+  .visit-list { display: flex; flex-direction: column; gap: 6px; }
+  .visit-item {
+    padding: 8px 10px;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 8px;
+    background: var(--md-surface-container-lowest);
+  }
+  .visit-date { display: block; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--md-on-surface); }
+  .visit-label { display: block; font-size: 12px; line-height: 16px; color: var(--md-on-surface); }
+  .visit-evidence { display: block; margin-top: 2px; font-size: 11.5px; line-height: 15px; color: var(--md-on-surface-variant); }
+  .visit-unresolved {
+    padding: 8px 10px; border-radius: 8px; background: var(--md-surface-container);
+    color: var(--md-on-surface-variant); font-size: 12px; line-height: 1.45;
+  }
+  .visit-unresolved strong { display: block; color: var(--md-on-surface); font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+  .detail-meta.secondary-mentions { margin: 0 0 12px; font-size: 12px; color: var(--md-on-surface-variant); }
   .detail-header {
     display: flex;
     align-items: flex-start;
@@ -562,6 +602,7 @@
     color: var(--md-on-surface-variant);
   }
   .person-place-note { font-size: 12px; color: var(--md-on-surface-variant); line-height: 1.45; }
+  .person-place-visit { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--md-primary); }
   .person-place-meta { font-size: 11px; color: var(--md-on-surface-variant); opacity: .85; }
   .detail-google-link { margin: 0 0 14px; }
 
@@ -718,20 +759,27 @@
       </div>
       <div class="chips" id="filters" role="group" aria-label="Category"></div>
       <div class="year-section">
-        <div class="year-head">
-          <label class="sort-label" for="year-select">Mentions by year</label>
-          <select class="sort-select" id="year-select" aria-label="Filter by year of mention"></select>
+        <div class="year-mode-row">
+          <span class="sort-label">Chronology</span>
+          <div class="date-mode-toggle" role="group" aria-label="Chronology mode">
+            <button type="button" class="mode-btn active" data-datemode="visits" aria-pressed="true">Visits</button>
+            <button type="button" class="mode-btn" data-datemode="mentions" aria-pressed="false">Mentions (research)</button>
+          </div>
         </div>
-        <div class="year-timeline" id="year-timeline" role="group" aria-label="Timeline of mentions by year"></div>
+        <div class="year-head">
+          <label class="sort-label" id="year-label" for="year-select">Visits by year</label>
+          <select class="sort-select" id="year-select" aria-label="Filter by visit year"></select>
+        </div>
+        <div class="year-timeline" id="year-timeline" role="group" aria-label="Timeline of visits by year"></div>
       </div>
       <div class="sort-row">
         <label class="sort-label" for="sort-select">Sort</label>
-        <select class="sort-select" id="sort-select" aria-label="Sort places by year">
+        <select class="sort-select" id="sort-select" aria-label="Sort places">
+          <option value="visit-asc" selected>Visit date · earliest first</option>
+          <option value="visit-desc">Visit date · latest first</option>
           <option value="default">Curated order</option>
-          <option value="year-asc">Earliest mention · oldest first</option>
-          <option value="year-desc">Earliest mention · newest first</option>
-          <option value="last-asc">Last mention · oldest first</option>
-          <option value="last-desc">Last mention · newest first</option>
+          <option value="mention-asc">Mention date · earliest first (research)</option>
+          <option value="mention-desc">Mention date · latest first (research)</option>
         </select>
       </div>
       <div class="results-row"><span id="result-count" role="status" aria-live="polite" aria-atomic="true"></span></div>
@@ -768,7 +816,10 @@
       </div>
       <div class="detail-body">
         <div class="detail-meta"><span class="meta-label">Occupant / context</span><span id="detail-occupant"></span></div>
-        <div class="detail-meta"><span class="meta-label">Mentions</span><span id="detail-dates"></span></div>
+        <section class="visit-section" aria-label="Chu’s presence">
+          <h3 class="sources-heading">Chu’s presence</h3>
+          <div class="visit-list" id="detail-visits"></div>
+        </section>
         <p class="precision-note" id="detail-precision" hidden></p>
         <p class="detail-context" id="detail-context"></p>
         <p class="detail-notes" id="detail-notes"></p>
@@ -776,6 +827,7 @@
           <span class="source-citation" id="detail-google-label"></span>
           <span class="material-symbols-outlined source-icon" aria-hidden="true">open_in_new</span>
         </a>
+        <div class="detail-meta secondary-mentions"><span class="meta-label">Mentioned in sources</span><span id="detail-dates"></span></div>
         <section class="sources" aria-label="Sources">
           <h3 class="sources-heading">Sources</h3>
           <div class="source-list" id="sources-list"></div>
@@ -870,7 +922,7 @@ const USGS_STYLE = {
   layers: [{ id: "usgs-topo", type: "raster", source: "usgs" }]
 };
 
-const state = { area: "all", types: new Set(TYPE_ORDER), search: "", sort: "default", year: "all", selectedId: null, basemap: "positron" };
+const state = { area: "all", types: new Set(TYPE_ORDER), search: "", sort: "visit-asc", year: "all", dateMode: "visits", selectedId: null, basemap: "positron" };
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -893,6 +945,37 @@ for (const row of DATA) {
   for (const y of row._years) YEAR_COUNTS.set(y, (YEAR_COUNTS.get(y) || 0) + 1);
 }
 const AVAILABLE_YEARS = Array.from(YEAR_COUNTS.keys()).sort();
+
+/* ---------- Curated visit chronology ---------- */
+const VISIT_YEAR_COUNTS = new Map();
+function dateSortKey(dateStr, isEnd) {
+  const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(String(dateStr || ""));
+  if (!m) return null;
+  const y = parseInt(m[1], 10);
+  const mo = m[2] ? parseInt(m[2], 10) : null;
+  const d = m[3] ? parseInt(m[3], 10) : null;
+  if (mo === null) return y * 10000 + (isEnd ? 1231 : 101);
+  if (d === null) return y * 10000 + mo * 100 + (isEnd ? 31 : 1);
+  return y * 10000 + mo * 100 + d;
+}
+for (const row of DATA) {
+  const v = row.visits && typeof row.visits === "object" ? row.visits : {};
+  row._visitSummary = v.summary || (v.status === "documented" ? "Visit documented" : "Visit not documented");
+  row._visitYears = new Set();
+  let minStart = null, maxEnd = null;
+  for (const p of v.periods || []) {
+    if (p.status === "date_unknown") continue;
+    const ys = Array.isArray(p.years) ? p.years : [];
+    for (const y of ys) if (/^\d{4}$/.test(String(y))) row._visitYears.add(String(y));
+    const st = dateSortKey(p.start, false);
+    const en = dateSortKey(p.end || p.start, true);
+    if (st !== null && (minStart === null || st < minStart)) minStart = st;
+    if (en !== null && (maxEnd === null || en > maxEnd)) maxEnd = en;
+  }
+  row._visitStart = minStart;
+  row._visitEnd = maxEnd;
+  for (const y of row._visitYears) VISIT_YEAR_COUNTS.set(y, (VISIT_YEAR_COUNTS.get(y) || 0) + 1);
+}
 
 const SOURCE_INDEX = new Map();
 for (const row of DATA) {
@@ -967,7 +1050,11 @@ for (const row of DATA) {
 function matches(row) {
   if (state.area !== "all" && row.area !== state.area) return false;
   if (!state.types.has(row.type)) return false;
-  if (state.year !== "all" && !row._years.has(state.year)) return false;
+  if (state.year !== "all") {
+    if (state.dateMode === "visits") {
+      if (!row._visitYears.has(state.year)) return false;
+    } else if (!row._years.has(state.year)) return false;
+  }
   const q = normalizeText(state.search);
   if (!q) return true;
   if (row._searchHay.includes(q)) return true;
@@ -983,11 +1070,16 @@ function rowLastYear(row) { return yearOf(row.last_date || row.first_date); }
 function currentRows() {
   const rows = DATA.filter(matches);
   if (state.sort === "default") return rows;
-  const byLast = state.sort.startsWith("last");
-  const key = byLast ? rowLastYear : rowYear;
+  const isVisit = state.sort === "visit-asc" || state.sort === "visit-desc";
+  const key = isVisit
+    ? (state.sort === "visit-asc" ? (r => r._visitStart) : (r => r._visitEnd))
+    : (state.sort === "mention-asc" ? rowYear : rowLastYear);
   const dir = state.sort.endsWith("desc") ? -1 : 1;
   return rows.slice().sort((a, b) => {
     const ya = key(a), yb = key(b);
+    if (ya === null && yb === null) return a.address.localeCompare(b.address);
+    if (ya === null) return 1;
+    if (yb === null) return -1;
     if (ya !== yb) return (ya - yb) * dir;
     return a.address.localeCompare(b.address);
   });
@@ -1246,23 +1338,31 @@ function updateTabCounts() {
   }
 }
 
-function initYearControls() {
+const dateModeButtons = document.querySelectorAll(".mode-btn");
+function dateModeCounts() { return state.dateMode === "visits" ? VISIT_YEAR_COUNTS : YEAR_COUNTS; }
+function rebuildYearControls() {
+  const counts = dateModeCounts();
+  const years = Array.from(counts.keys()).sort();
   yearSelect.innerHTML = "";
   const allOpt = document.createElement("option");
   allOpt.value = "all";
   allOpt.textContent = "All years";
   yearSelect.appendChild(allOpt);
-  for (const y of AVAILABLE_YEARS) {
-    const count = YEAR_COUNTS.get(y) || 0;
+  for (const y of years) {
+    const count = counts.get(y) || 0;
     const opt = document.createElement("option");
     opt.value = y;
     opt.textContent = `${y} (${count} ${count === 1 ? "place" : "places"})`;
     yearSelect.appendChild(opt);
   }
   yearSelect.value = state.year;
+  const isVisits = state.dateMode === "visits";
+  document.getElementById("year-label").textContent = isVisits ? "Visits by year" : "Mentions by year (research)";
+  yearSelect.setAttribute("aria-label", isVisits ? "Filter by visit year" : "Filter by source mention year");
+  yearTimeline.setAttribute("aria-label", isVisits ? "Timeline of visits by year" : "Timeline of source mentions by year");
 
   yearTimeline.innerHTML = "";
-  const maxCount = Math.max(1, ...AVAILABLE_YEARS.map(y => YEAR_COUNTS.get(y) || 0));
+  const maxCount = Math.max(1, ...years.map(y => counts.get(y) || 0));
   const allBtn = document.createElement("button");
   allBtn.type = "button";
   allBtn.className = "year-bar year-all";
@@ -1271,8 +1371,8 @@ function initYearControls() {
   allBtn.setAttribute("aria-label", `All years: ${DATA.length} places`);
   allBtn.title = `All years: ${DATA.length} places`;
   yearTimeline.appendChild(allBtn);
-  for (const y of AVAILABLE_YEARS) {
-    const count = YEAR_COUNTS.get(y) || 0;
+  for (const y of years) {
+    const count = counts.get(y) || 0;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "year-bar";
@@ -1283,15 +1383,19 @@ function initYearControls() {
     btn.title = `${y}: ${count} ${count === 1 ? "place" : "places"}`;
     yearTimeline.appendChild(btn);
   }
-  yearTimeline.querySelectorAll("button[data-year]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const y = btn.dataset.year;
-      if (y === "all") setYear("all");
-      else setYear(state.year === y ? "all" : y);
-    });
-  });
-  yearSelect.addEventListener("change", () => setYear(yearSelect.value));
   syncYearControls();
+}
+function initYearControls() {
+  yearSelect.addEventListener("change", () => setYear(yearSelect.value));
+  yearTimeline.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-year]");
+    if (!btn) return;
+    const y = btn.dataset.year;
+    if (y === "all") setYear("all");
+    else setYear(state.year === y ? "all" : y);
+  });
+  dateModeButtons.forEach(btn => btn.addEventListener("click", () => setDateMode(btn.dataset.datemode)));
+  rebuildYearControls();
 }
 function syncYearControls() {
   yearSelect.value = state.year;
@@ -1300,11 +1404,24 @@ function syncYearControls() {
     btn.classList.toggle("active", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
   });
+  dateModeButtons.forEach(btn => {
+    const on = btn.dataset.datemode === state.dateMode;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
 }
 function setYear(year) {
   state.year = year;
   syncYearControls();
   applyFilters({ fitMap: true, maxZoom: 14 });
+}
+function setDateMode(mode) {
+  if (mode !== "visits" && mode !== "mentions") return;
+  if (state.dateMode === mode) return;
+  state.dateMode = mode;
+  state.year = "all";
+  rebuildYearControls();
+  applyFilters({ fitMap: true, maxZoom: 13.8 });
 }
 
 function renderChips() {
@@ -1339,6 +1456,7 @@ function resetFilters() {
   state.types = new Set(TYPE_ORDER);
   state.search = "";
   state.year = "all";
+  state.dateMode = "visits";
   searchInput.value = "";
   clearSearch.hidden = true;
   areaTabs.forEach(t => {
@@ -1347,7 +1465,7 @@ function resetFilters() {
     t.setAttribute("aria-pressed", on ? "true" : "false");
   });
   renderChips();
-  syncYearControls();
+  rebuildYearControls();
   applyFilters({ fitMap: true, maxZoom: 13.8 });
 }
 
@@ -1414,15 +1532,13 @@ function renderList() {
       btn.dataset.id = row.id;
       if (row.id === state.selectedId) btn.setAttribute("aria-current", "true");
       const city = row.area === "Nearby" ? ` <span class="place-city">(${esc(row.city)})</span>` : "";
-      const yr = rowYear(row), lastYr = rowLastYear(row);
-      let yearTxt = "";
-      if (yr !== 9999) yearTxt = lastYr !== 9999 && lastYr !== yr ? `${yr}–${lastYr}` : String(yr);
       const approxTxt = row._approx ? ` · ${row.geocode_precision === "area" ? "area-level" : "street-level"}` : "";
       btn.innerHTML = `<span class="dot dot-${row.type}"></span>
         <span class="place-main">
           <span class="place-address">${esc(row.address)}${city}</span>
           <span class="place-occupant">${esc(row.occupant)}</span>
-          <span class="place-meta">${yearTxt ? yearTxt + " · " : ""}${esc(TYPE_CHIP_LABELS[row.type] || row.type)}${approxTxt}</span>
+          <span class="place-visit">${esc(row._visitSummary)}</span>
+          <span class="place-meta">${esc(TYPE_CHIP_LABELS[row.type] || row.type)}${approxTxt}</span>
         </span>`;
       btn.addEventListener("click", () => selectPlace(row.id, true, { opener: btn }));
       li.appendChild(btn);
@@ -1562,11 +1678,73 @@ function renderOccupant(row) {
   if (pos < text.length) el.appendChild(document.createTextNode(text.slice(pos)));
 }
 
+function renderVisits(row) {
+  const wrap = document.getElementById("detail-visits");
+  wrap.innerHTML = "";
+  const v = row.visits && typeof row.visits === "object" ? row.visits : { status: "not_documented", summary: "Visit not documented", periods: [] };
+  const periods = v.periods || [];
+  let rendered = false;
+  for (const p of periods) {
+    if (p.status === "date_unknown") {
+      const div = document.createElement("div");
+      div.className = "visit-unresolved";
+      const strong = document.createElement("strong");
+      strong.textContent = "Visit date unknown";
+      const detail = document.createElement("span");
+      detail.textContent = [p.label, p.evidence].filter(Boolean).join(" — ");
+      div.appendChild(strong);
+      div.appendChild(detail);
+      wrap.appendChild(div);
+      rendered = true;
+      continue;
+    }
+    const div = document.createElement("div");
+    div.className = "visit-item";
+    const date = document.createElement("span");
+    date.className = "visit-date";
+    date.textContent = p.display || "";
+    if (p.label) {
+      const label = document.createElement("span");
+      label.className = "visit-label";
+      label.textContent = p.label;
+      div.appendChild(date);
+      div.appendChild(label);
+    } else {
+      div.appendChild(date);
+    }
+    if (p.evidence) {
+      const ev = document.createElement("span");
+      ev.className = "visit-evidence";
+      ev.textContent = p.evidence;
+      div.appendChild(ev);
+    }
+    wrap.appendChild(div);
+    rendered = true;
+  }
+  if (!rendered) {
+    const div = document.createElement("div");
+    div.className = "visit-unresolved";
+    const strong = document.createElement("strong");
+    strong.textContent = v.status === "date_unknown" ? "Visit date unknown" : "Visit not documented";
+    const detail = document.createElement("span");
+    detail.textContent = v.note || "";
+    div.appendChild(strong);
+    div.appendChild(detail);
+    wrap.appendChild(div);
+  } else if (v.note) {
+    const note = document.createElement("div");
+    note.className = "visit-evidence";
+    note.textContent = v.note;
+    wrap.appendChild(note);
+  }
+}
+
 function renderDetail(row) {
   const typeLabel = TYPE_LABELS[row.type] || row.type;
   document.getElementById("detail-eyebrow").textContent = `${AREA_LABELS[row.area] || row.area} · ${typeLabel}`;
   document.getElementById("detail-address").textContent = row.address + (row.area === "Nearby" ? ` (${row.city})` : "");
   renderOccupant(row);
+  renderVisits(row);
   const dates = row.first_date
     ? (row.last_date && row.last_date !== row.first_date ? `${row.first_date} – ${row.last_date}` : row.first_date)
     : "—";
@@ -1669,16 +1847,14 @@ function renderPersonPlaces(person) {
     btn.className = "person-place-item";
     btn.dataset.placeId = row.id;
     const city = row.area === "Nearby" ? ` (${row.city})` : "";
-    const range = row.first_date
-      ? (row.last_date && row.last_date !== row.first_date ? `${row.first_date} – ${row.last_date}` : row.first_date)
-      : "";
-    const meta = `${row.n_entries} cited ${row.n_entries === 1 ? "entry" : "entries"} for this place${range ? " · " + range : ""}`;
+    const meta = `${row.n_entries} cited ${row.n_entries === 1 ? "entry" : "entries"} for this place`;
     btn.innerHTML = `<span class="person-place-main">
         <span class="person-place-head">
           <span class="person-place-address">${esc(row.address)}${esc(city)}</span>
           <span class="relation-label">${esc(RELATION_LABELS[assoc.relation] || assoc.relation)}</span>
         </span>
         ${assoc.note ? `<span class="person-place-note">${esc(assoc.note)}</span>` : ""}
+        <span class="person-place-visit">${esc(row._visitSummary || "Visit not documented")}</span>
         <span class="person-place-meta">${esc(meta)}</span>
       </span>
       <span class="material-symbols-outlined source-icon" aria-hidden="true">chevron_right</span>`;

@@ -127,9 +127,10 @@ def main() -> None:
         features.append({
             "type": "Feature",
             "geometry": {"type": "Point", "coordinates": [float(row["longitude"]), float(row["latitude"]) ]},
-            "properties": {k: v for k, v in row.items() if k not in ("latitude", "longitude", "sources_json", "location_sources_json", "manual_lat", "manual_lon", "manual_label", "manual_precision")} | {
+            "properties": {k: v for k, v in row.items() if k not in ("latitude", "longitude", "sources_json", "location_sources_json", "visits_json", "manual_lat", "manual_lon", "manual_label", "manual_precision")} | {
                 "sources": json.loads(row["sources_json"]) if row["sources_json"] else [],
                 "location_sources": json.loads(row["location_sources_json"]) if row.get("location_sources_json") else [],
+                "visits": json.loads(row["visits_json"]) if row.get("visits_json") else {},
             },
         })
     GEOJSON_PATH.write_text(json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, indent=1), encoding="utf-8")

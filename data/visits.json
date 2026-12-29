@@ -1,0 +1,1153 @@
+{
+  "cam-64-oxford": {
+    "status": "documented",
+    "summary": "c. 1916–17 (student lodging); revisited 1947-02-23",
+    "periods": [
+      {
+        "display": "c. 1916–17",
+        "start": "1916",
+        "end": "1917",
+        "years": [
+          "1916",
+          "1917"
+        ],
+        "precision": "approx_range",
+        "label": "Student lodging",
+        "evidence": "Recalled as 1916 or 1917 in diary, 1967-06-03; lived here after 28 Mellen (diary, 1947-03-15)."
+      },
+      {
+        "display": "1947-02-23",
+        "start": "1947-02-23",
+        "end": "1947-02-23",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Revisited former lodging site",
+        "evidence": "Diary, 1947-02-23: walked from Kirkland St to Oxford St; the old house was gone and McKay Engineering Lab stood there."
+      },
+      {
+        "display": "Visit date unknown",
+        "status": "date_unknown",
+        "precision": "unknown",
+        "label": "Searched for the old house in Cambridge",
+        "evidence": "Diary, 1938-07-08, recalls an earlier search for 64 Oxford St without giving its date."
+      }
+    ],
+    "note": "The 1947-03-15 and 1967-06-03 diary entries are later recollections; they are not additional visits."
+  },
+  "cam-28-mellen": {
+    "status": "documented",
+    "summary": "c. 1915–16 (student lodging); visited 1947-03-15, 1947-03-22",
+    "periods": [
+      {
+        "display": "c. 1915–16",
+        "start": "1915",
+        "end": "1916",
+        "years": [
+          "1915",
+          "1916"
+        ],
+        "precision": "approx_range",
+        "label": "Student lodging (one year)",
+        "evidence": "Diary, 1947-03-15: lived here for one year as a student, then at 64 Oxford St (recalled as 1916 or 1917 in 1967-06-03)."
+      },
+      {
+        "display": "1947-03-15",
+        "start": "1947-03-15",
+        "end": "1947-03-15",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited 杨兆龙",
+        "evidence": "Diary, 1947-03-15: went with Yang Zhaolong to his home at 28 Mellen St."
+      },
+      {
+        "display": "1947-03-22",
+        "start": "1947-03-22",
+        "end": "1947-03-22",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited 杨兆龙",
+        "evidence": "Diary, 1947-03-22: called on Yang Zhaolong at 28 Mellen St."
+      }
+    ]
+  },
+  "cam-331-harvard": {
+    "status": "documented",
+    "summary": "Stayed Feb 14–Mar 29, 1947",
+    "periods": [
+      {
+        "display": "Feb 14–Mar 29, 1947",
+        "start": "1947-02-14",
+        "end": "1947-03-29",
+        "years": [
+          "1947"
+        ],
+        "precision": "range",
+        "label": "Stayed with the Pians",
+        "evidence": "Diary, 1947-02-14 (sleeping at 331 Harvard St) through 1947-03-29 (moved to 27 Walker St); first night, Feb 13, was at the Faculty Club."
+      }
+    ],
+    "note": "The Feb 13 diary entry records the arrangement to stay here; the first night there recorded is Feb 14."
+  },
+  "cam-27-walker": {
+    "status": "documented",
+    "summary": "Stayed Mar 29–May 6, 1947; multiple visits Feb 14–Mar 27, 1947",
+    "periods": [
+      {
+        "display": "Mar 29–May 6, 1947",
+        "start": "1947-03-29",
+        "end": "1947-05-06",
+        "years": [
+          "1947"
+        ],
+        "precision": "range",
+        "label": "Stayed at Zhao Yuanren's home",
+        "evidence": "Diary, 1947-03-29 (moved in) through 1947-05-06 (left Cambridge)."
+      },
+      {
+        "display": "Multiple visits, Feb 14–Mar 27, 1947",
+        "start": "1947-02-14",
+        "end": "1947-03-27",
+        "years": [
+          "1947"
+        ],
+        "precision": "multiple_days",
+        "label": "Visited the Zhao household before moving in",
+        "evidence": "Diary entries on 1947-02-14, 16, 17, 21, 27; 1947-03-02, 05, 07, 11, 14, 15, 16, 17, 21, 23, 25, 26, 27."
+      }
+    ]
+  },
+  "cam-30-mellen": {
+    "status": "documented",
+    "summary": "Visited 1947-02-23, 1947-03-15",
+    "periods": [
+      {
+        "display": "1947-02-23",
+        "start": "1947-02-23",
+        "end": "1947-02-23",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited 裘开明",
+        "evidence": "Diary, 1947-02-23: went to Qiu Kaiming's home at 30 Mellen St."
+      },
+      {
+        "display": "1947-03-15",
+        "start": "1947-03-15",
+        "end": "1947-03-15",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited 裘开明",
+        "evidence": "Diary, 1947-03-15: went to Qiu Kaiming's home for dinner."
+      }
+    ]
+  },
+  "cam-5-boylston": {
+    "status": "documented",
+    "summary": "8 dental visits, Mar 7–May 2, 1947",
+    "periods": [
+      {
+        "display": "8 visits: Mar 7, 21, 24, 27; Apr 8, 18, 30; May 2, 1947",
+        "start": "1947-03-07",
+        "end": "1947-05-02",
+        "years": [
+          "1947"
+        ],
+        "precision": "multiple_days",
+        "label": "Dental visits to Dr. Neil F. MacDonald",
+        "evidence": "Diary entries on those dates record visits to Dr. MacDonald at 5 Boylston St."
+      }
+    ]
+  },
+  "cam-1683-cambridge": {
+    "status": "documented",
+    "summary": "Visited 1947-02-14, 1947-03-16",
+    "periods": [
+      {
+        "display": "1947-02-14",
+        "start": "1947-02-14",
+        "end": "1947-02-14",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited 陈衡哲 (Sophia Chen)",
+        "evidence": "Diary, 1947-02-14: went with Li Fang-Kuei and Mrs. Chao to 1683 Cambridge St to see Chen Hengzhe."
+      },
+      {
+        "display": "1947-03-16",
+        "start": "1947-03-16",
+        "end": "1947-03-16",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited 陈衡哲 (Sophia Chen)",
+        "evidence": "Diary, 1947-03-16: went to 1683 Cambridge St to see Chen Hengzhe and her children."
+      }
+    ]
+  },
+  "cam-19-garden": {
+    "status": "documented",
+    "summary": "Visited 1947-02-23, 1947-03-17",
+    "periods": [
+      {
+        "display": "1947-02-23",
+        "start": "1947-02-23",
+        "end": "1947-02-23",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited Marion DeC. Ward",
+        "evidence": "Diary, 1947-02-23: went with Qiu Kaiming to 19 Garden St and met Miss Marion Ward."
+      },
+      {
+        "display": "1947-03-17",
+        "start": "1947-03-17",
+        "end": "1947-03-17",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined with Marion DeC. Ward",
+        "evidence": "Diary, 1947-03-17: went to 19 Garden St, Whitefield House, for dinner at Miss Ward's invitation."
+      }
+    ],
+    "note": "The 1947-02-22 diary entry records Qiu Kaiming's invitation to visit the next day, not a visit on Feb 22."
+  },
+  "cam-60-garden": {
+    "status": "documented",
+    "summary": "Visited 1947-02-24",
+    "periods": [
+      {
+        "display": "1947-02-24",
+        "start": "1947-02-24",
+        "end": "1947-02-24",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited Harvard College Observatory",
+        "evidence": "Diary, 1947-02-24: went to the Harvard College Observatory and met 张子春."
+      }
+    ],
+    "note": "The 1969-09-24 diary entry records a letter from the Smithsonian at this address, not a visit."
+  },
+  "cam-44-holyoke": {
+    "status": "documented",
+    "summary": "Visited 1947-03-07",
+    "periods": [
+      {
+        "display": "1947-03-07",
+        "start": "1947-03-07",
+        "end": "1947-03-07",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Called on 吴文泷 and 秦元勋",
+        "evidence": "Diary, 1947-03-07: went to Apley Court room 44 to see them, then to Holyoke Hall pool."
+      }
+    ]
+  },
+  "cam-8-irving": {
+    "status": "documented",
+    "summary": "Visited 1947-02-14",
+    "periods": [
+      {
+        "display": "1947-02-14",
+        "start": "1947-02-14",
+        "end": "1947-02-14",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Called on 张宝堃 (not at home)",
+        "evidence": "Diary, 1947-02-14: went to 8 Irving Terrace to see Zhang Baokun, who was out; met Zhang Houqun and his wife."
+      }
+    ],
+    "note": "The 1947-04-07 diary entry records meeting Zhang Baokun at the Waldorf restaurant, not at 8 Irving Terrace; the 1948 entry is an address-list entry."
+  },
+  "cam-13-kirkland": {
+    "status": "documented",
+    "summary": "Visited 1947-03-11",
+    "periods": [
+      {
+        "display": "1947-03-11",
+        "start": "1947-03-11",
+        "end": "1947-03-11",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited Prof. and Mrs. I. A. Richards",
+        "evidence": "Diary, 1947-03-11: went with Qiu Kaiming and Xiao Qingyun to the Richardses' home at 13 Kirkland St."
+      }
+    ],
+    "note": "The 1947-03-29 diary mention is a letter from Harriet Carrette at 13 Kirkland, not a visit."
+  },
+  "cam-52-kirkland": {
+    "status": "documented",
+    "summary": "Visited 1947-03-16; called 1947-03-30 (not at home)",
+    "periods": [
+      {
+        "display": "1947-03-16",
+        "start": "1947-03-16",
+        "end": "1947-03-16",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited 许心武",
+        "evidence": "Diary, 1947-03-16: went to 52 Kirkland St to see Xu Xinwu."
+      },
+      {
+        "display": "1947-03-30",
+        "start": "1947-03-30",
+        "end": "1947-03-30",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Called on 许心武 (not at home)",
+        "evidence": "Diary, 1947-03-30: went to 52 Kirkland St to see Xu Xinwu, who was out."
+      }
+    ]
+  },
+  "cam-27-linnean": {
+    "status": "documented",
+    "summary": "Visited 1947-04-17, 1947-05-04",
+    "periods": [
+      {
+        "display": "1947-04-17",
+        "start": "1947-04-17",
+        "end": "1947-04-17",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited G. N. Steiger",
+        "evidence": "Diary, 1947-04-17: went to 27 Linnean St and met G. N. Steiger."
+      },
+      {
+        "display": "1947-05-04",
+        "start": "1947-05-04",
+        "end": "1947-05-04",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited G. N. Steiger",
+        "evidence": "Diary, 1947-05-04: went to 27 Linnean St and met G. N. Steiger."
+      }
+    ]
+  },
+  "cam-290-mass": {
+    "status": "documented",
+    "summary": "Visited 1947-03-03 (not at home), 1947-03-18",
+    "periods": [
+      {
+        "display": "1947-03-03",
+        "start": "1947-03-03",
+        "end": "1947-03-03",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Called on 赵忠尧 (not at home)",
+        "evidence": "Diary, 1947-03-03: went to Mass. Ave. 290 to see Zhao Zhongyao, who was out."
+      },
+      {
+        "display": "1947-03-18",
+        "start": "1947-03-18",
+        "end": "1947-03-18",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited 钟士模 and 钮因美 (Apt. 7)",
+        "evidence": "Diary, 1947-03-18: went to Mass. Ave. 290 Apt. 7 to see Zhong Shimou and Niu Yinmei."
+      }
+    ],
+    "note": "The 1970-09-25 diary entry recalls the 1947 visit; the 1938–39 entries are address-list entries."
+  },
+  "cam-330-mt-auburn": {
+    "status": "documented",
+    "summary": "Visited 1947-02-25, 1947-02-26",
+    "periods": [
+      {
+        "display": "1947-02-25",
+        "start": "1947-02-25",
+        "end": "1947-02-25",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "X-ray examination at Cambridge Hospital",
+        "evidence": "Diary, 1947-02-25: went to Cambridge Hospital, 330 Mount Auburn St, for X-rays."
+      },
+      {
+        "display": "1947-02-26",
+        "start": "1947-02-26",
+        "end": "1947-02-26",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "X-ray examination at Cambridge Hospital",
+        "evidence": "Diary, 1947-02-26: went to Cambridge Hospital for abdominal X-rays."
+      }
+    ],
+    "note": "The 1947-02-19 entry records Dr. Walcott's referral to the hospital, not a visit that day."
+  },
+  "cam-2-prescott": {
+    "status": "documented",
+    "summary": "Visited 1947-03-21, 1947-04-25",
+    "periods": [
+      {
+        "display": "1947-03-21",
+        "start": "1947-03-21",
+        "end": "1947-03-21",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at 顾培慕's apartment (Apt. 12)",
+        "evidence": "Diary, 1947-03-21: went to Prescott St No. 2, Apt. 12, for dinner at Gu Peimu's invitation."
+      },
+      {
+        "display": "1947-04-25",
+        "start": "1947-04-25",
+        "end": "1947-04-25",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at 顾培慕's home",
+        "evidence": "Diary, 1947-04-25: Gu Peimu took him to his home at 2 Prescott St for dinner."
+      }
+    ]
+  },
+  "cam-81-sparks": {
+    "status": "documented",
+    "summary": "Visited 1947-02-19, 1947-03-06",
+    "periods": [
+      {
+        "display": "1947-02-19",
+        "start": "1947-02-19",
+        "end": "1947-02-19",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Consulted Dr. Charles F. Walcott",
+        "evidence": "Diary, 1947-02-19: went to 81 Sparks St to see Dr. Charles F. Walcott."
+      },
+      {
+        "display": "1947-03-06",
+        "start": "1947-03-06",
+        "end": "1947-03-06",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Consulted Dr. Charles F. Walcott",
+        "evidence": "Diary, 1947-03-06: went to 81 Sparks St to see Dr. Walcott about the examination."
+      }
+    ],
+    "note": "The 1948-02-13 entry quotes a 1947 report from Dr. Walcott; it is not a 1948 visit."
+  },
+  "cam-91-trowbridge": {
+    "status": "documented",
+    "summary": "Visited 1947-04-02",
+    "periods": [
+      {
+        "display": "1947-04-02",
+        "start": "1947-04-02",
+        "end": "1947-04-02",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at 吴尊爵's home",
+        "evidence": "Diary, 1947-04-02: went to 91 Trowbridge St for dinner at Wu Zunjue's home."
+      }
+    ]
+  },
+  "cam-41-winthrop": {
+    "status": "documented",
+    "summary": "Visited 1947-03-20",
+    "periods": [
+      {
+        "display": "1947-03-20",
+        "start": "1947-03-20",
+        "end": "1947-03-20",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited John K. and Wilma Fairbank",
+        "evidence": "Diary, 1947-03-20: went to Winthrop St 41 to see John Fairbank."
+      }
+    ],
+    "note": "The 1972-06-20 diary entry recalls the Fairbanks in Beijing; it is not a visit to this address."
+  },
+  "cam-18-brattle": {
+    "status": "documented",
+    "summary": "Visited 1947-04-26",
+    "periods": [
+      {
+        "display": "1947-04-26",
+        "start": "1947-04-26",
+        "end": "1947-04-26",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited University Travel Co.",
+        "evidence": "Diary, 1947-04-26: went to 18 Brattle St to book tickets."
+      }
+    ]
+  },
+  "bos-20-berkeley": {
+    "status": "documented",
+    "summary": "Visited 1947-02-19",
+    "periods": [
+      {
+        "display": "1947-02-19",
+        "start": "1947-02-19",
+        "end": "1947-02-19",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Tea at the Holcombes'",
+        "evidence": "Diary, 1947-02-19: went to 20 Berkeley St for tea with Prof. and Mrs. Arthur Holcombe."
+      }
+    ]
+  },
+  "bos-144-boylston": {
+    "status": "documented",
+    "summary": "Visited 1947-04-22",
+    "periods": [
+      {
+        "display": "1947-04-22",
+        "start": "1947-04-22",
+        "end": "1947-04-22",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Piano shopping at Chickering & Sons",
+        "evidence": "Diary, 1947-04-22: went to 144 Boylston St with the Zhaos and met A. A. Krebs."
+      }
+    ]
+  },
+  "bos-160-boylston": {
+    "status": "documented",
+    "summary": "Visited 1947-04-22",
+    "periods": [
+      {
+        "display": "1947-04-22",
+        "start": "1947-04-22",
+        "end": "1947-04-22",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Piano shopping at Baldwin Piano Co.",
+        "evidence": "Diary, 1947-04-22: went next door to 160 Boylston St and met Dan Sullivan."
+      }
+    ]
+  },
+  "bos-162-boylston": {
+    "status": "documented",
+    "summary": "Visited 1947-04-23",
+    "periods": [
+      {
+        "display": "1947-04-23",
+        "start": "1947-04-23",
+        "end": "1947-04-23",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Bought a piano at M. Steinert & Sons",
+        "evidence": "Diary, 1947-04-23: went to 162 Boylston St and met J. W. Mahoney."
+      }
+    ]
+  },
+  "bos-40-broad": {
+    "status": "documented",
+    "summary": "Visited 1947-04-28",
+    "periods": [
+      {
+        "display": "1947-04-28",
+        "start": "1947-04-28",
+        "end": "1947-04-28",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited W. N. Proctor Co. (Beaudet)",
+        "evidence": "Diary, 1947-04-28: went to Broad St to see Mr. Beaudet of W. N. Proctor Co. about shipping."
+      }
+    ],
+    "note": "The 1947-04-26 entry records a phone call arranging the visit; the 1947-05-05 entry records the shipment, not a visit."
+  },
+  "bos-374-commonwealth": {
+    "status": "documented",
+    "summary": "Visited 1947-03-19",
+    "periods": [
+      {
+        "display": "1947-03-19",
+        "start": "1947-03-19",
+        "end": "1947-03-19",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dinner at Harvard Club of Boston",
+        "evidence": "Diary, 1947-03-19: attended the Harvard Club of Boston dinner at 374 Commonwealth Ave and met President Conant."
+      }
+    ]
+  },
+  "bos-140-federal": {
+    "status": "documented",
+    "summary": "Visited 1947-04-28",
+    "periods": [
+      {
+        "display": "1947-04-28",
+        "start": "1947-04-28",
+        "end": "1947-04-28",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited Lafayette radio store",
+        "evidence": "Diary, 1947-04-28: went to 140 Federal St to ask about radio equipment."
+      }
+    ]
+  },
+  "bos-20-hudson": {
+    "status": "documented",
+    "summary": "Visited 1947-02-15, 1947-03-01",
+    "periods": [
+      {
+        "display": "1947-02-15",
+        "start": "1947-02-15",
+        "end": "1947-02-15",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at Leo Yon restaurant",
+        "evidence": "Diary, 1947-02-15: went to Hudson St 20 (Leo Yon) in Chinatown for dinner."
+      },
+      {
+        "display": "1947-03-01",
+        "start": "1947-03-01",
+        "end": "1947-03-01",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at Leo Yon restaurant",
+        "evidence": "Diary, 1947-03-01: went to Hudson St 20 (Leo Yon) for dinner with the Brookses and others."
+      }
+    ]
+  },
+  "bos-264-huntington": {
+    "status": "documented",
+    "summary": "Visited 1947-04-13",
+    "periods": [
+      {
+        "display": "1947-04-13",
+        "start": "1947-04-13",
+        "end": "1947-04-13",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Movie at Esquire Theater",
+        "evidence": "Diary, 1947-04-13: went to 264 Huntington Ave (Esquire Theater) with the Zhao family and others."
+      }
+    ]
+  },
+  "bos-550-huntington": {
+    "status": "documented",
+    "summary": "Visited 1947-04-17",
+    "periods": [
+      {
+        "display": "1947-04-17",
+        "start": "1947-04-17",
+        "end": "1947-04-17",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited Wentworth Institute",
+        "evidence": "Diary, 1947-04-17: visited Wentworth Institute at 550 Huntington Ave."
+      }
+    ]
+  },
+  "bos-330-longwood": {
+    "status": "documented",
+    "summary": "Visited 1947-03-17",
+    "periods": [
+      {
+        "display": "1947-03-17",
+        "start": "1947-03-17",
+        "end": "1947-03-17",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited 李廉敏 at Children's Hospital",
+        "evidence": "Diary, 1947-03-17: drove to Children's Hospital, 330 Longwood Ave, to see Dr. Li Lien-min."
+      }
+    ]
+  },
+  "bos-177-marlborough": {
+    "status": "documented",
+    "summary": "Visited 1947-03-17, 1947-05-03",
+    "periods": [
+      {
+        "display": "1947-03-17",
+        "start": "1947-03-17",
+        "end": "1947-03-17",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited Chinese consulate",
+        "evidence": "Diary, 1947-03-17: went to 177 Marlborough St (Chinese consulate) and saw Consul Wang Gongshou."
+      },
+      {
+        "display": "1947-05-03",
+        "start": "1947-05-03",
+        "end": "1947-05-03",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited Chinese consulate",
+        "evidence": "Diary, 1947-05-03: went to 177 Marlborough St (Chinese consulate) and saw Consul Wang Gongshou."
+      }
+    ]
+  },
+  "bos-173-milk": {
+    "status": "documented",
+    "summary": "Visited 1947-04-25",
+    "periods": [
+      {
+        "display": "1947-04-25",
+        "start": "1947-04-25",
+        "end": "1947-04-25",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited American Express",
+        "evidence": "Diary, 1947-04-25: went to 173 Milk St (American Express) to ask about shipping."
+      }
+    ]
+  },
+  "bos-116-newbury": {
+    "status": "documented",
+    "summary": "Visited 1947-04-23",
+    "periods": [
+      {
+        "display": "1947-04-23",
+        "start": "1947-04-23",
+        "end": "1947-04-23",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited Audio-Visual Corporation",
+        "evidence": "Diary, 1947-04-23: went to 116 Newbury St to ask about film projectors."
+      }
+    ]
+  },
+  "bos-2-park": {
+    "status": "documented",
+    "summary": "Visited 1947-02-27",
+    "periods": [
+      {
+        "display": "1947-02-27",
+        "start": "1947-02-27",
+        "end": "1947-02-27",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Bought books at De Wolfe & Fiske",
+        "evidence": "Diary, 1947-02-27: went to 2 Park St (De Wolfe & Fiske) and bought books."
+      }
+    ]
+  },
+  "bos-10-park-square": {
+    "status": "documented",
+    "summary": "Visited 1947-03-13",
+    "periods": [
+      {
+        "display": "1947-03-13",
+        "start": "1947-03-13",
+        "end": "1947-03-13",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Bought a rail ticket",
+        "evidence": "Diary, 1947-03-13: went to Park Square 10 to buy a ticket to Worcester."
+      }
+    ]
+  },
+  "bos-8-tyler": {
+    "status": "documented",
+    "summary": "Visited 1947-04-04, 1947-04-05, 1947-04-22",
+    "periods": [
+      {
+        "display": "1947-04-04",
+        "start": "1947-04-04",
+        "end": "1947-04-04",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at 醉香楼",
+        "evidence": "Diary, 1947-04-04: went with the Zhaos to 醉香楼, 8 Tyler St."
+      },
+      {
+        "display": "1947-04-05",
+        "start": "1947-04-05",
+        "end": "1947-04-05",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at 醉香楼",
+        "evidence": "Diary, 1947-04-05: went to 醉香楼, 8 Tyler St, at Shuo Hao's invitation."
+      },
+      {
+        "display": "1947-04-22",
+        "start": "1947-04-22",
+        "end": "1947-04-22",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at 醉香楼",
+        "evidence": "Diary, 1947-04-22: dined with Theodore von Karman and others at 醉香楼, 8 Tyler St."
+      }
+    ]
+  },
+  "bos-41-union": {
+    "status": "documented",
+    "summary": "Visited 1947-04-03",
+    "periods": [
+      {
+        "display": "1947-04-03",
+        "start": "1947-04-03",
+        "end": "1947-04-03",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at The Original Oyster House",
+        "evidence": "Diary, 1947-04-03: went with the Zhao family to 41 Union St, The Original Oyster House."
+      }
+    ]
+  },
+  "bos-85-washington": {
+    "status": "documented",
+    "summary": "Visited 1947-02-27",
+    "periods": [
+      {
+        "display": "1947-02-27",
+        "start": "1947-02-27",
+        "end": "1947-02-27",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Bought books at Williams Book Store",
+        "evidence": "Diary, 1947-02-27: went to 85 Washington St (Williams Book Store) and bought books."
+      }
+    ]
+  },
+  "bos-167-washington": {
+    "status": "documented",
+    "summary": "Visited 1947-04-28, 1947-04-29",
+    "periods": [
+      {
+        "display": "1947-04-28",
+        "start": "1947-04-28",
+        "end": "1947-04-28",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Bought radio equipment at Radio Shack",
+        "evidence": "Diary, 1947-04-28: went to 167 Washington St (Radio Shack) and bought a radio receiver."
+      },
+      {
+        "display": "1947-04-29",
+        "start": "1947-04-29",
+        "end": "1947-04-29",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Picked up radio equipment at Radio Shack",
+        "evidence": "Diary, 1947-04-29: went to 167 Washington St (Radio Shack) to collect the receiver and transformer."
+      }
+    ],
+    "note": "The 1947-04-29 entry is a second visit to collect the purchase."
+  },
+  "bos-329-washington": {
+    "status": "documented",
+    "summary": "Visited 1947-03-22",
+    "periods": [
+      {
+        "display": "1947-03-22",
+        "start": "1947-03-22",
+        "end": "1947-03-22",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Bought a watch at Robinson Jewel Store",
+        "evidence": "Diary, 1947-03-22: went to Robinson Jewel Store, 329 Washington St, and bought a Waltham watch."
+      }
+    ]
+  },
+  "sub-31-winthrop-brookline": {
+    "status": "documented",
+    "summary": "Visited 1947-03-02, 1947-03-08",
+    "periods": [
+      {
+        "display": "1947-03-02",
+        "start": "1947-03-02",
+        "end": "1947-03-02",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Visited 朱兰成 and family",
+        "evidence": "Diary, 1947-03-02: drove to 31 Winthrop Road, Brookline, the home of Zhu Lancheng."
+      },
+      {
+        "display": "1947-03-08",
+        "start": "1947-03-08",
+        "end": "1947-03-08",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at 朱兰成's home",
+        "evidence": "Diary, 1947-03-08: went to Zhu Lancheng's home in Brookline for dinner."
+      }
+    ]
+  },
+  "sub-40-high-waltham": {
+    "status": "documented",
+    "summary": "Visited 1947-04-30",
+    "periods": [
+      {
+        "display": "1947-04-30",
+        "start": "1947-04-30",
+        "end": "1947-04-30",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Dined at 刘贻谨's home",
+        "evidence": "Diary, 1947-04-30: went to 40 High St, Waltham, for dinner at Liu Yijin's home."
+      }
+    ]
+  },
+  "sub-65-cedar-melrose": {
+    "status": "documented",
+    "summary": "Visited 1947-04-13",
+    "periods": [
+      {
+        "display": "1947-04-13",
+        "start": "1947-04-13",
+        "end": "1947-04-13",
+        "years": [
+          "1947"
+        ],
+        "precision": "day",
+        "label": "Tea with Mr. and Mrs. Cowles",
+        "evidence": "Diary, 1947-04-13: went to Melrose to have tea with Mr. and Mrs. Cowles at 65 Cedar Ave."
+      }
+    ]
+  },
+  "cam-10-mellen": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 秦元勋's address in the 1945 通讯录; no diary record of a visit to this address."
+  },
+  "cam-149-austin": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 郑子政's address in the 1937–38 通讯录; no diary record of a visit to this address."
+  },
+  "cam-24-agassiz": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Diary, 1947-02-28, records meeting 钱兆林 on a bus and gives his address (24 Agassiz St); no visit to the house is recorded."
+  },
+  "cam-56-boylston": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 罗志儒's address in the 1936–37 通讯录; no diary record of a visit to this address."
+  },
+  "cam-1640-cambridge": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 戴振铎's address in the 1947 在欧美接洽的教授 list; no diary record of a visit to this address."
+  },
+  "cam-92-columbia": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 朱福炘's address in the 1948 通讯录; no diary record of a visit to this address."
+  },
+  "cam-56-concord": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as Emma L. Ward's address in the 1939 通讯录; no diary record of a visit to this address."
+  },
+  "cam-310-garfield": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 叶楷's address in the 1948 通讯录; no diary record of a visit to this address."
+  },
+  "cam-42-kirkland": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 吴纪先's address in the 1947 在欧美接洽的教授 list; no diary record of a visit to this address."
+  },
+  "cam-1374-mass": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as Emma L. Ward's address in the 1936 通讯录; no diary record of a visit to this address."
+  },
+  "cam-2225-mass": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Address in a 1942 diary letter/correspondence (Feiber Instrument Co.); no diary record of a visit to this address."
+  },
+  "cam-12-summer": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 张宝堃's address in the 1948 通讯录; no diary record of a visit to this address."
+  },
+  "cam-21-trowbridge": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 罗志儒's address in the 1936 通讯录; no diary record of a visit to this address."
+  },
+  "cam-66-wendell": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 郝守谦's address in the 1947–48 通讯录; no diary record of a visit to this address."
+  },
+  "cam-54-dunster": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Subscription address for the Harvard Alumni Bulletin in the 1948 杂记; no diary record of a visit to this address."
+  },
+  "cam-675-concord": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Letter addressed to Feiber Instrument Co., 4 Feb 1941; no diary record of a visit to this address."
+  },
+  "cam-2-divinity": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Letter address for 张宝堃 at the Institute of Geographical Exploration, 10 Feb 1949; no diary record of a visit to this address."
+  },
+  "bos-266-beacon": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Dr. Reed Horwood is listed among recommended Boston doctors on 1947-02-19; no visit to this office is recorded."
+  },
+  "bos-311-beacon": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Dr. John Graham is listed among recommended Boston doctors on 1947-02-19; no visit to this office is recorded."
+  },
+  "bos-122-canal": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Named as one of three Original Oyster House locations on 1947-04-03; Zhu dined at the Union St location, not here."
+  },
+  "bos-160-charles": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Atomic Instrument Company is mentioned in the 1947-04-19 correspondence about a Geiger counter; no diary record of a visit to this address."
+  },
+  "bos-29-commonwealth": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Dr. Vernon W. Ryder is listed as a recommended dentist on 1947-02-19; no visit to this office is recorded."
+  },
+  "bos-330-dartmouth": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Dr. Greene Fetzhugh is listed among recommended Boston doctors on 1947-02-19; no visit to this office is recorded."
+  },
+  "bos-25-shattuck": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Listed as 王雪华's address in the 1948 通讯录; no diary record of a visit to this address."
+  },
+  "bos-143-stuart": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Named as one of three Original Oyster House locations on 1947-04-03; Zhu dined at the Union St location, not here."
+  },
+  "sub-1793-canton-milton": {
+    "status": "not_documented",
+    "summary": "Visit not documented",
+    "periods": [],
+    "note": "Charles F. Brooks's home address in the 1945 通讯录 and a 1958 letter; no diary record of a visit to this address."
+  }
+}
