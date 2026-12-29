@@ -11,7 +11,8 @@ Published at **https://tianyuf.github.io/chus-cambridge/** via GitHub Pages.
 - **MapLibre GL JS** map with:
   - **Positron** (OpenFreeMap, open-source vector tiles) as the default basemap;
   - **USGS Topo** as the optional second basemap.
-- Search, category filter chips, list navigation and marker clustering.
+- Search, category filter chips, **sort by year** (oldest/newest first, using earliest mention), list navigation and marker clustering.
+- **About** page with attribution and GitHub repository link.
 - Clicking a place opens a detail sheet with occupant/context, notes, and a unified **Sources** list.
 - Every source entry can be read in full inside the app (an M3 dialog) — no external Wenku links.
 - All citations are **Chicago style**, generated from a hard-coded volume imprint table based on Wenku. Diary-volume citations omit the entry-date suffix. Works entries use hard-coded Chicago citations for the two letters cited.
