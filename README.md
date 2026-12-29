@@ -17,6 +17,7 @@ Published at **https://tianyuf.github.io/chus-cambridge/** via GitHub Pages.
 - All citations are **Chicago style**, generated from a hard-coded volume imprint table based on Wenku. Diary-volume citations omit the entry-date suffix. Works entries use hard-coded Chicago citations for the two letters cited.
 - **No Diary / Works distinction in the interface**: all citations refer to 《竺可桢全集》.
 - No “inferred” tags; the sources list combines full-text entries and location reference citations without status labels.
+- **Normalized names**: Chinese individuals use `中文姓名 (Romanized name)`; Western names omit titles and role labels; organizations omit role/branch words. Corrected canonical forms include 卞学鐄 (Theodore Pian), 吴文泷, 张宝堃 (Pao-Kun Chang), and 郝守谦 (S. C. Ho).
 
 ## Files
 
