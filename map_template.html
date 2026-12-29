@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coching Chu’s Cambridge</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+<style>
+  :root {
+    /* Material 3 inspired light scheme, muted slate seed */
+    --md-primary: #39566e;
+    --md-on-primary: #ffffff;
+    --md-primary-container: #cfe4f8;
+    --md-on-primary-container: #061d2e;
+    --md-secondary: #50606f;
+    --md-on-secondary: #ffffff;
+    --md-secondary-container: #d4e4f4;
+    --md-on-secondary-container: #0d1d29;
+    --md-surface: #f8f9fb;
+    --md-on-surface: #191c1e;
+    --md-surface-variant: #dfe3e8;
+    --md-on-surface-variant: #41474d;
+    --md-surface-container-lowest: #ffffff;
+    --md-surface-container-low: #f2f4f7;
+    --md-surface-container: #eceef2;
+    --md-surface-container-high: #e6e8ec;
+    --md-surface-container-highest: #e0e2e6;
+    --md-outline: #71787e;
+    --md-outline-variant: #c1c7ce;
+    --md-scrim: rgba(16, 20, 24, .42);
+    --md-elevation-1: 0 1px 2px rgba(0,0,0,.18), 0 1px 3px 1px rgba(0,0,0,.08);
+    --md-elevation-2: 0 1px 2px rgba(0,0,0,.18), 0 2px 6px 2px rgba(0,0,0,.10);
+    --md-elevation-3: 0 4px 8px 3px rgba(0,0,0,.12), 0 1px 3px rgba(0,0,0,.22);
+    --md-font: 'Roboto', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --own: #7a271a;
+    --residence: #23456b;
+    --medical: #2f5d50;
+    --institution: #56427a;
+    --business: #7d5b1f;
+    --restaurant: #5d4b3c;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: var(--md-font);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--md-on-surface);
+    background: var(--md-surface);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'opsz' 24;
+    user-select: none;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  /* Top app bar */
+  .top-app-bar {
+    flex: 0 0 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    background: var(--md-surface);
+    border-bottom: 1px solid var(--md-outline-variant);
+    z-index: 1200;
+  }
+  .app-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: .005em;
+    color: var(--md-on-surface);
+  }
+
+  .app-body { flex: 1 1 auto; min-height: 0; display: flex; }
+
+  /* Side panel */
+  .side-panel {
+    width: 400px;
+    flex: 0 0 400px;
+    background: var(--md-surface-container-low);
+    border-right: 1px solid var(--md-outline-variant);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    z-index: 1100;
+  }
+  .side-top { padding: 16px 16px 0; }
+  .search-bar {
+    height: 52px;
+    border-radius: 26px;
+    background: var(--md-surface-container-high);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px 0 16px;
+    transition: background .15s, box-shadow .15s;
+  }
+  .search-bar:focus-within { background: var(--md-surface-container-lowest); box-shadow: 0 0 0 1px var(--md-outline); }
+  .search-bar .search-icon { color: var(--md-on-surface-variant); font-size: 22px; }
+  .search-bar input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 14px;
+    color: var(--md-on-surface);
+  }
+  .search-bar input::placeholder { color: var(--md-on-surface-variant); opacity: .85; }
+  .icon-btn {
+    width: 40px; height: 40px; border: 0; border-radius: 50%;
+    background: transparent; color: var(--md-on-surface-variant);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 0 40px;
+    transition: background .15s, color .15s;
+  }
+  .icon-btn:hover { background: rgba(25, 28, 30, .08); }
+  .icon-btn:focus-visible, .area-tab:focus-visible, .filter-chip:focus-visible,
+  .place-item:focus-visible, .source-item:focus-visible, .seg-btn:focus-visible,
+  .text-btn:focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 2px;
+  }
+
+  /* M3 primary tabs */
+  .area-tabs {
+    display: flex;
+    align-items: stretch;
+    margin: 12px 8px 0;
+    border-bottom: 1px solid var(--md-outline-variant);
+    gap: 0;
+  }
+  .area-tab {
+    position: relative;
+    flex: 1 1 0;
+    border: 0;
+    background: transparent;
+    padding: 11px 2px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--md-on-surface-variant);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    transition: color .15s, background .15s;
+    border-radius: 6px 6px 0 0;
+  }
+  .area-tab:hover { background: rgba(57, 86, 110, .06); }
+  .area-tab .tab-count {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 1px 5px;
+    border-radius: 7px;
+    background: var(--md-surface-container-high);
+    color: var(--md-on-surface-variant);
+    line-height: 1.35;
+  }
+  .area-tab.active { color: var(--md-primary); }
+  .area-tab.active .tab-count { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+  .area-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 12px; right: 12px; bottom: -1px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--md-primary);
+  }
+
+  /* M3 filter chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 16px 10px;
+  }
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--md-outline-variant);
+    background: transparent;
+    color: var(--md-on-surface-variant);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .filter-chip:hover { background: rgba(25, 28, 30, .05); }
+  .filter-chip.selected {
+    background: var(--md-secondary-container);
+    border-color: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: 0 0 9px; }
+  .dot-own { background: var(--own); }
+  .dot-residence { background: var(--residence); }
+  .dot-medical { background: var(--medical); }
+  .dot-institution { background: var(--institution); }
+  .dot-business { background: var(--business); }
+  .dot-restaurant { background: var(--restaurant); }
+
+  /* Place list */
+  .place-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 2px 8px 8px;
+    scrollbar-width: thin;
+  }
+  .place-item {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    transition: background .12s;
+  }
+  .place-item + .place-item { margin-top: 1px; }
+  .place-item:hover { background: rgba(57, 86, 110, .07); }
+  .place-item.selected { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+  .place-item .dot { margin-top: 5px; width: 10px; height: 10px; flex-basis: 10px; }
+  .place-main { min-width: 0; flex: 1 1 auto; }
+  .place-address { font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: .005em; }
+  .place-address .place-city { font-weight: 400; color: var(--md-on-surface-variant); font-size: 12.5px; }
+  .place-item.selected .place-city { color: var(--md-on-secondary-container); opacity: .8; }
+  .place-occupant {
+    margin-top: 2px;
+    font-size: 12.5px;
+    line-height: 17px;
+    color: var(--md-on-surface-variant);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .place-item.selected .place-occupant { color: var(--md-on-secondary-container); opacity: .85; }
+
+  .side-footer {
+    flex: 0 0 auto;
+    border-top: 1px solid var(--md-outline-variant);
+    padding: 10px 16px 12px;
+    font-size: 11.5px;
+    color: var(--md-on-surface-variant);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    background: var(--md-surface-container-low);
+  }
+  .side-footer a { color: var(--md-primary); text-decoration: none; font-weight: 500; }
+  .side-footer a:hover { text-decoration: underline; }
+
+  /* Map pane */
+  .map-pane { flex: 1 1 auto; min-width: 0; position: relative; overflow: hidden; background: var(--md-surface-container); }
+  #map { position: absolute; inset: 0; }
+  .maplibregl-ctrl-group { border-radius: 8px !important; box-shadow: var(--md-elevation-2) !important; }
+  .maplibregl-ctrl-group button { width: 40px !important; height: 40px !important; }
+  .maplibregl-ctrl-attrib { font-family: var(--md-font); font-size: 10.5px; }
+
+  /* M3 segmented button for basemap */
+  .basemap-switch {
+    position: absolute;
+    top: 16px; left: 16px;
+    z-index: 900;
+    display: inline-flex;
+    background: var(--md-surface-container-lowest);
+    border: 1px solid var(--md-outline);
+    border-radius: 20px;
+    padding: 2px;
+    box-shadow: var(--md-elevation-1);
+  }
+  .seg-btn {
+    border: 0;
+    background: transparent;
+    color: var(--md-on-surface-variant);
+    font-size: 12px;
+    font-weight: 500;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 18px;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .seg-btn:hover { background: rgba(57, 86, 110, .08); }
+  .seg-btn.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+
+  /* M3 side sheet (desktop) */
+  .detail-sheet {
+    position: absolute;
+    top: 16px; right: 60px; bottom: 16px;
+    width: 390px;
+    max-width: calc(100% - 32px);
+    z-index: 950;
+    background: var(--md-surface-container-low);
+    border-radius: 16px;
+    box-shadow: var(--md-elevation-2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(193, 199, 206, .6);
+  }
+  .detail-sheet[hidden] { display: none; }
+  .detail-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px 12px 12px 20px;
+    border-bottom: 1px solid var(--md-outline-variant);
+  }
+  .detail-header > div { flex: 1 1 auto; min-width: 0; }
+  .detail-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 500; color: var(--md-on-surface-variant); margin-bottom: 3px; }
+  .detail-header h2 { margin: 0; font-size: 19px; line-height: 25px; font-weight: 500; letter-spacing: .005em; }
+  .detail-body { padding: 14px 20px 20px; overflow-y: auto; flex: 1 1 auto; }
+  .detail-meta { font-size: 13px; margin-bottom: 10px; }
+  .meta-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--md-on-surface-variant); font-weight: 500; margin-bottom: 2px; }
+  .detail-context { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: var(--md-on-surface); }
+  .detail-notes {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--md-surface-container);
+    color: var(--md-on-surface-variant);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .detail-notes:empty { display: none; }
+
+  .sources { margin-top: 6px; }
+  .sources-heading {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--md-on-surface);
+    letter-spacing: .01em;
+  }
+  .source-list { display: flex; flex-direction: column; gap: 8px; }
+  .source-item {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 10px;
+    background: var(--md-surface-container-lowest);
+    padding: 9px 10px 9px 12px;
+    text-decoration: none;
+    color: var(--md-on-surface);
+    transition: background .15s, border-color .15s, box-shadow .15s;
+  }
+  .source-item:hover { background: var(--md-surface-container); border-color: var(--md-outline); }
+  .source-citation { flex: 1 1 auto; font-family: 'Roboto', Georgia, 'Times New Roman', serif; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+  .source-icon { font-size: 18px; color: var(--md-on-surface-variant); flex: 0 0 18px; margin-top: 1px; }
+  .source-link { cursor: pointer; }
+  .empty-sources { font-size: 12px; color: var(--md-on-surface-variant); margin: 0; }
+
+  /* M3 dialog */
+  .dialog-scrim {
+    position: fixed; inset: 0;
+    background: var(--md-scrim);
+    z-index: 2000;
+  }
+  .dialog-scrim[hidden] { display: none; }
+  .md-dialog {
+    position: fixed;
+    z-index: 2100;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(720px, calc(100vw - 32px));
+    max-height: min(82vh, 860px);
+    background: var(--md-surface-container-high);
+    color: var(--md-on-surface);
+    border-radius: 20px;
+    box-shadow: var(--md-elevation-3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .md-dialog[hidden] { display: none; }
+  .dialog-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 12px 8px 24px;
+  }
+  .dialog-header h2 { margin: 0; flex: 1 1 auto; font-size: 19px; font-weight: 500; }
+  .dialog-body { padding: 0 24px 8px; overflow-y: auto; flex: 1 1 auto; }
+  .citation-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--md-surface-container-lowest);
+    border: 1px solid var(--md-outline-variant);
+    margin-bottom: 14px;
+  }
+  .citation-row .citation { flex: 1 1 auto; margin: 0; font-family: 'Roboto', Georgia, 'Times New Roman', serif; font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+  .citation-row .icon-btn { width: 34px; height: 34px; flex-basis: 34px; }
+  .entry-text {
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--md-on-surface);
+    padding-bottom: 8px;
+    overflow-wrap: anywhere;
+  }
+  .entry-text .fn-title { margin: 16px 0 4px; font-weight: 500; font-size: 12px; color: var(--md-on-surface-variant); text-transform: uppercase; letter-spacing: .07em; }
+  .entry-text .fn-list { margin: 0; padding-left: 18px; font-size: 12px; color: var(--md-on-surface-variant); }
+  .dialog-actions { display: flex; justify-content: flex-end; padding: 8px 20px 18px; }
+  .text-btn {
+    border: 0;
+    background: transparent;
+    color: var(--md-primary);
+    font-weight: 500;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 18px;
+  }
+  .text-btn:hover { background: rgba(57, 86, 110, .08); }
+
+  /* M3 snackbar */
+  .snackbar {
+    position: fixed;
+    left: 50%; bottom: 28px;
+    transform: translate(-50%, 16px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2500;
+    background: #2f3033;
+    color: #f2f2f4;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    box-shadow: var(--md-elevation-2);
+    transition: opacity .2s, transform .2s;
+  }
+  .snackbar.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; height: auto; display: block; }
+    .top-app-bar { position: sticky; top: 0; }
+    .app-body { display: block; height: auto; }
+    .side-panel { width: 100%; height: 55vh; min-height: 380px; border-right: 0; border-bottom: 1px solid var(--md-outline-variant); }
+    .map-pane { height: 65vh; min-height: 420px; }
+    .detail-sheet {
+      position: fixed; top: auto; left: 0; right: 0; bottom: 0;
+      width: 100%; max-width: none; max-height: 78vh;
+      border-radius: 24px 24px 0 0;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="top-app-bar">
+  <h1 class="app-title">Coching Chu’s Cambridge</h1>
+</header>
+
+<div class="app-body">
+  <aside class="side-panel" aria-label="Places">
+    <div class="side-top">
+      <div class="search-bar">
+        <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+        <input id="search" type="search" placeholder="Search addresses and people" aria-label="Search addresses and people" autocomplete="off">
+        <button class="icon-btn" id="clear-search" type="button" aria-label="Clear search" hidden><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="area-tabs" role="tablist" aria-label="Area">
+        <button class="area-tab active" role="tab" aria-selected="true" data-area="all">All <span class="tab-count" data-count="all">71</span></button>
+        <button class="area-tab" role="tab" aria-selected="false" data-area="Cambridge">Cambridge <span class="tab-count" data-count="Cambridge">38</span></button>
+        <button class="area-tab" role="tab" aria-selected="false" data-area="Boston">Boston <span class="tab-count" data-count="Boston">29</span></button>
+        <button class="area-tab" role="tab" aria-selected="false" data-area="Nearby">Nearby <span class="tab-count" data-count="Nearby">4</span></button>
+      </div>
+      <div class="chips" id="filters" role="group" aria-label="Category"></div>
+    </div>
+    <div class="place-list" id="list" role="listbox" aria-label="Places"></div>
+    <div class="side-footer">
+      <a href="data/addresses.csv">Dataset CSV</a>
+      <a href="data/addresses.geojson">GeoJSON</a>
+    </div>
+  </aside>
+
+  <main class="map-pane">
+    <div id="map" aria-label="Map of Cambridge and Boston places"></div>
+    <div class="basemap-switch" role="group" aria-label="Basemap">
+      <button type="button" class="seg-btn active" data-basemap="positron">Positron</button>
+      <button type="button" class="seg-btn" data-basemap="usgs">USGS Topo</button>
+    </div>
+
+    <aside class="detail-sheet" id="detail" aria-label="Place details" hidden>
+      <div class="detail-header">
+        <div>
+          <div class="detail-eyebrow" id="detail-eyebrow"></div>
+          <h2 id="detail-address"></h2>
+        </div>
+        <button class="icon-btn" id="detail-close" type="button" aria-label="Close details"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-meta"><span class="meta-label">Occupant / context</span><span id="detail-occupant"></span></div>
+        <p class="detail-context" id="detail-context"></p>
+        <p class="detail-notes" id="detail-notes"></p>
+        <section class="sources" aria-label="Sources">
+          <h3 class="sources-heading">Sources</h3>
+          <div class="source-list" id="sources-list"></div>
+        </section>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div class="dialog-scrim" id="reader-scrim" hidden></div>
+<div class="md-dialog" id="reader-dialog" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+  <div class="dialog-header">
+    <h2 id="reader-title">Source</h2>
+    <button class="icon-btn" id="reader-close" type="button" aria-label="Close source"><span class="material-symbols-outlined">close</span></button>
+  </div>
+  <div class="dialog-body">
+    <div class="citation-row">
+      <p class="citation" id="reader-citation"></p>
+      <button class="icon-btn" id="copy-citation" type="button" aria-label="Copy citation" title="Copy citation"><span class="material-symbols-outlined">content_copy</span></button>
+    </div>
+    <div class="entry-text" id="reader-text"></div>
+  </div>
+  <div class="dialog-actions">
+    <button class="text-btn" id="reader-done" type="button">Close</button>
+  </div>
+</div>
+<div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+
+<script src="vendor/maplibre-gl/maplibre-gl.js"></script>
+<script>
+const DATA = /*__DATA__*/[];
+const ENTRIES = /*__ENTRIES__*/{};
+
+const TYPE_ORDER = ["own", "residence", "medical", "institution", "business", "restaurant"];
+const TYPE_LABELS = {
+  own: "Zhu’s own lodging",
+  residence: "Private residence / contact",
+  medical: "Clinic / doctor / dentist",
+  institution: "Institution",
+  business: "Business / shop / office",
+  restaurant: "Restaurant"
+};
+const TYPE_CHIP_LABELS = {
+  own: "Own lodging",
+  residence: "Residence",
+  medical: "Medical",
+  institution: "Institution",
+  business: "Business",
+  restaurant: "Restaurant"
+};
+const TYPE_COLORS = {
+  own: "#7a271a",
+  residence: "#23456b",
+  medical: "#2f5d50",
+  institution: "#56427a",
+  business: "#7d5b1f",
+  restaurant: "#5d4b3c"
+};
+const AREA_LABELS = { Cambridge: "Cambridge", Boston: "Boston", Nearby: "Nearby suburb" };
+
+const POSITRON_STYLE = "https://tiles.openfreemap.org/styles/positron";
+const USGS_STYLE = {
+  version: 8,
+  glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  sources: {
+    usgs: {
+      type: "raster",
+      tiles: ["https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}"],
+      tileSize: 256,
+      maxzoom: 16,
+      attribution: "USGS The National Map"
+    }
+  },
+  layers: [{ id: "usgs-topo", type: "raster", source: "usgs" }]
+};
+
+const state = { area: "all", types: new Set(TYPE_ORDER), search: "", selectedId: null, basemap: "positron" };
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/* ---------- MapLibre ---------- */
+const map = new maplibregl.Map({
+  container: "map",
+  style: POSITRON_STYLE,
+  center: [-71.102, 42.366],
+  zoom: 12.5,
+  attributionControl: false,
+  antialias: true
+});
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 110 }), "bottom-left");
+
+function emptyFC() { return { type: "FeatureCollection", features: [] }; }
+function matches(row) {
+  if (state.area !== "all" && row.area !== state.area) return false;
+  if (!state.types.has(row.type)) return false;
+  const q = state.search.trim().toLowerCase();
+  if (!q) return true;
+  const hay = [row.address, row.city, row.occupant, row.context, row.notes, row.type, AREA_LABELS[row.area] || ""]
+    .join(" ").toLowerCase();
+  return hay.includes(q);
+}
+function currentRows() { return DATA.filter(matches); }
+function rowsToFC(rows) {
+  return {
+    type: "FeatureCollection",
+    features: rows.map(r => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [r.lon, r.lat] },
+      properties: { id: r.id, type: r.type }
+    }))
+  };
+}
+function refreshPlaces() {
+  const source = map.getSource("places");
+  if (source) source.setData(rowsToFC(currentRows()));
+}
+
+function initPlaceLayers() {
+  if (!map.getSource("places")) {
+    map.addSource("places", {
+      type: "geojson",
+      data: rowsToFC(currentRows()),
+      cluster: true,
+      clusterMaxZoom: 13,
+      clusterRadius: 38
+    });
+    map.addLayer({
+      id: "clusters", type: "circle", source: "places",
+      filter: ["has", "point_count"],
+      paint: {
+        "circle-color": "#39566e",
+        "circle-radius": ["step", ["get", "point_count"], 14, 10, 18, 30, 24],
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 2,
+        "circle-opacity": 0.9
+      }
+    });
+    map.addLayer({
+      id: "cluster-count", type: "symbol", source: "places",
+      filter: ["has", "point_count"],
+      layout: {
+        "text-field": ["get", "point_count_abbreviated"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 12
+      },
+      paint: { "text-color": "#ffffff" }
+    });
+    map.addLayer({
+      id: "points", type: "circle", source: "places",
+      filter: ["!", ["has", "point_count"]],
+      paint: {
+        "circle-color": ["match", ["get", "type"],
+          "own", TYPE_COLORS.own, "residence", TYPE_COLORS.residence,
+          "medical", TYPE_COLORS.medical, "institution", TYPE_COLORS.institution,
+          "business", TYPE_COLORS.business, "restaurant", TYPE_COLORS.restaurant,
+          "#39566e"],
+        "circle-radius": ["match", ["get", "type"], "own", 7, 5.5],
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 1.6,
+        "circle-opacity": 0.96
+      }
+    });
+    map.on("click", "clusters", (e) => {
+      const f = map.queryRenderedFeatures(e.point, { layers: ["clusters"] })[0];
+      if (!f) return;
+      const src = map.getSource("places");
+      src.getClusterExpansionZoom(f.properties.cluster_id).then((z) => {
+        map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.2, duration: 450 });
+      }).catch(() => {});
+    });
+    map.on("click", "points", (e) => {
+      const f = e.features && e.features[0];
+      if (f && f.properties && f.properties.id) selectPlace(f.properties.id, false);
+    });
+    for (const layer of ["clusters", "points"]) {
+      map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; });
+    }
+  } else {
+    refreshPlaces();
+  }
+}
+map.on("load", () => {
+  initPlaceLayers();
+  fitRows(DATA.filter(r => r.area !== "Nearby"), 13.8);
+});
+
+function fitRows(rows, maxZoom) {
+  if (!rows.length) return;
+  const bounds = new maplibregl.LngLatBounds();
+  for (const r of rows) bounds.extend([r.lon, r.lat]);
+  map.fitBounds(bounds, { padding: { top: 50, bottom: 50, left: 50, right: 50 }, maxZoom: maxZoom || 14, duration: 0 });
+}
+
+const segButtons = document.querySelectorAll(".seg-btn");
+function setBasemap(name) {
+  if (name === state.basemap) return;
+  state.basemap = name;
+  segButtons.forEach(b => b.classList.toggle("active", b.dataset.basemap === name));
+  map.setStyle(name === "positron" ? POSITRON_STYLE : USGS_STYLE, { diff: false });
+  map.once("style.load", () => { initPlaceLayers(); });
+}
+segButtons.forEach(b => b.addEventListener("click", () => setBasemap(b.dataset.basemap)));
+
+/* ---------- Side panel ---------- */
+const listEl = document.getElementById("list");
+const filtersEl = document.getElementById("filters");
+const detailEl = document.getElementById("detail");
+const dialogEl = document.getElementById("reader-dialog");
+const scrimEl = document.getElementById("reader-scrim");
+
+function updateTabCounts() {
+  const counts = { all: DATA.length, Cambridge: 0, Boston: 0, Nearby: 0 };
+  for (const r of DATA) counts[r.area] = (counts[r.area] || 0) + 1;
+  for (const [key, val] of Object.entries(counts)) {
+    const el = document.querySelector(`[data-count="${key}"]`);
+    if (el) el.textContent = String(val);
+  }
+}
+
+function renderList() {
+  const rows = currentRows();
+  listEl.innerHTML = "";
+  for (const row of rows) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "place-item" + (row.id === state.selectedId ? " selected" : "");
+    btn.dataset.id = row.id;
+    btn.setAttribute("role", "option");
+    btn.setAttribute("aria-selected", row.id === state.selectedId ? "true" : "false");
+    const city = row.area === "Nearby" ? ` <span class="place-city">(${esc(row.city)})</span>` : "";
+    btn.innerHTML = `<span class="dot dot-${row.type}"></span>
+      <span class="place-main">
+        <span class="place-address">${esc(row.address)}${city}</span>
+        <span class="place-occupant">${esc(row.occupant)}</span>
+      </span>`;
+    btn.addEventListener("click", () => selectPlace(row.id, true));
+    listEl.appendChild(btn);
+  }
+  refreshPlaces();
+}
+
+function renderChips() {
+  filtersEl.innerHTML = "";
+  for (const type of TYPE_ORDER) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-chip" + (state.types.has(type) ? " selected" : "");
+    btn.dataset.type = type;
+    btn.setAttribute("aria-pressed", state.types.has(type) ? "true" : "false");
+    btn.innerHTML = `<span class="dot dot-${type}"></span>${esc(TYPE_CHIP_LABELS[type])}`;
+    btn.addEventListener("click", () => {
+      if (state.types.has(type)) state.types.delete(type); else state.types.add(type);
+      const on = state.types.has(type);
+      btn.classList.toggle("selected", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      renderList();
+    });
+    filtersEl.appendChild(btn);
+  }
+}
+
+const areaTabs = document.querySelectorAll(".area-tab");
+function setArea(area) {
+  state.area = area;
+  areaTabs.forEach(t => {
+    const on = t.dataset.area === area;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  renderList();
+  fitRows(currentRows(), area === "all" ? 13.8 : 14);
+}
+areaTabs.forEach(t => t.addEventListener("click", () => setArea(t.dataset.area)));
+
+const searchInput = document.getElementById("search");
+const clearSearch = document.getElementById("clear-search");
+searchInput.addEventListener("input", () => {
+  state.search = searchInput.value;
+  clearSearch.hidden = !state.search;
+  renderList();
+});
+clearSearch.addEventListener("click", () => {
+  searchInput.value = ""; state.search = ""; clearSearch.hidden = true; renderList(); searchInput.focus();
+});
+
+/* ---------- Detail sheet ---------- */
+function referenceCitation(r) {
+  const parts = [];
+  if (r.publisher) parts.push(r.publisher.replace(/\.$/, "") + ".");
+  if (r.title) parts.push("“" + r.title.replace(/\.$/, "") + ".”");
+  if (r.accessed) {
+    const d = new Date(r.accessed + "T00:00:00");
+    const dateTxt = isNaN(d) ? r.accessed : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    parts.push("Accessed " + dateTxt + ".");
+  }
+  if (r.url) parts.push(r.url + ".");
+  return parts.join(" ");
+}
+
+function renderSources(row) {
+  const wrap = document.getElementById("sources-list");
+  wrap.innerHTML = "";
+  for (const s of row.sources || []) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "source-item";
+    btn.innerHTML = `<span class="source-citation">${esc(s.citation || "")}</span><span class="material-symbols-outlined source-icon" aria-hidden="true">menu_book</span>`;
+    btn.addEventListener("click", () => openReader(s.permalink));
+    wrap.appendChild(btn);
+  }
+  for (const r of row.location_sources || []) {
+    const a = document.createElement("a");
+    a.className = "source-item source-link";
+    a.href = r.url || "#";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.innerHTML = `<span class="source-citation">${esc(referenceCitation(r))}</span><span class="material-symbols-outlined source-icon" aria-hidden="true">open_in_new</span>`;
+    wrap.appendChild(a);
+  }
+  if (!wrap.children.length) wrap.innerHTML = `<p class="empty-sources">No sources listed.</p>`;
+}
+
+function selectPlace(id, fly) {
+  const row = DATA.find(r => r.id === id);
+  if (!row) return;
+  state.selectedId = id;
+  for (const el of listEl.querySelectorAll(".place-item")) {
+    const on = el.dataset.id === id;
+    el.classList.toggle("selected", on);
+    el.setAttribute("aria-selected", on ? "true" : "false");
+  }
+  const typeLabel = TYPE_LABELS[row.type] || row.type;
+  document.getElementById("detail-eyebrow").textContent = `${AREA_LABELS[row.area] || row.area} · ${typeLabel}`;
+  document.getElementById("detail-address").textContent = row.address + (row.area === "Nearby" ? ` (${row.city})` : "");
+  document.getElementById("detail-occupant").textContent = row.occupant || "";
+  document.getElementById("detail-context").textContent = row.context || "";
+  const notesEl = document.getElementById("detail-notes");
+  notesEl.textContent = row.notes || "";
+  notesEl.hidden = !row.notes;
+  renderSources(row);
+  detailEl.hidden = false;
+  if (fly) map.easeTo({ center: [row.lon, row.lat], zoom: Math.max(map.getZoom(), 15), duration: 450 });
+}
+
+document.getElementById("detail-close").addEventListener("click", () => {
+  detailEl.hidden = true;
+  state.selectedId = null;
+  for (const el of listEl.querySelectorAll(".place-item")) {
+    el.classList.remove("selected");
+    el.setAttribute("aria-selected", "false");
+  }
+});
+
+/* ---------- Reader dialog ---------- */
+let lastFocus = null;
+function openReader(permalink) {
+  const entry = ENTRIES[permalink];
+  if (!entry) return;
+  lastFocus = document.activeElement;
+  document.getElementById("reader-citation").textContent = entry.citation || "";
+  const textEl = document.getElementById("reader-text");
+  const cleaned = (entry.content || "").replace(/\[\[pg:\d+\]\]/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  textEl.textContent = cleaned;
+  if (Array.isArray(entry.footnotes) && entry.footnotes.length) {
+    const fnTitle = document.createElement("div");
+    fnTitle.className = "fn-title";
+    fnTitle.textContent = "Notes";
+    const ol = document.createElement("ol");
+    ol.className = "fn-list";
+    for (const fn of entry.footnotes) {
+      const li = document.createElement("li");
+      li.textContent = typeof fn === "string" ? fn : (fn.text || fn.note || JSON.stringify(fn));
+      ol.appendChild(li);
+    }
+    textEl.appendChild(fnTitle);
+    textEl.appendChild(ol);
+  }
+  scrimEl.hidden = false;
+  dialogEl.hidden = false;
+  document.getElementById("reader-close").focus();
+}
+function closeReader() {
+  scrimEl.hidden = true;
+  dialogEl.hidden = true;
+  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+}
+document.getElementById("reader-close").addEventListener("click", closeReader);
+document.getElementById("reader-done").addEventListener("click", closeReader);
+scrimEl.addEventListener("click", closeReader);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (!dialogEl.hidden) closeReader();
+    else if (!detailEl.hidden) document.getElementById("detail-close").click();
+  }
+});
+
+function showSnackbar(msg) {
+  const el = document.getElementById("snackbar");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showSnackbar._t);
+  showSnackbar._t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+document.getElementById("copy-citation").addEventListener("click", async () => {
+  const text = document.getElementById("reader-citation").textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    showSnackbar("Citation copied");
+  } catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showSnackbar("Citation copied"); } catch (e) { showSnackbar("Copy failed"); }
+    ta.remove();
+  }
+});
+
+updateTabCounts();
+renderChips();
+renderList();
+</script>
+</body>
+</html>

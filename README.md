@@ -1,0 +1,71 @@
+# Coching Chu’s Cambridge
+
+An interactive map of Cambridge and Boston-area addresses in **《竺可桢全集》** (*Zhu Kezhen quanji*), covering both the diary volumes and the letters/works volumes as one publication.
+
+Published at **https://tianyuf.github.io/chus-cambridge/** via GitHub Pages.
+
+## What the app does
+
+- **71 places**: 38 Cambridge, 29 Boston, 4 nearby suburbs (Brookline, Waltham, Melrose, Milton).
+- **Material 3** interface with area tabs showing the counts directly (`All 71`, `Cambridge 38`, `Boston 29`, `Nearby 4`).
+- **MapLibre GL JS** map with:
+  - **Positron** (OpenFreeMap, open-source vector tiles) as the default basemap;
+  - **USGS Topo** as the optional second basemap.
+- Search, category filter chips, list navigation and marker clustering.
+- Clicking a place opens a detail sheet with occupant/context, notes, and a unified **Sources** list.
+- Every source entry can be read in full inside the app (an M3 dialog) — no external Wenku links.
+- All citations are **Chicago style**, generated from a hard-coded volume imprint table based on Wenku. Diary-volume citations omit the entry-date suffix. Works entries use hard-coded Chicago citations for the two letters cited.
+- **No Diary / Works distinction in the interface**: all citations refer to 《竺可桢全集》.
+- No “inferred” tags; the sources list combines full-text entries and location reference citations without status labels.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | Built single-page app (this is what GitHub Pages serves) |
+| `map_template.html` | Material 3 app template with placeholders for data and entries |
+| `build_dataset.py` | Curated address list + regex matching against `~/code/wenku-web/artifacts/corpus.db`; writes `data/addresses.csv` and `data/entries.json` |
+| `geocode.py` | Cached Nominatim geocoder; fills coordinates and writes `data/addresses.geojson` |
+| `build_map.py` | Injects CSV columns and full entry texts into `map_template.html` → `index.html` |
+| `data/addresses.csv` | One row per address: occupant, context, notes, coordinates, all matching source citations, location references |
+| `data/entries.json` | Full text of all 85 unique cited entries, keyed by internal entry ID |
+| `data/addresses.geojson` | GeoJSON version of the dataset |
+| `data/geocode_cache.json` | Cached Nominatim responses |
+| `vendor/maplibre-gl/` | MapLibre GL JS 4.7.1 (BSD-3-Clause) |
+| `vendor/fonts/` | Locally hosted Roboto and Material Symbols fonts |
+
+## Citations
+
+- **Diary volumes (《竺可桢全集》 vols. 6–21)**: generated from a hard-coded volume imprint table:
+  `Zhu Kezhen quanji 竺可桢全集 (Shanghai: Shanghai keji jiaoyu chubanshe, 2006), 10:381–82.`
+- **Works volumes**: the two cited letters (675 Concord Ave., 2 Divinity Ave.) have hard-coded Wenku Chicago citations, both from vol. 24 (2013).
+- Page ranges use Wenku’s Chicago shortening rules (`381–82`, `545–46`).
+- Location verification references are stored in `location_sources_json` and rendered as Chicago-style website citations in the same Sources list, without any inferred/direct label.
+
+## Rebuild locally
+
+Requires Python 3 and access to `~/code/wenku-web/artifacts/corpus.db` (override with `WENKU_CORPUS`).
+
+```bash
+python3 build_dataset.py   # rewrites data/addresses.csv + data/entries.json from corpus.db
+python3 geocode.py         # cached; rewrites data/addresses.geojson
+python3 build_map.py       # rewrites index.html
+```
+
+For a quick local view:
+
+```bash
+python3 -m http.server 8766
+# open http://127.0.0.1:8766/
+```
+
+## GitHub Pages
+
+The repository is static and key-free. Deploy from the `main` branch root (or via GitHub Actions Pages workflow):
+
+- Entry point: `index.html` at repository root.
+- Relative paths work under `https://tianyuf.github.io/chus-cambridge/`.
+- Runtime network requests: OpenFreeMap Positron tiles (`tiles.openfreemap.org`) and USGS Topo tiles (`basemap.nationalmap.gov`).
+- Fonts and map libraries are vendored locally.
+- No API keys, billing, backend, or build step is required on Pages.
+- Deploy updates with a push to `main`; rebuild `index.html` and commit it.
