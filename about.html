@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About — Coching Chu’s Cambridge</title>
+<title>About — Coching Chu’s Cambridge · 竺可桢在麻省剑桥</title>
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 <style>
   :root {
@@ -40,6 +40,20 @@
     font-size: 18px;
     font-weight: 500;
     letter-spacing: .005em;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .app-title-zh {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: .02em;
+    color: var(--md-on-surface-variant);
+  }
+  @media (max-width: 480px) {
+    .app-title { font-size: 16px; gap: 7px; }
+    .app-title-zh { font-size: 12px; }
   }
   main { max-width: 720px; margin: 0 auto; padding: 32px 20px 56px; }
   h1 { margin: 0 0 16px; font-size: 28px; line-height: 36px; font-weight: 400; letter-spacing: 0; }
@@ -72,7 +86,7 @@
 </head>
 <body>
 <header class="top-app-bar">
-  <a class="app-title" href="index.html">Coching Chu’s Cambridge</a>
+  <a class="app-title" href="index.html">Coching Chu’s Cambridge <span class="app-title-zh">竺可桢在麻省剑桥</span></a>
 </header>
 <main>
   <h1>About</h1>

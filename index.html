@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coching Chu’s Cambridge</title>
+<title>Coching Chu’s Cambridge · 竺可桢在麻省剑桥</title>
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
 <style>
@@ -93,6 +93,20 @@
     font-weight: 500;
     letter-spacing: .005em;
     color: var(--md-on-surface);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .app-title-zh {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: .02em;
+    color: var(--md-on-surface-variant);
+  }
+  @media (max-width: 480px) {
+    .app-title { font-size: 16px; gap: 7px; }
+    .app-title-zh { font-size: 12px; }
   }
 
   .app-body { flex: 1 1 auto; min-height: 0; display: flex; }
@@ -519,7 +533,7 @@
 </head>
 <body>
 <header class="top-app-bar">
-  <h1 class="app-title">Coching Chu’s Cambridge</h1>
+  <h1 class="app-title">Coching Chu’s Cambridge <span class="app-title-zh">竺可桢在麻省剑桥</span></h1>
 </header>
 
 <div class="app-body">
@@ -541,8 +555,10 @@
         <label class="sort-label" for="sort-select">Sort</label>
         <select class="sort-select" id="sort-select" aria-label="Sort places by year">
           <option value="default">Curated order</option>
-          <option value="year-asc">Year · oldest first</option>
-          <option value="year-desc">Year · newest first</option>
+          <option value="year-asc">Earliest mention · oldest first</option>
+          <option value="year-desc">Earliest mention · newest first</option>
+          <option value="last-asc">Last mention · oldest first</option>
+          <option value="last-desc">Last mention · newest first</option>
         </select>
       </div>
     </div>
@@ -571,7 +587,7 @@
       </div>
       <div class="detail-body">
         <div class="detail-meta"><span class="meta-label">Occupant / context</span><span id="detail-occupant"></span></div>
-        <div class="detail-meta"><span class="meta-label">Earliest mention</span><span id="detail-dates"></span></div>
+        <div class="detail-meta"><span class="meta-label">Mentions</span><span id="detail-dates"></span></div>
         <p class="detail-context" id="detail-context"></p>
         <p class="detail-notes" id="detail-notes"></p>
         <section class="sources" aria-label="Sources">
@@ -681,16 +697,20 @@ function matches(row) {
     .join(" ").toLowerCase();
   return hay.includes(q);
 }
-function rowYear(row) {
-  const y = parseInt(String(row.first_date || "").slice(0, 4), 10);
+function yearOf(dateStr) {
+  const y = parseInt(String(dateStr || "").slice(0, 4), 10);
   return isNaN(y) ? 9999 : y;
 }
+function rowYear(row) { return yearOf(row.first_date); }
+function rowLastYear(row) { return yearOf(row.last_date || row.first_date); }
 function currentRows() {
   const rows = DATA.filter(matches);
   if (state.sort === "default") return rows;
-  const dir = state.sort === "year-desc" ? -1 : 1;
+  const byLast = state.sort.startsWith("last");
+  const key = byLast ? rowLastYear : rowYear;
+  const dir = state.sort.endsWith("desc") ? -1 : 1;
   return rows.slice().sort((a, b) => {
-    const ya = rowYear(a), yb = rowYear(b);
+    const ya = key(a), yb = key(b);
     if (ya !== yb) return (ya - yb) * dir;
     return a.address.localeCompare(b.address);
   });
@@ -824,13 +844,14 @@ function renderList() {
     btn.setAttribute("role", "option");
     btn.setAttribute("aria-selected", row.id === state.selectedId ? "true" : "false");
     const city = row.area === "Nearby" ? ` <span class="place-city">(${esc(row.city)})</span>` : "";
-    const yr = rowYear(row);
-    const yearTxt = yr === 9999 ? "" : String(yr);
+    const yr = rowYear(row), lastYr = rowLastYear(row);
+    let yearTxt = "";
+    if (yr !== 9999) yearTxt = lastYr !== 9999 && lastYr !== yr ? `${yr}–${lastYr}` : String(yr);
     btn.innerHTML = `<span class="dot dot-${row.type}"></span>
       <span class="place-main">
         <span class="place-address">${esc(row.address)}${city}</span>
         <span class="place-occupant">${esc(row.occupant)}</span>
-        <span class="place-meta">${yearTxt ? "Earliest mention " + yearTxt + " · " : ""}${esc(TYPE_CHIP_LABELS[row.type] || row.type)}</span>
+        <span class="place-meta">${yearTxt ? yearTxt + " · " : ""}${esc(TYPE_CHIP_LABELS[row.type] || row.type)}</span>
       </span>`;
     btn.addEventListener("click", () => selectPlace(row.id, true));
     listEl.appendChild(btn);
