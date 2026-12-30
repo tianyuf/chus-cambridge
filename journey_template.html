@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coching Chu’s Journey to the West · 1946–47</title>
+<meta name="description" content="A source-linked reconstruction of Zhu Kezhen’s (Coching Chu’s) 1946–47 journey from Hangzhou to Paris, London, Cambridge (Massachusetts), across the United States and home across the Pacific, with the original Chinese diary entries.">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="journey/journey.css?v=__VERSION__">
+</head>
+<body class="journey-body">
+<a class="skip-link" href="#j-summary-card">Skip to selected stop</a>
+
+<header class="top-app-bar">
+  <h1 class="app-title" aria-label="Coching Chu’s Journey to the West · 竺可桢西行记 · 1946–47"><span class="app-title-long">Coching Chu’s Journey to the West</span><span class="app-title-short" aria-hidden="true">Coching Chu</span> <span class="app-title-zh" aria-hidden="true">竺可桢西行记 · 1946–47</span></h1>
+  <nav class="app-nav" aria-label="App views">
+    <a class="app-nav-link" href="journey.html" aria-current="page">Journey</a>
+    <a class="app-nav-link" href="index.html" aria-label="Cambridge and Boston address map"><span class="j-nav-long">Cambridge &amp; Boston</span><span class="j-nav-short" aria-hidden="true">Boston</span></a>
+  </nav>
+</header>
+
+<!-- Mobile sticky control row: date step + browser modes (Reading is the default) -->
+<div class="j-compact-bar" id="j-compact-bar" role="group" aria-label="Date and view controls">
+  <button class="j-icon-btn" id="j-compact-prev" type="button" aria-label="Previous day" title="Previous day">
+    <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+  </button>
+  <button class="j-compact-date" id="j-compact-date" type="button" aria-label="Open date scrubber and reading view">—</button>
+  <button class="j-icon-btn" id="j-compact-next" type="button" aria-label="Next day" title="Next day">
+    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+  </button>
+  <div class="j-mode-tabs" role="group" aria-label="View">
+    <button class="j-mode-btn" id="j-mode-map" type="button" data-mode="map" aria-pressed="false">Map</button>
+    <button class="j-mode-btn" id="j-mode-stops" type="button" data-mode="stops" aria-pressed="false">Stops</button>
+  </div>
+</div>
+
+<div class="journey-app" id="journey-app" data-mode="read">
+  <!-- Full date scrubber: desktop always; mobile only in Reading mode, scrolls with content -->
+  <section class="j-controls" id="j-controls" aria-label="Journey date controls">
+    <div class="j-controls-top">
+      <div class="j-date-block">
+        <p class="j-eyebrow">Date</p>
+        <p class="j-date-main" id="j-date-readable">—</p>
+        <p class="j-date-sub" id="j-date-sub">—</p>
+      </div>
+      <div class="j-step-buttons">
+        <button class="j-icon-btn" id="j-prev-day" type="button" aria-label="Previous day" title="Previous day">
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+        </button>
+        <button class="j-icon-btn" id="j-next-day" type="button" aria-label="Next day" title="Next day">
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </div>
+    <label class="visually-hidden" for="j-date-slider">Journey date (arrow keys; Page Up and Page Down move one week)</label>
+    <input type="range" id="j-date-slider" class="j-slider" min="0" max="230" step="1" value="0" aria-valuetext="">
+    <div class="j-slider-scale" aria-hidden="true"><span>30 Oct 1946</span><span>17 Jun 1947</span></div>
+    <div class="j-now-line" id="j-now-line" aria-live="polite"></div>
+  </section>
+
+  <!-- Reading pane: original passage first, same-day facts next to their source, other entries collapsed -->
+  <main class="j-detail" id="journey-main">
+    <article class="j-card j-reading-card" id="j-summary-card" tabindex="-1" aria-labelledby="j-detail-title">
+      <noscript>
+        <h2 id="j-detail-title">Coching Chu’s Journey to the West, 30 October 1946 – 17 June 1947</h2>
+        <p>This interactive chronology needs JavaScript. It covers Zhu Kezhen’s journey of 30 October 1946 – 17 June 1947: Hangzhou, Nanjing, Kunming, Calcutta, Karachi, Cairo, Marseille, Paris, Switzerland, England, New York, Cambridge (Massachusetts), the western United States, the Pacific, Shanghai and Hangzhou.</p>
+        <p><a href="index.html">Open the Cambridge &amp; Boston address map</a></p>
+      </noscript>
+    </article>
+  </main>
+
+  <!-- Map pane: desktop always visible; mobile only in Map mode -->
+  <section class="j-map-section" id="j-map-section" aria-label="Journey map">
+    <div class="j-map-toolbar">
+      <p class="j-map-toolbar-title">Route map</p>
+      <div class="j-legend" aria-label="Map legend">
+        <span class="j-legend-item"><span class="j-legend-sample" aria-hidden="true"></span>Solid: travel via recorded waypoints</span>
+        <span class="j-legend-item"><span class="j-legend-sample dashed" aria-hidden="true"></span>Dashed: endpoints only, route not recorded</span>
+        <span class="j-legend-item"><span class="j-legend-sample active" aria-hidden="true"></span>Selected</span>
+      </div>
+      <div class="j-map-actions">
+        <button class="j-btn" id="j-map-mode-toggle" type="button" aria-pressed="false" aria-label="Switch between the interactive map and the simple map that needs no WebGL or map tiles"><span id="j-map-mode-label">Simple map</span></button>
+        <button class="j-btn" id="j-map-reset" type="button" title="Show the whole journey on the map">Whole journey</button>
+      </div>
+    </div>
+    <div class="j-map-wrap" id="j-map-wrap">
+      <div id="j-map" class="j-map" role="region" aria-label="Interactive world map of Zhu’s journey. Stops can also be selected from the Stops list or the simple map."></div>
+      <div id="j-map-fallback" class="j-map-fallback" hidden></div>
+      <div id="j-map-status" class="j-map-status" role="status" hidden></div>
+      <div id="j-cambridge-callout" class="j-cambridge-callout" hidden>
+        <p class="j-cambridge-callout-kicker">Cambridge, Massachusetts · 13 February–6 May 1947</p>
+        <p>Street-level addresses, people and sources.</p>
+        <a class="j-inline-link" href="index.html">Open Cambridge &amp; Boston address map</a>
+      </div>
+    </div>
+    <!-- Mobile map footer: legend + selected stop + Read diary -->
+    <div class="j-map-foot" id="j-map-foot">
+      <div class="j-map-foot-legend" aria-label="Map legend">
+        <span class="j-legend-item"><span class="j-legend-sample" aria-hidden="true"></span>Solid: travel via recorded waypoints</span>
+        <span class="j-legend-item"><span class="j-legend-sample dashed" aria-hidden="true"></span>Dashed: endpoints only, route not recorded</span>
+      </div>
+      <div class="j-map-selected" aria-live="polite">
+        <p class="j-map-selected-line"><span id="j-map-selected-date">—</span> · <strong id="j-map-selected-title">—</strong></p>
+        <button class="j-read-btn" id="j-map-read-btn" type="button">Read diary →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exploration pane: desktop itinerary column; mobile only in Stops mode -->
+  <aside class="j-itinerary" id="j-itinerary" aria-label="Stops itinerary"></aside>
+</div>
+
+<!-- Reader dialog: original Chinese diary entry -->
+<div class="dialog-scrim" id="j-reader-scrim" hidden></div>
+<div class="md-dialog" id="j-reader-dialog" role="dialog" aria-modal="true" aria-labelledby="j-reader-title" hidden>
+  <div class="dialog-header">
+    <h2 id="j-reader-title">Diary entry</h2>
+    <button class="j-text-action" id="j-reader-copy-link" type="button">Copy link to entry</button>
+    <button class="j-icon-btn" id="j-reader-close" type="button" aria-label="Close diary entry" title="Close">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+  </div>
+  <div class="dialog-body">
+    <div class="citation-row">
+      <p class="citation" id="j-reader-citation"></p>
+      <button class="j-icon-btn" id="j-reader-copy-citation" type="button" aria-label="Copy citation" title="Copy citation">
+        <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+      </button>
+    </div>
+    <p class="j-reader-note" id="j-reader-note"></p>
+    <div class="entry-text" id="j-reader-text" lang="zh"></div>
+  </div>
+  <div class="dialog-actions">
+    <a class="j-text-btn" id="j-reader-open-link" href="#" target="_blank" rel="noopener noreferrer">Open entry link in new tab ↗</a>
+    <button class="j-text-btn" id="j-reader-done" type="button">Close</button>
+  </div>
+</div>
+
+<div class="j-snackbar" id="j-snackbar" role="status" aria-live="polite"></div>
+
+<script src="journey/journey-data.js?v=__VERSION__"></script>
+<script src="vendor/maplibre-gl/maplibre-gl.js" defer></script>
+<script src="journey/journey.js?v=__VERSION__" defer></script>
+</body>
+</html>
